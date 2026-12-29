@@ -161,7 +161,7 @@ claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 2
 
 These are real model runs on your Claude account. Reports are written to `evals/results/`, which is not committed.
 
-**Latest run** (v0.2.0 plus the trigger fixes in this commit; 2 runs per arm, 40 runs in all, Opus 5.5 under test, Haiku as judge, about $10):
+**Latest run** (v0.2.1; 2 runs per arm, 40 runs in all, Opus 5.5 under test, Haiku as judge, about $10):
 
 | Case | With Strider | Without | Δ |
 |---|---|---|---|

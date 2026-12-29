@@ -5,7 +5,10 @@ Coaching-behavior tests for `claude plugin eval`. Each case is a question a runn
 ```bash
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 2
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --tag safety      # a subset
+claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 2 --judge-model sonnet --case pain-rising   # one case, stricter judge
 ```
+
+The default judge is Haiku. On long answers it sometimes fails a response that plainly meets the grader, so check a surprising result with `--judge-model sonnet` before acting on it. Write graders as a plain statement of what passes, not a double negative. Results go to `evals/results/`, which is not committed.
 
 `--scaffold` runs each case's `place-files.sh`, which calls `fixture.py` to copy the example into the case's temporary folder. These are real model runs on your own Claude account.
 
