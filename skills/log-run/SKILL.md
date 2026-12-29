@@ -1,6 +1,6 @@
 ---
 name: log-run
-description: "After a run (or several), pull Garmin laps, judge each session against the plan, apply the plan's rules, and update Garmin, the calendar, the dashboard and the plan log in one pass. Use for \"I ran today\", \"log my run\", \"update the plan\", \"refresh the dashboard\"."
+description: "After a run (or several), pull Garmin laps, judge each session against the plan, apply the plan's rules, and update Garmin, the calendar, the dashboard and the plan log in one pass. Use for \"I ran today\", \"log my run\", \"update the plan\", \"refresh the dashboard\". Also use whenever the runner asks to change, lengthen, move or swap a planned session, or corrects a reading or asks you to remember something (\"that 189 was a strap glitch\", \"remember that...\")."
 ---
 
 # Log a run
@@ -10,6 +10,11 @@ One pass that leaves every surface consistent. Shared rules: `../../reference/de
 ## 0. Load context
 
 Read `athlete.md` and `plan.json`. Run `coach.py decisions decisions.md` and apply every active entry (`reference/decisions.md`). The last entry in `plan.log` tells you the date to pull from. If a file is missing, say so and stop; do not recreate a plan from memory. If Garmin cannot be reached, follow the failure protocol in `reference/garmin.md`. Never update a surface from a guess.
+
+## Requests that are not a run to log
+
+- **A correction or "remember that":** record it with `coach.py decide decisions.md --kind correction --what "..." --why "..." --source runner` (`reference/decisions.md`), tell the runner it is saved for next time, and do not change any value it says was wrong. Logging runs is not needed for this.
+- **"Change, lengthen, move or swap a session":** copy `plan.json` to `plan.before.json`, make the edit, and run `coach.py validate plan.json` before saying yes. An error is a no: undo the edit, quote the number, and offer the largest change that validates. For a longer run the limit is 10% over the longest run of the previous 30 days (Frandsen et al. 2025, `reference/decision-rules.md`); work out that distance and offer it. If it validates, follow `reference/propagation.md`.
 
 ## 1. Pull everything since the last log entry
 

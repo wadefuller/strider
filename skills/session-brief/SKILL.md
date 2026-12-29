@@ -1,6 +1,6 @@
 ---
 name: session-brief
-description: "Morning-of brief for a key session or race: recovery go/no-go, the exact workout and targets, a check that the watch has it, weather, and one pacing cue from recent history. Use for \"what's my workout today\", on race morning, or as a scheduled task early on key-session days."
+description: "Morning-of brief for a key session or race: recovery go/no-go, the exact workout and targets, a check that the watch has it, weather, and one pacing cue from recent history. Use for \"what's my workout today\", \"am I good to go\", \"should I run today\", on race morning, or as a scheduled task early on key-session days."
 ---
 
 # Session brief
@@ -15,7 +15,7 @@ Short and phone-readable, before the runner leaves the house. Shared rules: `../
 - Weather at the run location and start time, if a weather tool is available. The location comes from the plan or the calendar event, never from where the computer is.
 - The last two comparable sessions from the snapshot: did they open too fast, fade, break the cap? `over_prescription_streak`.
 
-If Garmin is unreachable, give the brief from the plan with a clear first line that recovery and the watch were not checked.
+If Garmin is unreachable, still run `coach.py today` on whatever `data/raw/` holds; never judge recovery by hand. Say in the first line that the watch was not checked. If it exits 3 (stale), the verdict is `unknown`: say how old the data is, ask the runner to sync the watch and open Garmin Connect (or connect Garmin here), and give the run only as written with the heart-rate cap as the limit until then.
 
 ## 2. Decide
 
