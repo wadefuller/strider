@@ -28,12 +28,25 @@ Write (each asks for approval unless you allow it):
 
 | Tool | Used for |
 |---|---|
-| `upload_workout` | Create a workout from `coach.py workouts` output |
+| `upload_workout` | Create a workout from `coach.py workouts` or `coach.py strength-workouts` output |
+| `update_workout` | Replace the next strength session after a lift is logged, so its target weights are current |
+| `create_strength_workout` | Fallback for strength sessions (`coach.py strength-workouts --simple`): no exercise names, weights or timed holds |
 | `schedule_workout` | Put it on a date |
 | `unschedule_workout` | Remove a calendar entry (takes `scheduled_workout_id`) |
 | `download_activity_file` | Save a `.fit` file for per-second form analysis |
 
 Not used: Garmin's race predictor, training status and load ratio, body battery, stress, nutrition, weight, gear, challenges, or any delete tool.
+
+## Strength workouts
+
+`coach.py strength-workouts` writes one `upload_workout` body per planned session (`tools/strider/garmin_strength.py`):
+
+- `sportType` 5 (`strength_training`); one `RepeatGroupDTO` per exercise with more than one set (`endCondition` iterations, id 7), holding the work step and a timed rest (`stepTypeId` 5).
+- Work steps end on reps (`conditionTypeId` 10, the top of the rep range) or, for holds, on time (id 2). A one-sided hold is a left step and a right step inside each set.
+- `category` always, from Garmin's list. `exerciseName` only when Garmin's published list ([Exercises.json](https://connect.garmin.com/web-data/exercises/Exercises.json), checked 2026-12-31) has a key that fits: Garmin keeps an unknown name as an empty string. The keys Strider sends are frozen in `tools/tests/fixtures/garmin-exercise-keys.json`, and a test keeps the table inside it.
+- `weightValue` with `weightUnit` `{"unitId": 8, "unitKey": "kilogram", "factor": 1000.0}`, the only weight unit garmin_mcp documents, so pounds are converted and the step text states the target in the runner's unit. Weight goes only on the next session of each logged lift.
+
+What has been checked: one `create_strength_workout` upload, read back with `get_workout_by_id` and looked at on a Forerunner 965. Garmin kept the repeat groups, set counts, reps, timed rests and categories; it stored `exerciseName` as empty, had no weight, and turned a 30 s hold into 1 rep. That is why the full form above exists. The full form has not yet been uploaded: whether the watch shows the names, weights (per dumbbell or total, kilograms or pounds) and timed holds as intended is untested.
 
 ## Saving results so the tools can read them
 

@@ -61,6 +61,11 @@ def empty(unit="kg"):
     return {"version": 1, "unit": unit, "sessions": []}
 
 
+def choices(history):
+    """exercise id -> the option the runner does for an "X or Y" exercise (see garmin_strength.OPTIONS)."""
+    return dict((history or {}).get("choices") or {})
+
+
 def load(path):
     if not path or not os.path.exists(path):
         return None
@@ -675,7 +680,8 @@ def suggest(history, item, unit=None, cut=False, before=None, stage=None):
     if new > w:      # never more than about 10% at once, but always allow the smallest step
         new = min(new, max(w + step, _round(w * (1 + MAX_JUMP_PCT / 100.0), step, "down")))
     new = max(new, 0)
-    return {"text": fmt_weight(new, unit, p.get("per_hand"), p.get("added")), "weight": tidy(new, unit), "why": why}
+    return {"text": fmt_weight(new, unit, p.get("per_hand"), p.get("added")), "weight": tidy(new, unit), "unit": unit,
+            "per_hand": bool(p.get("per_hand")), "added": bool(p.get("added")), "why": why}
 
 
 def targets(history, sess, unit=None):

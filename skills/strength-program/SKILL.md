@@ -63,7 +63,11 @@ Ask for changes. Then write it: the same command with `--write`. It validates th
 
 Follow `reference/propagation.md`:
 
-- **Garmin:** `coach.py strength-workouts plan.json -o workouts/strength`, then for each file `create_strength_workout` with its `name` and `exercises`, and `schedule_workout` on its date. Store `garmin.workout_id` and `garmin.scheduled_id` on the session. If those tools are not in this session, say so: the calendar and dashboard still carry every session.
+- **Garmin:** `coach.py strength-workouts plan.json -o workouts/strength`, then for each file `upload_workout` with the file's contents, and `schedule_workout` on its date. Store `garmin.workout_id` and `garmin.scheduled_id` on the session. Each file is a full Garmin workout: one repeat group per exercise with its sets, Garmin's own exercise names where its list has one, holds that end on time with each side as its own step, and a target weight on the next session of each lift that has been logged (none until it has: never invent one).
+  - **"X or Y" exercises** (back squat or leg press): the command prints `ask once:` for each. Ask the runner which one they do, then re-run with `--choose squat=leg-press`. The choice is kept in `lifts.json` and used from then on, so never ask again. Until it is answered, the workout carries the category and the name in the step text, which still works on the watch.
+  - **Fallback:** if `upload_workout` fails or is not in this session, `--simple` writes the arguments for `create_strength_workout` (`name` and `exercises`). That tool stores no exercise names or weights and turns a hold into one rep, so say so.
+  - The basic `create_strength_workout` upload has been checked on one Forerunner 965. The full `upload_workout` form (exercise names, timed holds, weights) has not yet been checked on a watch: after the first upload, read it back with `get_workout_by_id` and tell the runner what to look for.
+  - If those tools are not in this session, say so: the calendar and dashboard still carry every session.
 - **Calendar:** strength sessions are part of `coach.py calendar` (a line on a run day, or their own event).
 - **Dashboard:** `coach.py sync plan.json --raw data/raw --out dashboard`.
 

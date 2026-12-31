@@ -3153,11 +3153,17 @@
    "squat": {
     "text": "85 kg",
     "weight": 85,
+    "unit": "kg",
+    "per_hand": false,
+    "added": false,
     "why": "last time 85 kg x 5 with 3 in reserve on 2027-04-21; this session was cut after soreness, so hold the load"
    },
    "hinge": {
     "text": "105 kg",
     "weight": 105,
+    "unit": "kg",
+    "per_hand": false,
+    "added": false,
     "why": "last time 105 kg x 5 with 3 in reserve on 2027-04-21; this session was cut after soreness, so hold the load"
    },
    "jump": {
@@ -3167,6 +3173,9 @@
    "stepup": {
     "text": "16 kg each hand",
     "weight": 16,
+    "unit": "kg",
+    "per_hand": true,
+    "added": false,
     "why": "last time 16 kg each hand x 12 with 2 in reserve on 2027-04-21; this session was cut after soreness, so hold the load"
    },
    "side_plank": {

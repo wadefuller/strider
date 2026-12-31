@@ -1,0 +1,64 @@
+{
+ "source": "https://connect.garmin.com/web-data/exercises/Exercises.json",
+ "checked": "2026-12-31",
+ "note": "Only the categories and exercise keys Strider sends; a test keeps garmin_strength.OPTIONS inside this list.",
+ "categories": {
+  "BANDED_EXERCISES": [],
+  "BENCH_PRESS": [
+   "DUMBBELL_BENCH_PRESS"
+  ],
+  "CALF_RAISE": [
+   "SEATED_CALF_RAISE",
+   "SINGLE_LEG_BENT_KNEE_CALF_RAISE",
+   "SINGLE_LEG_STANDING_CALF_RAISE",
+   "SINGLE_LEG_STANDING_DUMBBELL_CALF_RAISE",
+   "STANDING_CALF_RAISE"
+  ],
+  "CORE": [],
+  "DEADLIFT": [
+   "ROMANIAN_DEADLIFT",
+   "TRAP_BAR_DEADLIFT"
+  ],
+  "HIP_RAISE": [
+   "BARBELL_HIP_THRUST_WITH_BENCH",
+   "SINGLE_LEG_HIP_RAISE_WITH_FOOT_ON_BENCH",
+   "WEIGHTED_SINGLE_LEG_HIP_RAISE"
+  ],
+  "HIP_STABILITY": [
+   "BAND_SIDE_LYING_LEG_RAISE",
+   "DEAD_BUG",
+   "SIDE_LYING_LEG_RAISE",
+   "STANDING_CABLE_HIP_ABDUCTION"
+  ],
+  "LUNGE": [
+   "BARBELL_SPLIT_SQUAT"
+  ],
+  "PLANK": [
+   "SIDE_PLANK"
+  ],
+  "PLYO": [
+   "BOX_JUMP",
+   "JUMP_SQUAT"
+  ],
+  "PUSH_UP": [
+   "PUSH_UP"
+  ],
+  "ROW": [
+   "INVERTED_ROW",
+   "ONE_ARM_BENT_OVER_ROW",
+   "SEATED_CABLE_ROW"
+  ],
+  "SHOULDER_STABILITY": [],
+  "SQUAT": [
+   "BARBELL_BACK_SQUAT",
+   "DUMBBELL_SPLIT_SQUAT",
+   "DUMBBELL_STEP_UP",
+   "GOBLET_SQUAT",
+   "LEG_PRESS",
+   "STEP_UP",
+   "WEIGHTED_STEP_UP"
+  ],
+  "TOTAL_BODY": [],
+  "WARM_UP": []
+ }
+}

@@ -9,7 +9,12 @@
   "properties": {
     "version": {"const": 1},
     "unit": {"enum": ["kg", "lb"], "description": "The runner's display unit for weights, independent of miles or kilometers."},
-    "sessions": {"type": "array", "items": {"$ref": "#/$defs/session"}}
+    "sessions": {"type": "array", "items": {"$ref": "#/$defs/session"}},
+    "choices": {
+      "type": "object",
+      "description": "Exercise id -> which option the runner does when the program says \"X or Y\" (for example squat -> leg-press). Asked once, used for the Garmin exercise name.",
+      "additionalProperties": {"type": "string", "pattern": "^[a-z0-9-]+$"}
+    }
   },
   "$defs": {
     "session": {

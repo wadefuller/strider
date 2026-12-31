@@ -151,6 +151,7 @@ python3 tools/coach.py strength-show examples/10k/plan.json --from 2027-04-26 --
 python3 tools/coach.py lifts examples/10k/plan.json
 python3 tools/coach.py lifts examples/10k/plan.json --csv /tmp/lifts.csv
 python3 tools/coach.py strength-log examples/10k/plan.json --date 2027-04-28 --lift "squat 2x5 at 85 kg, 3 left" --dry-run
+python3 tools/coach.py strength-workouts examples/10k/plan.json -o /tmp/strength --from 2027-04-22
 ```
 
 `coach.py today` exits 3 when the Garmin data is stale, so a scheduled job can tell "not synced" from "rest day". `coach.py strength` exits 2 when the health check holds the program and 3 when the data is stale.
@@ -227,6 +228,7 @@ Each rule in Strider either rests on a published study or is labeled a coaching 
 - **Garmin only**, through an unofficial API (below). Running power and form metrics need a watch that records them; everything degrades to pace and heart rate without them.
 - **The lap-analysis tools were rewritten for this release** from the behavior of the original private scripts, and are covered by tests against synthetic laps. Garmin workout upload follows the server's documented format but has been exercised less than the read path.
 - **No TrainingPeaks sync.** TrainingPeaks grants API access only to approved commercial developers, not for personal use, so Strider keeps its own lifting log (`lifts.json`, exportable to CSV). If TrainingPeaks is connected to Garmin Connect, the watch's strength activities reach it through that sync instead.
+- **Strength workouts on the watch.** The basic Garmin strength upload (sets, reps, rests, exercise categories) has been checked on one Forerunner 965. The full form Strider now sends (Garmin's exercise names, timed holds, target weights) follows garmin_mcp's documentation but has not yet been checked on a watch. Weights are sent in kilograms, the only unit garmin_mcp documents.
 - **Watch-detected strength sets** (exercise names and rep counts) are often wrong. Strider imports them only after you confirm them, and never edits sets on your Garmin account.
 - **Per-second form analysis** needs the optional `fitparse` package and a downloaded `.fit` file.
 - Claude is doing the coaching. It follows the rules in this repository, but it can still be wrong. The checks exist because it was.

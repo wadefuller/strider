@@ -35,7 +35,7 @@ DEMANDING = ("key", "test", "long", "race")
 # Garmin exercise categories (connect.garmin.com/web-data/exercises/Exercises.json, checked 2026-12-31).
 # create_strength_workout rejects any category not on Garmin's list, so only these are sent.
 GARMIN_CATEGORIES = {
-    "BANDED_EXERCISES", "CALF_RAISE", "CORE", "DEADLIFT", "HIP_RAISE", "HIP_STABILITY", "LUNGE", "PLANK",
+    "BANDED_EXERCISES", "BENCH_PRESS", "CALF_RAISE", "CORE", "DEADLIFT", "HIP_RAISE", "HIP_STABILITY", "LUNGE", "PLANK",
     "PLYO", "PUSH_UP", "ROW", "SQUAT", "SHOULDER_STABILITY", "TOTAL_BODY", "WARM_UP",
 }
 
@@ -544,13 +544,23 @@ def text(sess, units=None):
 
 
 def garmin_workout(sess, week_n=None):
-    """The arguments for garmin_mcp's create_strength_workout."""
+    """The arguments for garmin_mcp's create_strength_workout: the fallback when upload_workout is not available.
+
+    That tool writes "<name>: N sets x R reps" into each step itself, so the name carries only what it
+    leaves out (the rep range, reps in reserve, a hold's length). It has no time steps, so a hold is sent
+    as one rep with its length in the name, and no weight field. garmin_strength.workout has neither gap.
+    """
     name = "Strider%s %s %s" % ((" W%d" % week_n) if week_n else "", sess["date"], sess["title"].replace("Strength: ", ""))
     exercises = []
     for x in sess["exercises"]:
         top = x["reps"].split("-")[-1].replace(" s", "")
-        reps = int(top) if top.isdigit() and not x["reps"].endswith("s") else 1
-        ex = {"name": _reps_text(x)[:120], "sets": x["sets"], "reps": reps, "rest_seconds": x["rest_s"]}
+        hold = x["reps"].endswith("s")
+        reps = int(top) if top.isdigit() and not hold else 1
+        extra = [x["reps"] + (" each side" if x.get("each_side") else "")] if (hold or "-" in x["reps"] or x.get("each_side")) else []
+        if "rir" in x:
+            extra.append("%d in reserve" % x["rir"])
+        label = x["name"] + (" (%s)" % ", ".join(extra) if extra else "")
+        ex = {"name": label[:120], "sets": x["sets"], "reps": reps, "rest_seconds": x["rest_s"]}
         if x.get("garmin_category") in GARMIN_CATEGORIES:
             ex["category"] = x["garmin_category"]
         exercises.append(ex)

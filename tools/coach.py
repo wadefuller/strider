@@ -22,7 +22,8 @@
                     [--soreness N] [--rir N] [--hurt-key] [--note TEXT] [--lifts FILE] [--unit kg|lb]
   coach.py strength-show PLAN [--from DATE] [--to DATE] [--lifts FILE]
   coach.py lifts PLAN [--lifts FILE] [--all] [--from DATE] [--to DATE] [--unit kg|lb] [--csv OUT] [--json]
-  coach.py strength-workouts PLAN -o DIR [--from DATE] [--to DATE]
+  coach.py strength-workouts PLAN -o DIR [--from DATE] [--to DATE] [--lifts FILE] [--choose ID=OPTION ...] [--unit kg|lb]
+                    [--simple]   upload_workout bodies (exercise keys, timed holds, next target weights); --simple: create_strength_workout arguments
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from strider import blockgen, calendar, decisions, fitform, judge, laps, lifts, paces, race, snapshot, strength, sweep, today, workout  # noqa: E402
+from strider import blockgen, calendar, decisions, fitform, garmin_strength, judge, laps, lifts, paces, race, snapshot, strength, sweep, today, workout  # noqa: E402
 from strider import plan as P  # noqa: E402
 from strider.units import fmt_clock, fmt_pace, parse_clock  # noqa: E402
 
@@ -470,15 +471,48 @@ def cmd_strength_workouts(a):
     plan = P.load(a.plan)
     os.makedirs(a.out, exist_ok=True)
     weeks = dict((day["date"], w["n"]) for w in plan["weeks"] for day in [{"date": (dt.date.fromisoformat(w["start"]) + dt.timedelta(days=k)).isoformat()} for k in range(7)])
-    n = 0
-    for s in _strength_between(plan, a.start, a.end):
-        if s["status"] != "planned":
-            continue
-        path = os.path.join(a.out, "strength-%s.json" % s["date"])
-        with open(path, "w") as fh:
-            json.dump(strength.garmin_workout(s, weeks.get(s["date"])), fh, indent=2)
-        n += 1
-    print("wrote %d strength workouts to %s (arguments for create_strength_workout)" % (n, a.out))
+    path = a.lifts or lifts.default_path(a.plan)
+    saved = lifts.load(path)
+    if a.choose:
+        if saved is None and not a.unit:
+            print("no lifts.json yet: add --unit kg or --unit lb so it can be created with the runner's unit")
+            return 1
+        saved = saved or lifts.empty(a.unit)
+        picks = saved.setdefault("choices", {})
+        for item in a.choose:
+            ex_id, _, option = item.partition("=")
+            known = set(o[0] for lvl in garmin_strength.OPTIONS.get(ex_id, {}).values() for o in lvl)
+            if option not in known:
+                print("unknown choice %s: options for %s are %s" % (item, ex_id, ", ".join(sorted(known)) or "none"))
+                return 1
+            picks[ex_id] = option
+        lifts.save(saved, path)
+        print("remembered %s in %s" % (", ".join(a.choose), path))
+    history = lifts.history_for(plan, path)
+    unit = a.unit or (saved or {}).get("unit")
+    sessions = [s for s in _strength_between(plan, a.start, a.end) if s["status"] == "planned"]
+    upcoming = [s for s in sessions if s["date"] >= (a.start or dt.date.today().isoformat())]
+    weights = garmin_strength.next_weights(upcoming, history, unit)
+    asks = {}
+    for s in sessions:
+        out = os.path.join(a.out, "strength-%s.json" % s["date"])
+        if a.simple:
+            body = strength.garmin_workout(s, weeks.get(s["date"]))
+        else:
+            body, need = garmin_strength.workout(s, weeks.get(s["date"]), history, weights.get(s["date"]))
+            for q in need:
+                asks[q["id"]] = q
+        with open(out, "w") as fh:
+            json.dump(body, fh, indent=2)
+            fh.write("\n")
+    tool = "create_strength_workout arguments" if a.simple else "upload_workout bodies"
+    print("wrote %d strength workouts to %s (%s)" % (len(sessions), a.out, tool))
+    if not a.simple:
+        carried = sum(len(w) for w in weights.values())
+        print("target weights: %d, on the next session of each logged lift; none without a logged session" % carried)
+    for q in asks.values():
+        print("ask once: %s, which one? (%s) then re-run with --choose %s=<option>; it is remembered in lifts.json"
+              % (q["name"], " / ".join(q["options"]), q["id"]))
     return 0
 
 
@@ -535,7 +569,9 @@ def main(argv=None):
     p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end"); p.add_argument("--unit", choices=lifts.UNITS)
     p.add_argument("--csv"); p.add_argument("--json", action="store_true")
     p = add("strength-workouts", cmd_strength_workouts); p.add_argument("-o", "--out", required=True)
-    p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end")
+    p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end"); p.add_argument("--lifts")
+    p.add_argument("--choose", action="append", default=[]); p.add_argument("--unit", choices=["kg", "lb"])
+    p.add_argument("--simple", action="store_true")
     a = ap.parse_args(argv)
     return a.fn(a)
 
