@@ -1549,74 +1549,54 @@
     "sessions": [
       {
         "date": "2027-02-08",
-        "title": "Strength: technique, legs and core",
+        "title": "Strength: technique, lighter legs and core",
         "stage": "technique",
         "phase": "base",
-        "minutes": 24,
+        "minutes": 18,
         "exercises": [
           {
-            "id": "squat",
-            "name": "Rear-foot-elevated split squat, 3 s down",
+            "id": "stepup",
+            "name": "Step-up onto a chair, step down under control",
             "sets": 2,
-            "reps": "10-12",
-            "rest_s": 75,
-            "lower": true,
-            "garmin_category": "SQUAT",
-            "alternatives": {
-              "gym": "Back squat or leg press",
-              "home": "Goblet squat (dumbbell or kettlebell)"
-            },
-            "rir": 4,
-            "each_side": true
-          },
-          {
-            "id": "hinge",
-            "name": "Single-leg Romanian deadlift, slow",
-            "sets": 2,
-            "reps": "10-12",
-            "rest_s": 75,
-            "lower": true,
-            "garmin_category": "DEADLIFT",
-            "alternatives": {
-              "gym": "Trap-bar or Romanian deadlift",
-              "home": "Dumbbell Romanian deadlift"
-            },
-            "rir": 4,
-            "each_side": true
-          },
-          {
-            "id": "soleus",
-            "name": "Bent-knee single-leg calf raise off a step",
-            "sets": 2,
-            "reps": "8-12",
+            "reps": "8-10",
             "rest_s": 60,
             "lower": true,
-            "garmin_category": "CALF_RAISE",
+            "garmin_category": "LUNGE",
             "alternatives": {
-              "gym": "Seated calf raise, 3 s down",
-              "home": "Bent-knee calf raise holding a dumbbell"
+              "gym": "Weighted step-up, knee height",
+              "home": "Dumbbell step-up, knee height"
             },
-            "rir": 2,
+            "rir": 4,
             "each_side": true
           },
           {
-            "id": "side_plank",
-            "name": "Side plank",
+            "id": "bridge",
+            "name": "Single-leg hip raise, foot on a chair",
             "sets": 2,
-            "reps": "20 s",
-            "rest_s": 30,
-            "lower": false,
-            "garmin_category": "PLANK",
+            "reps": "10-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "HIP_RAISE",
+            "alternatives": {
+              "gym": "Barbell hip thrust",
+              "home": "Single-leg hip thrust, dumbbell on the hip"
+            },
+            "rir": 4,
             "each_side": true
           },
           {
-            "id": "dead_bug",
-            "name": "Dead bug",
+            "id": "row",
+            "name": "Inverted row under a sturdy table",
             "sets": 2,
-            "reps": "8",
-            "rest_s": 30,
+            "reps": "10-12",
+            "rest_s": 60,
             "lower": false,
-            "garmin_category": "HIP_STABILITY"
+            "garmin_category": "ROW",
+            "alternatives": {
+              "gym": "Seated cable row",
+              "home": "One-arm dumbbell row"
+            },
+            "rir": 3
           }
         ],
         "status": "done",
@@ -1630,19 +1610,98 @@
         "title": "Strength: technique, legs and core",
         "stage": "technique",
         "phase": "base",
+        "minutes": 24,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Rear-foot-elevated split squat, 3 s down",
+            "sets": 2,
+            "reps": "10-12",
+            "rest_s": 75,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "gym": "Back squat or leg press",
+              "home": "Goblet squat (dumbbell or kettlebell)"
+            },
+            "rir": 4,
+            "each_side": true
+          },
+          {
+            "id": "hinge",
+            "name": "Single-leg Romanian deadlift, slow",
+            "sets": 2,
+            "reps": "10-12",
+            "rest_s": 75,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "gym": "Trap-bar or Romanian deadlift",
+              "home": "Dumbbell Romanian deadlift"
+            },
+            "rir": 4,
+            "each_side": true
+          },
+          {
+            "id": "soleus",
+            "name": "Bent-knee single-leg calf raise off a step",
+            "sets": 2,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "CALF_RAISE",
+            "alternatives": {
+              "gym": "Seated calf raise, 3 s down",
+              "home": "Bent-knee calf raise holding a dumbbell"
+            },
+            "rir": 2,
+            "each_side": true
+          },
+          {
+            "id": "side_plank",
+            "name": "Side plank",
+            "sets": 2,
+            "reps": "20 s",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "PLANK",
+            "each_side": true
+          },
+          {
+            "id": "dead_bug",
+            "name": "Dead bug",
+            "sets": 2,
+            "reps": "8",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "HIP_STABILITY"
+          }
+        ],
+        "status": "done",
+        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "log": {
+          "soreness": 2,
+          "rir": 4
+        }
+      },
+      {
+        "date": "2027-02-15",
+        "title": "Strength: technique, lighter legs and core",
+        "stage": "technique",
+        "phase": "base",
         "minutes": 18,
         "exercises": [
           {
-            "id": "split",
-            "name": "Split squat, 3 s down",
+            "id": "stepup",
+            "name": "Step-up onto a chair, step down under control",
             "sets": 2,
             "reps": "8-10",
-            "rest_s": 75,
+            "rest_s": 60,
             "lower": true,
             "garmin_category": "LUNGE",
             "alternatives": {
-              "gym": "Barbell or dumbbell split squat",
-              "home": "Dumbbell split squat"
+              "gym": "Weighted step-up, knee height",
+              "home": "Dumbbell step-up, knee height"
             },
             "rir": 4,
             "each_side": true
@@ -1678,14 +1737,13 @@
           }
         ],
         "status": "done",
-        "notes": "After the run, not before it: hard days hard, easy days easy.",
         "log": {
           "soreness": 2,
           "rir": 4
         }
       },
       {
-        "date": "2027-02-15",
+        "date": "2027-02-17",
         "title": "Strength: technique, legs and core",
         "stage": "technique",
         "phase": "base",
@@ -1757,64 +1815,6 @@
           }
         ],
         "status": "done",
-        "log": {
-          "soreness": 2,
-          "rir": 4
-        }
-      },
-      {
-        "date": "2027-02-17",
-        "title": "Strength: technique, legs and core",
-        "stage": "technique",
-        "phase": "base",
-        "minutes": 18,
-        "exercises": [
-          {
-            "id": "split",
-            "name": "Split squat, 3 s down",
-            "sets": 2,
-            "reps": "8-10",
-            "rest_s": 75,
-            "lower": true,
-            "garmin_category": "LUNGE",
-            "alternatives": {
-              "gym": "Barbell or dumbbell split squat",
-              "home": "Dumbbell split squat"
-            },
-            "rir": 4,
-            "each_side": true
-          },
-          {
-            "id": "bridge",
-            "name": "Single-leg hip raise, foot on a chair",
-            "sets": 2,
-            "reps": "10-12",
-            "rest_s": 60,
-            "lower": true,
-            "garmin_category": "HIP_RAISE",
-            "alternatives": {
-              "gym": "Barbell hip thrust",
-              "home": "Single-leg hip thrust, dumbbell on the hip"
-            },
-            "rir": 4,
-            "each_side": true
-          },
-          {
-            "id": "row",
-            "name": "Inverted row under a sturdy table",
-            "sets": 2,
-            "reps": "10-12",
-            "rest_s": 60,
-            "lower": false,
-            "garmin_category": "ROW",
-            "alternatives": {
-              "gym": "Seated cable row",
-              "home": "One-arm dumbbell row"
-            },
-            "rir": 3
-          }
-        ],
-        "status": "done",
         "notes": "After the run, not before it: hard days hard, easy days easy.",
         "log": {
           "soreness": 2,
@@ -1823,6 +1823,64 @@
       },
       {
         "date": "2027-02-22",
+        "title": "Strength: build, lighter legs and core",
+        "stage": "build",
+        "phase": "build",
+        "minutes": 21,
+        "exercises": [
+          {
+            "id": "stepup",
+            "name": "Step-up onto a chair, step down under control",
+            "sets": 2,
+            "reps": "8-10",
+            "rest_s": 75,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "gym": "Weighted step-up, knee height",
+              "home": "Dumbbell step-up, knee height"
+            },
+            "rir": 3,
+            "each_side": true
+          },
+          {
+            "id": "bridge",
+            "name": "Single-leg hip raise, foot on a chair",
+            "sets": 3,
+            "reps": "8-10",
+            "rest_s": 75,
+            "lower": true,
+            "garmin_category": "HIP_RAISE",
+            "alternatives": {
+              "gym": "Barbell hip thrust",
+              "home": "Single-leg hip thrust, dumbbell on the hip"
+            },
+            "rir": 3,
+            "each_side": true
+          },
+          {
+            "id": "row",
+            "name": "Inverted row under a sturdy table",
+            "sets": 2,
+            "reps": "8-10",
+            "rest_s": 75,
+            "lower": false,
+            "garmin_category": "ROW",
+            "alternatives": {
+              "gym": "Seated cable row",
+              "home": "One-arm dumbbell row"
+            },
+            "rir": 2
+          }
+        ],
+        "status": "done",
+        "log": {
+          "soreness": 2,
+          "rir": 3
+        }
+      },
+      {
+        "date": "2027-02-24",
         "title": "Strength: build, legs and core",
         "stage": "build",
         "phase": "build",
@@ -1866,64 +1924,6 @@
             "rest_s": 60,
             "lower": true,
             "garmin_category": "PLYO"
-          }
-        ],
-        "status": "done",
-        "log": {
-          "soreness": 2,
-          "rir": 3
-        }
-      },
-      {
-        "date": "2027-02-24",
-        "title": "Strength: build, legs and core",
-        "stage": "build",
-        "phase": "build",
-        "minutes": 26,
-        "exercises": [
-          {
-            "id": "split",
-            "name": "Split squat, 3 s down",
-            "sets": 3,
-            "reps": "6-8",
-            "rest_s": 120,
-            "lower": true,
-            "garmin_category": "LUNGE",
-            "alternatives": {
-              "gym": "Barbell or dumbbell split squat",
-              "home": "Dumbbell split squat"
-            },
-            "rir": 3,
-            "each_side": true
-          },
-          {
-            "id": "bridge",
-            "name": "Single-leg hip raise, foot on a chair",
-            "sets": 3,
-            "reps": "8-10",
-            "rest_s": 90,
-            "lower": true,
-            "garmin_category": "HIP_RAISE",
-            "alternatives": {
-              "gym": "Barbell hip thrust",
-              "home": "Single-leg hip thrust, dumbbell on the hip"
-            },
-            "rir": 3,
-            "each_side": true
-          },
-          {
-            "id": "row",
-            "name": "Inverted row under a sturdy table",
-            "sets": 2,
-            "reps": "8-10",
-            "rest_s": 75,
-            "lower": false,
-            "garmin_category": "ROW",
-            "alternatives": {
-              "gym": "Seated cable row",
-              "home": "One-arm dumbbell row"
-            },
-            "rir": 2
           }
         ],
         "status": "done",
@@ -2011,6 +2011,64 @@
       },
       {
         "date": "2027-03-08",
+        "title": "Strength: build, lighter legs and core",
+        "stage": "build",
+        "phase": "build",
+        "minutes": 21,
+        "exercises": [
+          {
+            "id": "stepup",
+            "name": "Step-up onto a chair, step down under control",
+            "sets": 2,
+            "reps": "8-10",
+            "rest_s": 75,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "gym": "Weighted step-up, knee height",
+              "home": "Dumbbell step-up, knee height"
+            },
+            "rir": 3,
+            "each_side": true
+          },
+          {
+            "id": "bridge",
+            "name": "Single-leg hip raise, foot on a chair",
+            "sets": 3,
+            "reps": "8-10",
+            "rest_s": 75,
+            "lower": true,
+            "garmin_category": "HIP_RAISE",
+            "alternatives": {
+              "gym": "Barbell hip thrust",
+              "home": "Single-leg hip thrust, dumbbell on the hip"
+            },
+            "rir": 3,
+            "each_side": true
+          },
+          {
+            "id": "row",
+            "name": "Inverted row under a sturdy table",
+            "sets": 2,
+            "reps": "8-10",
+            "rest_s": 75,
+            "lower": false,
+            "garmin_category": "ROW",
+            "alternatives": {
+              "gym": "Seated cable row",
+              "home": "One-arm dumbbell row"
+            },
+            "rir": 2
+          }
+        ],
+        "status": "done",
+        "log": {
+          "soreness": 2,
+          "rir": 3
+        }
+      },
+      {
+        "date": "2027-03-10",
         "title": "Strength: build, legs and core",
         "stage": "build",
         "phase": "build",
@@ -2054,64 +2112,6 @@
             "rest_s": 60,
             "lower": true,
             "garmin_category": "PLYO"
-          }
-        ],
-        "status": "done",
-        "log": {
-          "soreness": 2,
-          "rir": 3
-        }
-      },
-      {
-        "date": "2027-03-10",
-        "title": "Strength: build, legs and core",
-        "stage": "build",
-        "phase": "build",
-        "minutes": 26,
-        "exercises": [
-          {
-            "id": "split",
-            "name": "Split squat, 3 s down",
-            "sets": 3,
-            "reps": "6-8",
-            "rest_s": 120,
-            "lower": true,
-            "garmin_category": "LUNGE",
-            "alternatives": {
-              "gym": "Barbell or dumbbell split squat",
-              "home": "Dumbbell split squat"
-            },
-            "rir": 3,
-            "each_side": true
-          },
-          {
-            "id": "bridge",
-            "name": "Single-leg hip raise, foot on a chair",
-            "sets": 3,
-            "reps": "8-10",
-            "rest_s": 90,
-            "lower": true,
-            "garmin_category": "HIP_RAISE",
-            "alternatives": {
-              "gym": "Barbell hip thrust",
-              "home": "Single-leg hip thrust, dumbbell on the hip"
-            },
-            "rir": 3,
-            "each_side": true
-          },
-          {
-            "id": "row",
-            "name": "Inverted row under a sturdy table",
-            "sets": 2,
-            "reps": "8-10",
-            "rest_s": 75,
-            "lower": false,
-            "garmin_category": "ROW",
-            "alternatives": {
-              "gym": "Seated cable row",
-              "home": "One-arm dumbbell row"
-            },
-            "rir": 2
           }
         ],
         "status": "done",

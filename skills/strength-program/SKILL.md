@@ -5,7 +5,7 @@ description: "Optional strength program built around the goal race: a short inte
 
 # Strength program
 
-Optional. Running always comes first: strength never lands the day before a key session, test, long run or race, lower-body work stops ten days out, and when days or recovery conflict, strength is cut first. The program is written by code (`coach.py strength`), not improvised: your job is the interview, the health check and explaining the result.
+Optional. Running always comes first: strength never lands the day before a key session, test, long run or race, lower-body work stops ten days out, and when days or recovery conflict, strength is cut first. The heavier session (A) goes on the key-run day, after the run, so the hard day stays hard and the soreness has the most time to clear before the next one; the other session (B) is the lighter one, because it can sit two days before the next key run. If none of the runner's strength days is a key-run day, the heavier session goes on the allowed day with the most recovery before the next key session or long run, and the tool says so: offer to add the key-run day to their strength days. The program is written by code (`coach.py strength`), not improvised: your job is the interview, the health check and explaining the result.
 
 Shared rules: `../../reference/decisions.md`, `../../reference/decision-rules.md`, `../../reference/propagation.md`, `../../reference/garmin.md`. Method and sources: `../../docs/methodology.md` ("Strength program"). Tools: `../../tools/coach.py` (`${CLAUDE_PLUGIN_ROOT}/tools/coach.py` when installed as a plugin).
 
@@ -55,7 +55,7 @@ The tool picks the track from experience and runway:
 
 The last 9 days before the race have upper-body and core work only; the last 3 days have nothing.
 
-Show: the track and why, a sample week alongside the running (`coach.py strength-show plan.json --from DATE --to DATE` after writing, or the `sessions` from the JSON), every exercise with sets, reps, reps in reserve and rest, its substitutes at the other equipment levels, and any notes about weeks where strength was dropped. Explain reps in reserve once: stop each set when you could still do that many more good reps; there is no max testing.
+Show: the track and why, a sample week alongside the running (`coach.py strength-show plan.json --from DATE --to DATE` after writing, or the `sessions` from the JSON), every exercise with sets, reps, reps in reserve and rest, its substitutes at the other equipment levels, which session is the heavier one (on the key-run day, after the run) and which is lighter (titled "lighter legs and core"), and any notes about weeks where strength was dropped or the key-run day was not available. Explain reps in reserve once: stop each set when you could still do that many more good reps; there is no max testing.
 
 Ask for changes. Then write it: the same command with `--write`. It validates the whole plan and refuses to write if a rule is broken.
 

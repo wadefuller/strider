@@ -101,7 +101,7 @@ def test_strength_cases(prof, health, track, status, tmp_path):
     assert result["status"] == status and block["track"] == track
     if track:
         lower = [s["date"] for s in block["sessions"] if any(x["lower"] for x in s["exercises"])]
-        assert max(lower) == "2027-04-05" and max(s["date"] for s in block["sessions"]) <= "2027-04-14"
+        assert max(lower) == "2027-04-08" and max(s["date"] for s in block["sessions"]) <= "2027-04-14"
         names = " ".join(x["name"] for s in block["sessions"] for x in s["exercises"]).lower()
         if prof["equipment"] == "bodyweight":
             assert not any(w in names for w in ("barbell", "dumbbell", "kettlebell", "machine"))

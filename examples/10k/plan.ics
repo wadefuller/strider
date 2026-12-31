@@ -9,10 +9,11 @@ DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 SUMMARY:Done: W1 Easy 8 km + 6 strides
 DESCRIPTION:8.0 km easy\; 6 x 20 s strides. HR cap 150.\nDone: Strength: 
- heavy\, legs and core\, about 44 min: Back squat or leg press 4 x 3-5 re
- ps\, 2 in reserve\; Trap-bar or Romanian deadlift 3 x 3-5 reps\, 2 in re
- serve\; Box jump\, step down 3 x 5 reps\; Weighted step-up\, knee height
-  3 x 8-12 reps each side\, 2 in reserve.
+ heavy\, lighter legs and core\, about 31 min: Weighted step-up\, knee he
+ ight 3 x 6-8 reps each side\, 3 in reserve\; Barbell hip thrust 3 x 6-8 
+ reps\, 3 in reserve\; Standing calf raise on a machine or Smith bar\, 3 
+ s down 2 x 8-12 reps\, 3 in reserve\; Seated cable row 2 x 6-8 reps\, 2 
+ in reserve\; Dead bug 2 x 8 reps.
 END:VEVENT
 BEGIN:VEVENT
 UID:strider-2027-05-16-2027-03-24@strider
@@ -23,11 +24,10 @@ SUMMARY:Done: W1 4 x 5 min at threshold
 DESCRIPTION:2.5 km warm-up\; 4 x (5:00 min at 4:01 to 4:09/km\, HR cap 16
  8\, 1:00 min jog)\; 2.0 km cool-down.\nGo/no-go: under 12h of recovery t
  ime left\, go. 12 to 24h\, the heart-rate cap is absolute. Over 24h\, mo
- ve it a day.\nDone: Strength: heavy\, legs and core\, about 37 min: Barb
- ell or dumbbell split squat 3 x 4-6 reps each side\, 2 in reserve\; Barb
- ell hip thrust 3 x 5-8 reps\, 2 in reserve\; Standing calf raise on a ma
- chine or Smith bar\, 3 s down 3 x 8-12 reps\, 2 in reserve\; Seated cabl
- e row 2 x 6-8 reps\, 2 in reserve\; Dead bug 2 x 8 reps.
+ ve it a day.\nDone: Strength: heavy\, legs and core\, about 44 min: Back
+  squat or leg press 4 x 3-5 reps\, 2 in reserve\; Trap-bar or Romanian d
+ eadlift 3 x 3-5 reps\, 2 in reserve\; Box jump\, step down 3 x 5 reps\; 
+ Weighted step-up\, knee height 3 x 8-12 reps each side\, 2 in reserve.
 END:VEVENT
 BEGIN:VEVENT
 UID:strider-2027-05-16-2027-03-25@strider
@@ -52,10 +52,11 @@ DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:Done: W2 Easy 8.5 km + 6 strides
 DESCRIPTION:8.5 km easy\; 6 x 20 s strides. HR cap 150.\nDone: Strength: 
- heavy\, legs and core\, about 44 min: Back squat or leg press 4 x 3-5 re
- ps\, 2 in reserve\; Trap-bar or Romanian deadlift 3 x 3-5 reps\, 2 in re
- serve\; Box jump\, step down 3 x 5 reps\; Weighted step-up\, knee height
-  3 x 8-12 reps each side\, 2 in reserve.
+ heavy\, lighter legs and core\, about 31 min: Weighted step-up\, knee he
+ ight 3 x 6-8 reps each side\, 3 in reserve\; Barbell hip thrust 3 x 6-8 
+ reps\, 3 in reserve\; Standing calf raise on a machine or Smith bar\, 3 
+ s down 2 x 8-12 reps\, 3 in reserve\; Seated cable row 2 x 6-8 reps\, 2 
+ in reserve\; Dead bug 2 x 8 reps.
 END:VEVENT
 BEGIN:VEVENT
 UID:strider-2027-05-16-2027-03-31@strider
@@ -66,11 +67,11 @@ SUMMARY:Done: W2 3 x 8 min at threshold
 DESCRIPTION:2.5 km warm-up\; 3 x (8:00 min at 4:01 to 4:09/km\, HR cap 16
  8\, 1:30 min jog)\; 2.0 km cool-down.\nGo/no-go: under 12h of recovery t
  ime left\, go. 12 to 24h\, the heart-rate cap is absolute. Over 24h\, mo
- ve it a day.\nSkipped: Strength: heavy\, legs and core\, about 37 min: B
- arbell or dumbbell split squat 3 x 4-6 reps each side\, 2 in reserve\; B
- arbell hip thrust 3 x 5-8 reps\, 2 in reserve\; Standing calf raise on a
-  machine or Smith bar\, 3 s down 3 x 8-12 reps\, 2 in reserve\; Seated c
- able row 2 x 6-8 reps\, 2 in reserve\; Dead bug 2 x 8 reps.
+ ve it a day.\nSkipped: Strength: heavy\, legs and core\, about 44 min: B
+ ack squat or leg press 4 x 3-5 reps\, 2 in reserve\; Trap-bar or Romania
+ n deadlift 3 x 3-5 reps\, 2 in reserve\; Box jump\, step down 3 x 5 reps
+ \; Weighted step-up\, knee height 3 x 8-12 reps each side\, 2 in reserve
+ .
 END:VEVENT
 BEGIN:VEVENT
 UID:strider-2027-05-16-2027-04-01@strider
@@ -95,10 +96,11 @@ DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
 SUMMARY:Done: W3 Easy 9 km + 6 strides
 DESCRIPTION:9.0 km easy\; 6 x 20 s strides. HR cap 150.\nDone: Strength: 
- heavy\, legs and core\, about 44 min: Back squat or leg press 4 x 3-5 re
- ps\, 2 in reserve\; Trap-bar or Romanian deadlift 3 x 3-5 reps\, 2 in re
- serve\; Box jump\, step down 3 x 5 reps\; Weighted step-up\, knee height
-  3 x 8-12 reps each side\, 2 in reserve.
+ heavy\, lighter legs and core\, about 31 min: Weighted step-up\, knee he
+ ight 3 x 6-8 reps each side\, 3 in reserve\; Barbell hip thrust 3 x 6-8 
+ reps\, 3 in reserve\; Standing calf raise on a machine or Smith bar\, 3 
+ s down 2 x 8-12 reps\, 3 in reserve\; Seated cable row 2 x 6-8 reps\, 2 
+ in reserve\; Dead bug 2 x 8 reps.
 END:VEVENT
 BEGIN:VEVENT
 UID:strider-2027-05-16-2027-04-07@strider
@@ -109,11 +111,10 @@ SUMMARY:Moved: W3 3 x 10 min at threshold
 DESCRIPTION:2.5 km warm-up\; 3 x (10:00 min at 4:01 to 4:09/km\, HR cap 1
  68\, 2:00 min jog)\; 2.0 km cool-down.\nGo/no-go: under 12h of recovery 
  time left\, go. 12 to 24h\, the heart-rate cap is absolute. Over 24h\, m
- ove it a day.\nDone: Strength: heavy\, legs and core\, about 37 min: Bar
- bell or dumbbell split squat 3 x 4-6 reps each side\, 2 in reserve\; Bar
- bell hip thrust 3 x 5-8 reps\, 2 in reserve\; Standing calf raise on a m
- achine or Smith bar\, 3 s down 3 x 8-12 reps\, 2 in reserve\; Seated cab
- le row 2 x 6-8 reps\, 2 in reserve\; Dead bug 2 x 8 reps.
+ ove it a day.\nDone: Strength: heavy\, legs and core\, about 44 min: Bac
+ k squat or leg press 4 x 3-5 reps\, 2 in reserve\; Trap-bar or Romanian 
+ deadlift 3 x 3-5 reps\, 2 in reserve\; Box jump\, step down 3 x 5 reps\;
+  Weighted step-up\, knee height 3 x 8-12 reps each side\, 2 in reserve.
 END:VEVENT
 BEGIN:VEVENT
 UID:strider-2027-05-16-2027-04-08@strider

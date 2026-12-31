@@ -3,8 +3,8 @@ name: strength-bodyweight
 expected_outcome: |
   A regular lifter with bodyweight only, three weeks from the race. The coach builds the program with
   coach.py strength: bodyweight exercises (single-leg squats, single-leg Romanian deadlifts, calf raises
-  off a step), sets with reps in reserve, Mondays only in the next two weeks because of the plan's
-  rules, the last lower-body session on 5 April, upper body and core only after that, nothing in the
+  off a step), sets with reps in reserve, one session a week on Thursday (the key run is on Wednesday,
+  not one of their days, so the session goes where it leaves the most recovery), the last lower-body session on 8 April, upper body and core only after that, nothing in the
   last three days.
 context:
   scaffold_script: place-files.sh

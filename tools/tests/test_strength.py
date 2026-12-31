@@ -102,7 +102,9 @@ def test_low_recovery_makes_the_first_week_technique():
 
 def _rule_violations(plan):
     race = dt.date.fromisoformat(plan["race"]["date"])
-    demanding = dict((d["date"], d["kind"]) for _, d in P.all_days(plan) if d["kind"] in ("key", "test", "long", "race"))
+    demanding = dict(((d.get("ran_on") if d.get("status") == "moved" else None) or d["date"], d["kind"])
+                     for _, d in P.all_days(plan) if d["kind"] in ("key", "test", "long", "race")
+                     and d.get("status") not in ("missed", "skipped"))
     out = []
     dates = []
     for s in plan["strength"]["sessions"]:
@@ -149,6 +151,63 @@ def test_key_days_come_first_and_get_the_after_the_run_note():
     assert wed and all("After the run" in s.get("notes", "") for s in wed)
 
 
+def _lower_sets(s):
+    return sum(x["sets"] for x in (s["exercises"] if isinstance(s, dict) else s) if x["lower"])
+
+
+def test_heavier_session_goes_on_the_key_run_day_and_the_other_day_is_lighter():
+    """Mon/Wed/Fri, key runs on Wednesdays: session A after Wednesday's run, the lighter B on Monday."""
+    plan = bare()
+    block, _ = program(plan, profile(experience="some", limiter="late_fade", days=["Mon", "Wed", "Fri"], minutes=40))
+    by_date = dict((s["date"], s) for s in block["sessions"])
+    mon, wed = by_date["2027-03-08"], by_date["2027-03-10"]           # week 5; 4 x 8 min at threshold on Wednesday
+    assert wed["exercises"][0]["id"] == "squat" and "After the run" in wed["notes"] and "lighter" not in wed["title"]
+    assert "lighter" in mon["title"] and not any(x["id"] in ("squat", "hinge", "split") for x in mon["exercises"])
+    assert _lower_sets(mon) < _lower_sets(wed)
+    keys = S._key_dates(plan)
+    for s in block["sessions"]:
+        if "lighter" not in s["title"] and s["stage"] != "upper_core":
+            assert s["date"] in keys, s["date"]                           # every heavier session is on a key day
+
+
+@pytest.mark.parametrize("stage", ["heavy", "technique", "build", "foundation"])
+@pytest.mark.parametrize("equipment", S.EQUIPMENT)
+def test_session_b_is_the_lighter_one(stage, equipment):
+    prof = profile(equipment=equipment, minutes=90)
+    a, b = S.build_session(stage, "A", prof), S.build_session(stage, "B", prof)
+    assert _lower_sets(b) <= _lower_sets(a)
+    assert not any(x["id"] == "split" or x["reps"] in ("3-5", "4-6") for x in b)
+    main_a = next(x for x in a if x["lower"] and "rir" in x)
+    main_b = next(x for x in b if x["lower"] and "rir" in x)
+    assert main_b["rir"] >= main_a["rir"]
+
+
+def test_one_session_a_week_stays_on_the_key_run_day():
+    block, notes = program(bare(), profile(days=["Mon", "Wed"], sessions_per_week=1))
+    keys = S._key_dates(bare())
+    for s in block["sessions"]:
+        if s["stage"] != "upper_core":
+            assert s["date"] in keys and "lighter" not in s["title"]
+    assert not any("key run is not on one of your strength days" in n for n in notes)
+
+
+def test_when_the_key_day_is_not_available_the_heavier_session_gets_the_most_recovery():
+    plan = bare()
+    block, notes = program(plan, profile(days=["Mon", "Thu"]))         # key runs are on Wednesdays
+    demanding = S._demanding_dates(plan)
+    by_week = {}
+    for s in block["sessions"]:
+        by_week.setdefault(dt.date.fromisoformat(s["date"]).isocalendar()[1], []).append(s)
+    for sessions in by_week.values():
+        heavy = [s for s in sessions if "lighter" not in s["title"] and s["stage"] != "upper_core"]
+        for s in heavy:
+            day = dt.date.fromisoformat(s["date"])
+            others = [dt.date.fromisoformat(x["date"]) for x in sessions if x is not s]
+            assert all(S._days_to_next_hard(day, demanding) >= S._days_to_next_hard(o, demanding) for o in others)
+    assert any("key run is not on one of your strength days" in n for n in notes)
+    assert _rule_violations(plan) == []
+
+
 def test_minutes_trim_the_session():
     short = program(bare(), profile(minutes=20))[0]["sessions"][0]
     long_ = program(bare(), profile(minutes=60))[0]["sessions"][0]
@@ -157,7 +216,7 @@ def test_minutes_trim_the_session():
 
 def test_bodyweight_heavy_sets_become_harder_single_leg_sets():
     block, _ = program(bare(), profile(equipment="bodyweight"))
-    heavy = next(s for s in block["sessions"] if s["stage"] == "heavy")
+    heavy = next(s for s in block["sessions"] if s["stage"] == "heavy" and "lighter" not in s["title"])
     main = heavy["exercises"][0]
     assert main["reps"] == "6-10" and main["rir"] == 1 and main.get("each_side")
     assert "gym" in main["alternatives"] and "home" in main["alternatives"]
@@ -216,14 +275,16 @@ def test_soreness_that_touched_a_key_session_cuts_even_when_mild():
 
 
 def test_an_easy_main_lift_adds_load_and_a_hard_one_holds_it():
-    plan = bare()
-    program(plan, profile())
-    a, b = plan["strength"]["sessions"][:2]
-    assert "add about 5%" in S.log_session(plan, a["date"], "done", soreness=1, rir=4)[0]
-    plan2 = bare()
-    program(plan2, profile())
-    a, b = plan2["strength"]["sessions"][:2]
-    assert "hold the load" in S.log_session(plan2, a["date"], "done", soreness=1, rir=1)[0]
+    for rir, word in ((4, "add about 5%"), (1, "hold the load")):
+        plan = bare()
+        program(plan, profile())
+        sessions = plan["strength"]["sessions"]
+        a = next(s for s in sessions if s["exercises"][0]["id"] == "squat")         # a heavier A session
+        nxt_a = next(s for s in sessions if s["date"] > a["date"] and s["exercises"][0]["id"] == "squat")
+        between = [s for s in sessions if a["date"] < s["date"] < nxt_a["date"]]
+        changes = S.log_session(plan, a["date"], "done", soreness=1, rir=rir)
+        assert word in changes[0] and changes[0].startswith(nxt_a["date"])
+        assert "squat" in nxt_a["notes"].lower() and not any("Last time" in s.get("notes", "") for s in between)
 
 
 def test_two_skips_in_a_row_ask_about_the_schedule():

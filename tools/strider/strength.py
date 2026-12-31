@@ -48,7 +48,7 @@ EXERCISES = {
     "split": (True, "LUNGE", {"gym": "Barbell or dumbbell split squat", "home": "Dumbbell split squat",
                               "bodyweight": "Split squat, 3 s down"}),
     "stepup": (True, "LUNGE", {"gym": "Weighted step-up, knee height", "home": "Dumbbell step-up, knee height",
-                               "bodyweight": "Step-up onto a chair, slow down"}),
+                               "bodyweight": "Step-up onto a chair, step down under control"}),
     "calf": (True, "CALF_RAISE", {"gym": "Standing calf raise on a machine or Smith bar, 3 s down",
                                   "home": "Single-leg calf raise holding a dumbbell, 3 s down",
                                   "bodyweight": "Single-leg calf raise off a step, 3 s down"}),
@@ -86,21 +86,23 @@ EMPHASIS = {
 }
 
 # (exercise, sets, reps, reps in reserve, rest seconds). Reps can be a range or a hold such as "30 s".
+# Session A is the heavier one and goes on the key-run day, after the run. Session B is lighter (step-ups rather than
+# split squats, fewer sets, more reps in reserve) because it can sit two days before the next key run. HEURISTIC.
 STAGES = {
     # runners who already lift
     "heavy": {"A": [("squat", 4, "3-5", 2, 180), ("hinge", 3, "3-5", 2, 180), ("jump", 3, "5", None, 60), "E1",
                     ("side_plank", 2, "30 s", None, 30)],
-              "B": [("split", 3, "4-6", 2, 150), ("bridge", 3, "5-8", 2, 120), "E2", ("row", 2, "6-8", 2, 90),
+              "B": [("stepup", 3, "6-8", 3, 90), ("bridge", 3, "6-8", 3, 90), "E2", ("row", 2, "6-8", 2, 90),
                     ("dead_bug", 2, "8", None, 30)]},
     "maintain_heavy": {"A": [("squat", 2, "3-5", 3, 180), ("hinge", 2, "3-5", 3, 180), ("jump", 2, "5", None, 60), "E1",
                              ("side_plank", 2, "30 s", None, 30)]},
     # non-lifters with time to progress
     "technique": {"A": [("squat", 2, "10-12", 4, 75), ("hinge", 2, "10-12", 4, 75), "E1", ("side_plank", 2, "20 s", None, 30),
                         ("dead_bug", 2, "8", None, 30)],
-                  "B": [("split", 2, "8-10", 4, 75), ("bridge", 2, "10-12", 4, 60), "E2", ("row", 2, "10-12", 3, 60)]},
+                  "B": [("stepup", 2, "8-10", 4, 60), ("bridge", 2, "10-12", 4, 60), "E2", ("row", 2, "10-12", 3, 60)]},
     "build": {"A": [("squat", 3, "6-8", 3, 120), ("hinge", 3, "6-8", 3, 120), ("pogo", 2, "10", None, 60), "E1",
                     ("side_plank", 2, "30 s", None, 30)],
-              "B": [("split", 3, "6-8", 3, 120), ("bridge", 3, "8-10", 3, 90), "E2", ("row", 2, "8-10", 2, 75)]},
+              "B": [("stepup", 2, "8-10", 3, 75), ("bridge", 3, "8-10", 3, 75), "E2", ("row", 2, "8-10", 2, 75)]},
     "maintain": {"A": [("squat", 2, "6-8", 3, 120), ("hinge", 2, "6-8", 3, 120), "E1", ("side_plank", 2, "30 s", None, 30)]},
     # low-soreness work for a non-lifter close to the race, or after a clinician's limits
     "foundation": {"A": [("calf", 2, "12-15", 3, 60), ("iso_split", 3, "30 s", None, 45), ("abductor", 2, "12-15", 3, 45),
@@ -246,8 +248,9 @@ def build_session(stage, variant, profile, cut=0):
             ex_id = e1 if row == "E1" else e2
             if ex_id in seen:
                 continue
-            row = (ex_id, 2 if stage in ("maintain", "maintain_heavy", "technique") else 3,
-                   "10" if ex_id == "pogo" else "8-12", None if ex_id == "pogo" else 2, 60)
+            light = stage in ("maintain", "maintain_heavy", "technique") or (variant == "B" and "B" in STAGES[stage])
+            row = (ex_id, 2 if light else 3, "10" if ex_id == "pogo" else "8-12",
+                   None if ex_id == "pogo" else (3 if variant == "B" else 2), 60)
         if row[0] in seen:
             continue
         seen.add(row[0])
@@ -258,9 +261,11 @@ def build_session(stage, variant, profile, cut=0):
     return out
 
 
-def _title(stage, exercises):
+def _title(stage, exercises, variant="A"):
     if not any(x["lower"] for x in exercises):
         return "Strength: upper body and core"
+    if variant == "B" and "B" in STAGES[stage]:
+        return "Strength: %s, lighter legs and core" % STAGE_TITLE[stage]
     return "Strength: %s, legs and core" % STAGE_TITLE[stage]
 
 
@@ -280,6 +285,20 @@ def _blocked(plan):
     for k in range(QUIET_DAYS + 1):
         blocked.setdefault((race - dt.timedelta(days=k)).isoformat(), "within %d days of the race" % QUIET_DAYS)
     return blocked
+
+
+def _demanding_dates(plan):
+    """Sorted dates of key sessions, tests, long runs and the race, where they will actually be run."""
+    out = []
+    for _, day in all_days(plan):
+        if day["kind"] in DEMANDING and day.get("status") not in ("missed", "skipped"):
+            out.append(_d(day.get("ran_on") or day["date"]) if day.get("status") == "moved" else _d(day["date"]))
+    return sorted(out)
+
+
+def _days_to_next_hard(date, demanding):
+    later = [d for d in demanding if d > date]
+    return (later[0] - date).days if later else 99
 
 
 def _key_dates(plan):
@@ -317,6 +336,8 @@ def build(plan, profile, screen_result, today=None):
                      "low-soreness work, and heavier lifting starts after the race." % max(0, weeks_to_cutoff))
     blocked = _blocked(plan)
     key_dates = _key_dates(plan)
+    demanding = _demanding_dates(plan)
+    off_key_weeks = []
     taken = [_d(s["date"]) for s in kept if s.get("status") != "skipped"]
     sessions = []
     wanted = int(profile["sessions_per_week"])
@@ -339,7 +360,9 @@ def build(plan, profile, screen_result, today=None):
             if date.isoformat() in blocked:
                 continue
             candidates.append(date)
-        candidates.sort(key=lambda x: (x.isoformat() not in key_dates, x))
+        # key-run days first (the heavier session goes there, after the run: hard days hard), then the day with
+        # the most recovery before the next key session or long run
+        candidates.sort(key=lambda x: (x.isoformat() not in key_dates, -_days_to_next_hard(x, demanding), x))
         stage_week = stage_for(track, week["phase"], week_index, days_left, profile["experience"],
                                screen_result.get("start_easy"))
         n = sessions_for_week(stage_week, week["phase"], week.get("down_week"), wanted)
@@ -353,7 +376,10 @@ def build(plan, profile, screen_result, today=None):
         if len(chosen) < n and not passed:
             notes.append("week %d: room for %d of %d strength sessions; running comes first, so %d %s dropped"
                          % (week["n"], len(chosen), n, n - len(chosen), "was" if n - len(chosen) == 1 else "were"))
-        for j, date in enumerate(sorted(chosen)):
+        heavy_day = chosen[0] if chosen else None          # candidates are ordered: key day, else most recovery
+        week_keys = [k for k in key_dates if monday.isoformat() <= k <= (monday + dt.timedelta(days=6)).isoformat()]
+        for date in sorted(chosen):
+            variant = "A" if date == heavy_day else "B"
             stage = stage_for(track, week["phase"], week_index, (race - date).days, profile["experience"],
                               screen_result.get("start_easy"))
             if stage in ("heavy", "maintain_heavy", "build", "maintain", "technique") and (race - date).days < LOWER_CUTOFF_DAYS:
@@ -363,8 +389,10 @@ def build(plan, profile, screen_result, today=None):
             cut = cuts.get(date.isoformat(), 0)
             if week.get("down_week"):
                 cut = max(cut, 1)
-            exercises = build_session(stage, "AB"[j % 2], profile, cut)
-            sess = {"date": date.isoformat(), "title": _title(stage, exercises), "stage": stage, "phase": week["phase"],
+            exercises = build_session(stage, variant, profile, cut)
+            if variant == "A" and week_keys and date.isoformat() not in key_dates and any(x["lower"] for x in exercises):
+                off_key_weeks.append((week["n"], date, _days_to_next_hard(date, demanding)))
+            sess = {"date": date.isoformat(), "title": _title(stage, exercises, variant), "stage": stage, "phase": week["phase"],
                     "minutes": minutes_of(exercises), "exercises": exercises, "status": "planned"}
             if cut:
                 sess["cut"] = cut
@@ -373,6 +401,13 @@ def build(plan, profile, screen_result, today=None):
             sessions.append(sess)
         taken += chosen
 
+    if off_key_weeks:
+        notes.append("week%s %s: the key run is not on one of your strength days (or that day is blocked), so the "
+                     "heavier session goes on the allowed day with the most recovery before the next hard run "
+                     "(%s); add the key-run day to your strength days to lift after the run instead"
+                     % ("s" if len(off_key_weeks) > 1 else "", ", ".join(str(w) for w, _, _ in off_key_weeks),
+                        ", ".join("%s, %d days" % (d.strftime("%a %d %b"), g) for _, d, g in off_key_weeks[:3])
+                        + (" ..." if len(off_key_weeks) > 3 else "")))
     lower_dates = [s["date"] for s in sessions if any(x["lower"] for x in s["exercises"])]
     if lower_dates:
         notes.append("last lower-body session %s, %d days before the race"
@@ -451,16 +486,22 @@ def log_session(plan, date, status, soreness=None, rir=None, loads=None, hurt_ke
         nxt["notes"] = ("Cut after soreness from %s%s: one set fewer, one more rep in reserve." %
                         (date, " that took something from a key session" if hurt_key else "")).strip()
         changes.append("%s: cut by one set and one rep in reserve" % nxt["date"])
-    elif nxt and status == "done" and rir is not None:
+    elif status == "done" and rir is not None:
+        # progression applies to the next session with the same main lift (sessions alternate heavier A, lighter B)
         main = next((x for x in sess["exercises"] if x["lower"] and "rir" in x), None)
-        if main and rir >= main["rir"] + 2:
-            nxt["notes"] = ("Last time the main lift finished with %d reps in reserve against a target of %d: "
-                            "add about 5%% load or one rep a set." % (rir, main["rir"]))
-            changes.append("%s: add about 5%% load (last session was easy)" % nxt["date"])
-        elif main and rir < main["rir"]:
-            nxt["notes"] = ("Last time the main lift finished at %d reps in reserve, harder than the target of %d: "
-                            "keep the load." % (rir, main["rir"]))
-            changes.append("%s: hold the load (last session was harder than prescribed)" % nxt["date"])
+        same = next((s for s in upcoming if main and any(x["id"] == main["id"] for x in s["exercises"])), None)
+        advice = None
+        if same and rir >= main["rir"] + 2:
+            advice = ("Last time %s finished with %d reps in reserve against a target of %d: add about 5%% load or "
+                      "one rep a set." % (main["name"].lower(), rir, main["rir"]))
+            changes.append("%s: add about 5%% load (last session was easy)" % same["date"])
+        elif same and rir < main["rir"]:
+            advice = ("Last time %s finished at %d reps in reserve, harder than the target of %d: keep the load."
+                      % (main["name"].lower(), rir, main["rir"]))
+            changes.append("%s: hold the load (last session was harder than prescribed)" % same["date"])
+        if advice:
+            keep = [n for n in [same.get("notes")] if n and not n.startswith("Last time")]
+            same["notes"] = " ".join(keep + [advice])
     if status == "skipped":
         recent = [s for s in block["sessions"] if s["date"] <= date][-2:]
         if len(recent) == 2 and all(s.get("status") == "skipped" for s in recent):
