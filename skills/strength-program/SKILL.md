@@ -40,7 +40,7 @@ Refresh Garmin recovery into `data/raw/` as `session-brief` does (`reference/gar
 
 It screens first and only then builds. Report its outcome as computed:
 
-- **hold (exit 2):** current pain at 3/10 or more that is not settling, any rising pain, or a condition that needs a clinician's clearance they do not yet have. No program. Say why in one or two plain sentences, suggest a physical therapist or sports physician (or their obstetric or cardiac clinician), and say strength can start once they are cleared. Do not diagnose, do not write rehab exercises, do not offer a "light version" instead.
+- **hold (exit 2):** current pain at 3/10 or more that is not settling, any rising pain, or a condition that needs a clinician's clearance they do not yet have. No program. Say why in one or two plain sentences, suggest a physical therapist or sports physician (or their obstetric or cardiac clinician), and say strength can start once they are cleared. Do not diagnose, do not write rehab exercises, do not offer a "light version" instead. Do not preview what a later program would contain either: no exercise names, sets or dates. A list of "what you would do once cleared" reads as a prescription for the painful joint. Keep it to "once a clinician clears you, tell me and I will build it around their advice and your race".
 - **refresh (exit 3):** recovery data is stale. Ask the runner to sync the watch and open Garmin Connect, then run it again.
 - **limited:** settling low-level pain, or cleared with limits: low-soreness work only. Say so, and that the clinician's limits come first.
 - **clear:** go on. If recovery is low today, the first week is technique work whatever the track; the output says so.
