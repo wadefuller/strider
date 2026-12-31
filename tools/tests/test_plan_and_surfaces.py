@@ -7,7 +7,7 @@ import os
 
 import pytest
 
-from strider import blockgen, calendar, fitform, race, snapshot, strength, sweep, workout
+from strider import blockgen, calendar, fitform, lifts, race, snapshot, strength, sweep, workout
 from strider import plan as P
 from strider.units import DISTANCES, fmt_pace, parse_clock, fmt_clock
 
@@ -246,7 +246,7 @@ def test_snapshot_from_example_raw_data(path):
     shipped = P.load(os.path.join(folder, "dashboard", "snapshot.json"))
     raw, fetched = snapshot.load_raw(os.path.join(folder, "raw"))
     now = dt.datetime.fromisoformat(shipped["generated_at"])
-    snap = snapshot.build(plan, raw, fetched, now)
+    snap = snapshot.build(plan, raw, fetched, now, lifts.history_for(plan, os.path.join(folder, "lifts.json")))
     assert json.loads(json.dumps(snap)) == shipped                    # the bundled snapshot is reproducible
     assert snap["stale"] is False
     assert snapshot.build(plan, raw, fetched, now + dt.timedelta(days=3))["stale"] is True

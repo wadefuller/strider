@@ -1,0 +1,876 @@
+{
+ "version": 1,
+ "unit": "lb",
+ "sessions": [
+  {
+   "date": "2027-02-08",
+   "exercises": [
+    {
+     "id": "stepup",
+     "name": "Step-up onto a chair, step down under control",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-10",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Single-leg hip raise, foot on a chair",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Inverted row under a sturdy table",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 10
+      },
+      {
+       "reps": 10,
+       "rir": 5
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "base",
+   "stage": "technique",
+   "planned": true,
+   "variant": "B",
+   "source": "chat"
+  },
+  {
+   "date": "2027-02-10",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Rear-foot-elevated split squat, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Single-leg Romanian deadlift, slow",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "soleus",
+     "name": "Bent-knee single-leg calf raise off a step",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "side_plank",
+     "name": "Side plank",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "20 s"
+     },
+     "sets": [
+      {
+       "seconds": 20,
+       "each_side": true
+      },
+      {
+       "seconds": 20,
+       "each_side": true
+      }
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "name": "Dead bug",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8"
+     },
+     "sets": [
+      {
+       "reps": 8
+      },
+      {
+       "reps": 8
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "base",
+   "stage": "technique",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-02-15",
+   "exercises": [
+    {
+     "id": "stepup",
+     "name": "Step-up onto a chair, step down under control",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-10",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 9,
+       "each_side": true
+      },
+      {
+       "reps": 9,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Single-leg hip raise, foot on a chair",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 11,
+       "each_side": true
+      },
+      {
+       "reps": 11,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Inverted row under a sturdy table",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 11
+      },
+      {
+       "reps": 11,
+       "rir": 5
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "base",
+   "stage": "technique",
+   "planned": true,
+   "variant": "B",
+   "source": "chat"
+  },
+  {
+   "date": "2027-02-17",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Rear-foot-elevated split squat, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 11,
+       "each_side": true
+      },
+      {
+       "reps": 11,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Single-leg Romanian deadlift, slow",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10-12",
+      "rir": 4
+     },
+     "sets": [
+      {
+       "reps": 11,
+       "each_side": true
+      },
+      {
+       "reps": 11,
+       "each_side": true,
+       "rir": 6
+      }
+     ]
+    },
+    {
+     "id": "soleus",
+     "name": "Bent-knee single-leg calf raise off a step",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 9,
+       "each_side": true
+      },
+      {
+       "reps": 9,
+       "each_side": true,
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "side_plank",
+     "name": "Side plank",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "20 s"
+     },
+     "sets": [
+      {
+       "seconds": 20,
+       "each_side": true
+      },
+      {
+       "seconds": 20,
+       "each_side": true
+      }
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "name": "Dead bug",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8"
+     },
+     "sets": [
+      {
+       "reps": 8
+      },
+      {
+       "reps": 8
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "base",
+   "stage": "technique",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-02-22",
+   "exercises": [
+    {
+     "id": "stepup",
+     "name": "Step-up onto a chair, step down under control",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-10",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Single-leg hip raise, foot on a chair",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "8-10",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "weight": 10,
+       "unit": "lb",
+       "added": true,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "weight": 10,
+       "unit": "lb",
+       "added": true,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "weight": 10,
+       "unit": "lb",
+       "added": true,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Inverted row under a sturdy table",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-10",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 10
+      },
+      {
+       "reps": 10,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "build",
+   "stage": "build",
+   "planned": true,
+   "variant": "B",
+   "source": "chat"
+  },
+  {
+   "date": "2027-02-24",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Rear-foot-elevated split squat, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Single-leg Romanian deadlift, slow",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "pogo",
+     "name": "Pogo hops",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10"
+     },
+     "sets": [
+      {
+       "reps": 10
+      },
+      {
+       "reps": 10
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "build",
+   "stage": "build",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-03-08",
+   "exercises": [
+    {
+     "id": "stepup",
+     "name": "Step-up onto a chair, step down under control",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-10",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Single-leg hip raise, foot on a chair",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "8-10",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "weight": 15,
+       "unit": "lb",
+       "added": true,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "weight": 15,
+       "unit": "lb",
+       "added": true,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "weight": 15,
+       "unit": "lb",
+       "added": true,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Inverted row under a sturdy table",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-10",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 10
+      },
+      {
+       "reps": 10,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "build",
+   "stage": "build",
+   "planned": true,
+   "variant": "B",
+   "source": "chat"
+  },
+  {
+   "date": "2027-03-10",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Rear-foot-elevated split squat, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Single-leg Romanian deadlift, slow",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "pogo",
+     "name": "Pogo hops",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "10"
+     },
+     "sets": [
+      {
+       "reps": 10
+      },
+      {
+       "reps": 10
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "build",
+   "stage": "build",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-03-17",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Rear-foot-elevated split squat, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Single-leg Romanian deadlift, slow",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "soleus",
+     "name": "Bent-knee single-leg calf raise off a step",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 10,
+       "each_side": true
+      },
+      {
+       "reps": 10,
+       "each_side": true,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "id": "side_plank",
+     "name": "Side plank",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "30 s"
+     },
+     "sets": [
+      {
+       "seconds": 30,
+       "each_side": true
+      },
+      {
+       "seconds": 30,
+       "each_side": true
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "specific",
+   "stage": "maintain",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-03-24",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Rear-foot-elevated split squat, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Single-leg Romanian deadlift, slow",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "soleus",
+     "name": "Bent-knee single-leg calf raise off a step",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 11,
+       "each_side": true
+      },
+      {
+       "reps": 11,
+       "each_side": true,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "id": "side_plank",
+     "name": "Side plank",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "30 s"
+     },
+     "sets": [
+      {
+       "seconds": 30,
+       "each_side": true
+      },
+      {
+       "seconds": 30,
+       "each_side": true
+      }
+     ]
+    }
+   ],
+   "block": "2027-04-18 Riverbend Half Marathon (example)",
+   "phase": "specific",
+   "stage": "maintain",
+   "planned": true,
+   "source": "chat"
+  }
+ ]
+}

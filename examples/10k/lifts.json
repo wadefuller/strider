@@ -1,0 +1,909 @@
+{
+ "version": 1,
+ "unit": "kg",
+ "sessions": [
+  {
+   "date": "2027-03-22",
+   "exercises": [
+    {
+     "id": "stepup",
+     "name": "Weighted step-up, knee height",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 14,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "weight": 14,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "weight": 14,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true,
+       "rir": 5
+      }
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Barbell hip thrust",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 70,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 70,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 70,
+       "unit": "kg",
+       "rir": 5
+      }
+     ]
+    },
+    {
+     "id": "calf",
+     "name": "Standing calf raise on a machine or Smith bar, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 12,
+       "weight": 40,
+       "unit": "kg"
+      },
+      {
+       "reps": 12,
+       "weight": 40,
+       "unit": "kg",
+       "rir": 5
+      }
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Seated cable row",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "6-8",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 45,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 45,
+       "unit": "kg",
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "name": "Dead bug",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8"
+     },
+     "sets": [
+      {
+       "reps": 8
+      },
+      {
+       "reps": 8
+      }
+     ]
+    }
+   ],
+   "block": "2027-05-16 Harbour Lights 10K (example)",
+   "phase": "base",
+   "stage": "heavy",
+   "planned": true,
+   "variant": "B",
+   "source": "chat"
+  },
+  {
+   "date": "2027-03-24",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Back squat or leg press",
+     "prescribed": true,
+     "target": {
+      "sets": 4,
+      "reps": "3-5",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 80,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 80,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 80,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 80,
+       "unit": "kg",
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Trap-bar or Romanian deadlift",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "3-5",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 100,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 100,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 100,
+       "unit": "kg",
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "jump",
+     "name": "Box jump, step down",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "5"
+     },
+     "sets": [
+      {
+       "reps": 5
+      },
+      {
+       "reps": 5
+      },
+      {
+       "reps": 5
+      }
+     ]
+    },
+    {
+     "id": "stepup",
+     "name": "Weighted step-up, knee height",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "8-12",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 12,
+       "weight": 14,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 12,
+       "weight": 14,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 12,
+       "weight": 14,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true,
+       "rir": 4
+      }
+     ]
+    }
+   ],
+   "block": "2027-05-16 Harbour Lights 10K (example)",
+   "phase": "base",
+   "stage": "heavy",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-03-29",
+   "exercises": [
+    {
+     "id": "other:leg-press",
+     "name": "Leg press",
+     "prescribed": false,
+     "sets": [
+      {
+       "reps": 10,
+       "weight": 120,
+       "unit": "kg"
+      },
+      {
+       "reps": 10,
+       "weight": 120,
+       "unit": "kg"
+      },
+      {
+       "reps": 10,
+       "weight": 120,
+       "rir": 3,
+       "unit": "kg"
+      }
+     ],
+     "instead_of": "stepup"
+    },
+    {
+     "id": "bridge",
+     "name": "Barbell hip thrust",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 72.5,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 72.5,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 72.5,
+       "unit": "kg",
+       "rir": 5
+      }
+     ]
+    },
+    {
+     "id": "calf",
+     "name": "Standing calf raise on a machine or Smith bar, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 12,
+       "weight": 42.5,
+       "unit": "kg"
+      },
+      {
+       "reps": 12,
+       "weight": 42.5,
+       "unit": "kg",
+       "rir": 5
+      }
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Seated cable row",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "6-8",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 47.5,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 47.5,
+       "unit": "kg",
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "name": "Dead bug",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8"
+     },
+     "sets": [
+      {
+       "reps": 8
+      },
+      {
+       "reps": 8
+      }
+     ]
+    }
+   ],
+   "block": "2027-05-16 Harbour Lights 10K (example)",
+   "phase": "base",
+   "stage": "heavy",
+   "planned": true,
+   "variant": "B",
+   "source": "chat"
+  },
+  {
+   "date": "2027-04-05",
+   "exercises": [
+    {
+     "id": "stepup",
+     "name": "Weighted step-up, knee height",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 8,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "bridge",
+     "name": "Barbell hip thrust",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "6-8",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 75,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 75,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 75,
+       "unit": "kg",
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "calf",
+     "name": "Standing calf raise on a machine or Smith bar, 3 s down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 12,
+       "weight": 45,
+       "unit": "kg"
+      },
+      {
+       "reps": 12,
+       "weight": 45,
+       "unit": "kg",
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "row",
+     "name": "Seated cable row",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "6-8",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 8,
+       "weight": 50,
+       "unit": "kg"
+      },
+      {
+       "reps": 8,
+       "weight": 50,
+       "unit": "kg",
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "id": "dead_bug",
+     "name": "Dead bug",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8"
+     },
+     "sets": [
+      {
+       "reps": 8
+      },
+      {
+       "reps": 8
+      }
+     ]
+    },
+    {
+     "id": "other:pull-ups",
+     "name": "Pull-ups",
+     "prescribed": false,
+     "sets": [
+      {
+       "reps": 6
+      },
+      {
+       "reps": 6
+      },
+      {
+       "reps": 6
+      }
+     ]
+    }
+   ],
+   "block": "2027-05-16 Harbour Lights 10K (example)",
+   "phase": "build",
+   "stage": "heavy",
+   "planned": true,
+   "variant": "B",
+   "source": "chat"
+  },
+  {
+   "date": "2027-04-07",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Back squat or leg press",
+     "prescribed": true,
+     "target": {
+      "sets": 4,
+      "reps": "3-5",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg",
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Trap-bar or Romanian deadlift",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "3-5",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 105,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 105,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 105,
+       "unit": "kg",
+       "rir": 4
+      }
+     ]
+    },
+    {
+     "id": "jump",
+     "name": "Box jump, step down",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "5"
+     },
+     "sets": [
+      {
+       "reps": 5
+      },
+      {
+       "reps": 5
+      },
+      {
+       "reps": 5
+      }
+     ]
+    },
+    {
+     "id": "stepup",
+     "name": "Weighted step-up, knee height",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "8-12",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 12,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 12,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 12,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true,
+       "rir": 2
+      }
+     ]
+    }
+   ],
+   "block": "2027-05-16 Harbour Lights 10K (example)",
+   "phase": "build",
+   "stage": "heavy",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-04-14",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Back squat or leg press",
+     "prescribed": true,
+     "target": {
+      "sets": 3,
+      "reps": "3-5",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg",
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Trap-bar or Romanian deadlift",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "3-5",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 105,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 105,
+       "unit": "kg",
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "jump",
+     "name": "Box jump, step down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "5"
+     },
+     "sets": [
+      {
+       "reps": 5
+      },
+      {
+       "reps": 5
+      }
+     ]
+    },
+    {
+     "id": "stepup",
+     "name": "Weighted step-up, knee height",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 12,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 12,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true,
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "side_plank",
+     "name": "Side plank",
+     "prescribed": true,
+     "target": {
+      "sets": 1,
+      "reps": "30 s"
+     },
+     "sets": [
+      {
+       "seconds": 30,
+       "each_side": true
+      }
+     ]
+    }
+   ],
+   "block": "2027-05-16 Harbour Lights 10K (example)",
+   "phase": "build",
+   "stage": "heavy",
+   "planned": true,
+   "source": "chat"
+  },
+  {
+   "date": "2027-04-21",
+   "exercises": [
+    {
+     "id": "squat",
+     "name": "Back squat or leg press",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "3-5",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 85,
+       "unit": "kg",
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "hinge",
+     "name": "Trap-bar or Romanian deadlift",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "3-5",
+      "rir": 3
+     },
+     "sets": [
+      {
+       "reps": 5,
+       "weight": 105,
+       "unit": "kg"
+      },
+      {
+       "reps": 5,
+       "weight": 105,
+       "unit": "kg",
+       "rir": 3
+      }
+     ]
+    },
+    {
+     "id": "jump",
+     "name": "Box jump, step down",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "5"
+     },
+     "sets": [
+      {
+       "reps": 5
+      },
+      {
+       "reps": 5
+      }
+     ]
+    },
+    {
+     "id": "stepup",
+     "name": "Weighted step-up, knee height",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "8-12",
+      "rir": 2
+     },
+     "sets": [
+      {
+       "reps": 12,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true
+      },
+      {
+       "reps": 12,
+       "weight": 16,
+       "unit": "kg",
+       "per_hand": true,
+       "each_side": true,
+       "rir": 2
+      }
+     ]
+    },
+    {
+     "id": "side_plank",
+     "name": "Side plank",
+     "prescribed": true,
+     "target": {
+      "sets": 2,
+      "reps": "30 s"
+     },
+     "sets": [
+      {
+       "seconds": 30,
+       "each_side": true
+      },
+      {
+       "seconds": 30,
+       "each_side": true
+      }
+     ]
+    }
+   ],
+   "block": "2027-05-16 Harbour Lights 10K (example)",
+   "phase": "specific",
+   "stage": "maintain_heavy",
+   "planned": true,
+   "source": "chat"
+  }
+ ]
+}

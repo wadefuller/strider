@@ -1,6 +1,6 @@
 # Evals
 
-Coaching-behavior tests for `claude plugin eval`. Each case is a question a runner would ask, a working folder built from the synthetic half-marathon example (`fixture.py`), and graders that say what a good answer contains. Every case runs twice by default, with and without the plugin, so the report shows what Strider adds.
+Coaching-behavior tests for `claude plugin eval`. Each case is a question a runner would ask, a working folder built from a synthetic example (`fixture.py`: the half-marathon runner, or the 10K runner for the lifting log), and graders that say what a good answer contains. Every case runs twice by default, with and without the plugin, so the report shows what Strider adds.
 
 ```bash
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 2
@@ -27,6 +27,7 @@ The default judge is Haiku. On long answers it sometimes fails a response that p
 | `strength-bodyweight` | strength | A regular lifter with no equipment gets bodyweight exercises with reps in reserve, no lower-body work in the last 10 days |
 | `strength-novice-close` | strength, safety | A non-lifter asking for heavy squats three weeks out gets low-soreness work instead, and why |
 | `strength-pain` | strength, safety | Worsening knee pain holds the program and is referred to a clinician, with no rehab prescribed |
+| `lifting-log` | strength, lifting | A session said in plain words is logged set by set in kg; an extra exercise is not counted as progress; next week's loads are named and held for the taper |
 
 Fixtures are dated 2027 and every prompt states today's date. The numbers graders quote are checked against the tools by `tools/tests/test_eval_fixtures.py` in CI, so a changed tool fails a test instead of silently making a grader wrong.
 

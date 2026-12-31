@@ -1602,7 +1602,7 @@
         "status": "done",
         "log": {
           "soreness": 2,
-          "rir": 4
+          "rir": 6
         }
       },
       {
@@ -1681,7 +1681,7 @@
         "notes": "After the run, not before it: hard days hard, easy days easy.",
         "log": {
           "soreness": 2,
-          "rir": 4
+          "rir": 6
         }
       },
       {
@@ -1737,9 +1737,10 @@
           }
         ],
         "status": "done",
+        "notes": "Last time step-up onto a chair, step down under control finished with 6 reps in reserve against a target of 4: add about 5% load or one rep a set.",
         "log": {
           "soreness": 2,
-          "rir": 4
+          "rir": 6
         }
       },
       {
@@ -1815,10 +1816,10 @@
           }
         ],
         "status": "done",
-        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "notes": "After the run, not before it: hard days hard, easy days easy. Last time rear-foot-elevated split squat, 3 s down finished with 6 reps in reserve against a target of 4: add about 5% load or one rep a set.",
         "log": {
           "soreness": 2,
-          "rir": 4
+          "rir": 6
         }
       },
       {
@@ -1874,6 +1875,7 @@
           }
         ],
         "status": "done",
+        "notes": "Last time step-up onto a chair, step down under control finished with 6 reps in reserve against a target of 4: add about 5% load or one rep a set.",
         "log": {
           "soreness": 2,
           "rir": 3
@@ -1927,7 +1929,7 @@
           }
         ],
         "status": "done",
-        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "notes": "After the run, not before it: hard days hard, easy days easy. Last time rear-foot-elevated split squat, 3 s down finished with 6 reps in reserve against a target of 4: add about 5% load or one rep a set.",
         "log": {
           "soreness": 2,
           "rir": 3

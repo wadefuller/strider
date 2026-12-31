@@ -84,6 +84,16 @@ When the runner asks for one, `strength-program` interviews them and `tools/stri
 - **Taper.** Lower-body work stops 10 days before the race, the last 9 days have upper-body and core only, and the last 3 days have nothing. *Heuristic.*
 - **Equipment.** Every exercise has a gym, home (dumbbells or bands) and bodyweight version. Bodyweight work cannot load heavy, so heavy-track sets become single-leg, slower and closer to failure (6 to 10 reps). *Heuristic.*
 
+### Lifting log and progress
+
+- **Every set is kept, outside the plan.** `lifts.json` sits next to `plan.json` and records each set's reps or hold time, weight, unit (kg or lb, chosen apart from miles or kilometers), dumbbells per hand, load added to bodyweight, single-leg work and reps in reserve. Rebuilding the program or starting a new block never touches it, so lifting history carries from one race to the next. `coach.py lifts plan.json --csv` exports every set.
+- **What counts as progress.** Only the lift the program prescribed that day. An extra exercise, or a swap such as leg press instead of squats, is logged and shown but never counted toward the prescribed lift.
+- **Like with like.** Rep targets change between phases and between the heavier and lighter session (3 to 5 in base, 6 to 8 for a lighter session, 10 to 12 in technique weeks), and 80 kg for 5 is not comparable to 70 kg for 10. The progress view shows reps with every weight, and "best" and "change since the start" compare only sessions lifted against the same rep target as the latest one. Bodyweight work is tracked in reps (or seconds for holds), not weight.
+- **Estimated one-rep max.** Shown as an estimate, never a test: Epley (1985), weight x (1 + reps / 30), counting reps in reserve as reps the runner could still have done (Helms et al. 2016). Prediction equations were tested on sets of ten or fewer reps to failure and their accuracy varies by lift (LeSuer et al. 1997), so the estimate is skipped above ten reps plus reps in reserve, for bodyweight work and for load added to bodyweight. *Counting reps in reserve in the formula is a heuristic.*
+- **Maintenance is not a stall.** In the specific and taper phases the program holds the load with fewer sets (Wilson et al. 2012 on interference), so a flat line there is labeled planned maintenance.
+- **Next load, as a number.** From the last session with the same rep target: two or more extra reps in reserve, about 5% more; harder than prescribed, the same load; at the top of the rep range on target, the smallest step (2.5 kg or 5 lb on a bar or machine, 2 kg or 5 lb per dumbbell); a new rep range, estimated from the last set where the estimate is valid. Never more than about 10% at once. A session cut after soreness, and any maintenance session, holds the load. Bodyweight work adds a rep, then a slower lowering. *The step sizes and the 10% cap are heuristics.*
+- **Watch data is a draft.** Garmin's `exerciseSets` (weight in grams, -1 for unweighted) come from the watch's exercise and rep detection, which is often wrong. Strider shows them to the runner and saves them only after the runner confirms or corrects them. It never writes to the runner's Garmin account.
+
 ## Racing
 
 - **Pace by course markers.** GPS watch distance drifts from the certified course: in a test of eight sport watches, distances were underestimated in urban and forest areas, by up to 9%, and overestimated on a track (Gilgen-Ammann, Schweizer & Wyss 2020). The watch's average pace is therefore off in a direction that depends on the course. The race plan is an elapsed-time chart at each marker.
@@ -105,6 +115,7 @@ When the runner asks for one, `strength-program` interviews them and `tools/stri
 - Bosquet L, Montpetit J, Arvisais D, Mujika I. Effects of tapering on performance: a meta-analysis. *Medicine & Science in Sports & Exercise*. 2007;39(8):1358-1365.
 - Casado A, González-Mohíno F, González-Ravé JM, Foster C. Training periodization, methods, intensity distribution, and volume in highly trained and elite distance runners: a systematic review. *International Journal of Sports Physiology and Performance*. 2022;17(6):820-833.
 - Daniels J. *Daniels' Running Formula*. Human Kinetics.
+- Epley B. *Poundage Chart*. Boyd Epley Workout. Lincoln, NE: Body Enterprises; 1985.
 - Frandsen JSB, et al. How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study. *British Journal of Sports Medicine*. 2025;59(17):1203-1210.
 - Friel J. *The Triathlete's Training Bible*. VeloPress.
 - Gilgen-Ammann R, Schweizer T, Wyss T. Accuracy of distance recordings in eight positioning-enabled sport watches: instrument validation study. *JMIR mHealth and uHealth*. 2020;8(6):e17118.
@@ -112,6 +123,7 @@ When the runner asks for one, `strength-program` interviews them and `tools/stri
 - Haugen T, Sandbakk Ø, Seiler S, Tønnessen E. The training characteristics of world-class distance runners: an integration of scientific literature and results-proven practice. *Sports Medicine - Open*. 2022;8:46.
 - Helms ER, Cronin J, Storey A, Zourdos MC. Application of the repetitions in reserve-based rating of perceived exertion scale for resistance training. *Strength and Conditioning Journal*. 2016;38(4):42-49.
 - Lauersen JB, Bertelsen DM, Andersen LB. The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis of randomised controlled trials. *British Journal of Sports Medicine*. 2014;48(11):871-877.
+- LeSuer DA, McCormick JH, Mayhew JL, Wasserstein RL, Arnold MD. The accuracy of prediction equations for estimating 1-RM performance in the bench press, squat, and deadlift. *Journal of Strength and Conditioning Research*. 1997;11(4):211-213.
 - Llanos-Lagos C, Ramirez-Campillo R, Moran J, Sáez de Villarreal E. The effect of strength training methods on middle-distance and long-distance runners' athletic performance: a systematic review with meta-analysis. *Sports Medicine*. 2024;54(7):1801-1833.
 - Nielsen RO, Parner ET, Nohr EA, Sørensen H, Lind M, Rasmussen S. Excessive progression in weekly running distance and risk of running-related injuries. *Journal of Orthopaedic & Sports Physical Therapy*. 2014;44(10):739-747.
 - Oliveira PS, Boppre G, Fonseca H. Comparison of polarized versus other types of endurance training intensity distribution on athletes' endurance performance: a systematic review with meta-analysis. *Sports Medicine*. 2024;54(8):2071-2095.

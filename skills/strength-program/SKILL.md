@@ -71,7 +71,9 @@ Record the runner's choices with `coach.py decide` (for example `--kind preferen
 
 ## 5. After a session
 
-`log-run` handles this: it records done or skipped, next-day soreness 0 to 10, reps in reserve on the main lift and loads, with `coach.py strength-log`. If a watch-recorded strength activity exists, `get_activity_exercise_sets` gives what was done. The tool applies progression: soreness of 5 or more, or soreness that took something from a key session or long run, cuts the next lower-body session by a set and adds a rep in reserve; a main lift finished with two or more extra reps in reserve gets about 5% more load next time.
+`log-run` handles this ("Logging lifts"): the runner's own words become one `--lift` per exercise, every set goes into `lifts.json` next to the plan (kept across reflows and new blocks), and next-day soreness and reps in reserve on the main lift go into the plan. A watch-recorded session can be imported from `get_activity_exercise_sets`, but only after the runner confirms what the watch detected. The tool names the next load from the last one: two or more extra reps in reserve, about 5% more; harder than prescribed, the same load; at the top of the rep range, the smallest step. Soreness of 5 or more, or soreness that took something from a key session or long run, cuts the next lower-body session by a set, adds a rep in reserve and holds the load. Maintenance sessions hold the load.
+
+Progress: `coach.py lifts plan.json` (this block; `--all` for every block), the dashboard's "Lifting progress" section, and `coach.py lifts plan.json --csv lifts.csv` to export every set.
 
 ## 6. When the running plan changes
 

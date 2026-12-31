@@ -250,6 +250,16 @@ ul.plain li .k{font-size:12px;color:var(--muted);text-transform:capitalize}
 .ref .s{font-size:12.5px;color:var(--muted)}
 footer{padding-top:18px;border-top:1px solid var(--grid);font-size:13.5px;color:var(--muted);max-width:76ch}
 
+/* lifting progress */
+.lifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.lift{border:1px solid var(--border);border-radius:10px;padding:12px 14px 10px;background:var(--plane);min-width:0}
+.lift .lh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.lift h4{font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}
+.lift .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 2px}
+.lift .stats .v{font-size:15px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.lift .stats .l{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.lift .note{font-size:13px;color:var(--ink-2);margin-top:4px}
+.try{color:var(--ink);font-weight:600}
 @media (max-width:820px){
   .days{grid-template-columns:1fr;gap:6px}
   .dcard{flex-direction:row;flex-wrap:wrap;align-items:baseline;padding:10px 12px 10px 16px;gap:4px 10px}
@@ -284,7 +294,7 @@ footer{padding-top:18px;border-top:1px solid var(--grid);font-size:13.5px;color:
     <div class="blockbar" id="blockbar"></div>
   </div>
   <nav class="jump" aria-label="Sections">
-    <a href="#week">This week</a><a href="#sessions">Key sessions</a><a href="#decision">Goal decision</a><a href="#plan">The plan</a><a href="#trends">Trends</a>
+    <a href="#week">This week</a><a href="#sessions">Key sessions</a><a href="#decision">Goal decision</a><a href="#plan">The plan</a><a href="#lifting" id="liftNav" hidden>Lifting</a><a href="#trends">Trends</a>
   </nav>
 
   <section aria-label="Where things stand">
@@ -358,6 +368,17 @@ footer{padding-top:18px;border-top:1px solid var(--grid);font-size:13.5px;color:
     <div class="two">
       <div class="card"><h3>Weekly rhythm</h3><p class="cap">✓ done · ↔ moved · ✕ missed</p><div class="rhythm" id="rhythm"></div></div>
       <div class="card"><h3>Coming up, off the road</h3><p class="cap">Strength, fueling, shoes and checks, dated in the plan.</p><ul class="plain" id="logistics"></ul></div>
+    </div>
+  </section>
+
+  <section id="lifting" hidden>
+    <div class="sh"><h2>Lifting progress</h2><p id="liftCap"></p></div>
+    <div class="card">
+      <div class="lifts" id="liftGrid"></div>
+      <div id="liftLegend" class="legend" style="margin-top:12px"></div>
+      <ul class="plain" id="liftOther" style="margin-top:12px"></ul>
+      <p class="fine" id="liftNote" style="margin-top:10px"></p>
+      <div id="liftTable"></div>
     </div>
   </section>
 
@@ -691,6 +712,7 @@ var LIFTS = {}; ((P.strength || {}).sessions || []).forEach(function(s){ LIFTS[s
 })();
 
 /* strength program */
+var LT = S.lifts || null;
 function liftLine(card, s, alone){
   var line = el("div", {"class": "dm", style: "margin-top:6px"}, card);
   line.title = s.title + ", about " + s.minutes + " min";
@@ -721,6 +743,8 @@ function liftLine(card, s, alone){
     if(x.each_side) el("span", {"class": "k", style: "text-transform:none"}, left, "each side");
     var right = el("div", {}, li);
     el("div", {style: "color:var(--ink)"}, right, x.name);
+    var tg = LT && LT.next_date === next.date ? (LT.next_targets || {})[x.id] : null;
+    if(tg){ var tl = el("div", {"class": "fine"}, right); el("span", {"class": "try"}, tl, "Try " + tg.text.replace(/ x /g, " × ")); tl.appendChild(document.createTextNode(" · " + tg.why.replace(/ x /g, " × "))); }
     var bits = []; if(x.rir != null) bits.push(x.rir + " in reserve"); bits.push("rest " + (x.rest_s >= 120 ? (x.rest_s / 60) + " min" : x.rest_s + " s"));
     el("div", {"class": "fine"}, right, bits.join(" · "));
     var alt = x.alternatives ? Object.keys(x.alternatives).map(function(k){ return x.alternatives[k]; }) : [];
@@ -1094,6 +1118,83 @@ dataTable($("cLadder").parentNode, "Show the numbers", ["Week", "Session", "Band
     .sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).slice(0, 6), host = $("logistics");
   if(!items.length){ el("li", {}, host, "Nothing dated ahead."); return; }
   items.forEach(function(x){ var li = el("li", {}, host), d = el("div", {}, li); el("b", {}, d, fmtShort(x.date)); el("span", {"class": "k"}, d, x.kind); el("div", {}, li, x.text); });
+})();
+
+/* ================================================================ lifting progress */
+(function(){
+  if(!LT || !(LT.lifts.length || LT.other.length)) return;
+  $("lifting").hidden = false; $("liftNav").hidden = false;
+  var LU = LT.unit, PH = {base: "Base", build: "Build", specific: "Specific", taper: "Taper"};
+  function wt(p){ return p.weight == null ? null : (p.added ? "+" : "") + p.weight + " " + LU + (p.per_hand ? " each hand" : ""); }
+  function setText(p){
+    if(p.weight == null) return (p.seconds ? p.seconds + " s" : (p.reps || 0) + " reps") + (p.each_side ? " each side" : "");
+    return wt(p) + " × " + (p.seconds ? p.seconds + " s" : p.reps);
+  }
+  function val(x, p){ return x.kind === "weight" ? p.weight : x.kind === "seconds" ? p.seconds : p.reps; }
+  var main = LT.lifts.filter(function(x){ return x.points.length; });
+  $("liftCap").textContent = "Your best working set each session, " + LT.logged_sessions + " session" + (LT.logged_sessions === 1 ? "" : "s") + " logged this block. " +
+    "Weights are in " + LU + ". Rep targets change with the phase, so best and change compare sessions at the same rep target. Bodyweight work shows reps.";
+  var t0 = dOnly(P.weeks[0].start).getTime(), t1 = dOnly(P.race.date).getTime(), later = [];
+  main.forEach(function(x){
+    var box = el("div", {"class": "lift"}, $("liftGrid")), head = el("div", {"class": "lh"}, box);
+    var ht = el("div", {}, head); el("h4", {}, ht, x.name);
+    if(x.rep_target) el("div", {"class": "fine"}, ht, "Rep target now " + x.rep_target + (x.kind === "weight" ? "" : ", " + (x.kind === "seconds" ? "seconds held" : "reps")));
+    var dv = val(x, x.last) - val(x, x.start), unitWord = x.kind === "weight" ? " " + LU : x.kind === "seconds" ? " s" : " reps";
+    if(x.trend === "maintenance") chip(head, "", "Planned maintenance");
+    else if(x.trend === "up") chip(head, "good", "Up " + (Math.round(dv * 10) / 10) + unitWord);
+    else if(x.trend === "down") chip(head, "warn", "Down " + Math.abs(Math.round(dv * 10) / 10) + unitWord);
+    else if(x.trend === "flat") chip(head, "", "Holding");
+    else chip(head, "", "New");
+    var st = el("div", {"class": "stats"}, box);
+    function stat(l, v, sub){ var d = el("div", {}, st); el("div", {"class": "l"}, d, l); el("div", {"class": "v"}, d, v); if(sub) el("div", {"class": "fine"}, d, sub); }
+    stat("Last", setText(x.last), fmtShort(x.last.date));
+    stat("Best" + (x.rep_target ? " at " + x.rep_target : ""), setText(x.best), fmtShort(x.best.date));
+    stat("Since start", (dv > 0 ? "+" : dv < 0 ? "−" : "±") + Math.abs(Math.round(dv * 10) / 10) + unitWord, x.start.date === x.last.date ? "one session so far" : "from " + fmtShort(x.start.date));
+    var host = el("div", {}, box), pts = x.points.filter(function(p){ return val(x, p) != null; });
+    later.push(function(){
+      var f = frame(host, 128, [12, 10, 26, 40]);
+      var vals = pts.map(function(p){ return val(x, p); }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      var padv = Math.max(1, (hi - lo) * .25); lo = Math.max(0, lo - padv); hi = hi + padv;
+      var y = lin(lo, hi, f.B - 8, f.T), xs = lin(t0, t1, f.L + 4, f.R - 4);
+      f.svg.setAttribute("aria-label", x.name + ": " + pts.map(function(p){ return fmtShort(p.date) + " " + setText(p); }).join("; "));
+      gridY(f, ticks(lo, hi, 2), y, function(v){ return x.kind === "weight" ? v + "" : v + ""; });
+      /* phase strip along the bottom: where in the block each session fell */
+      P.weeks.forEach(function(w){ var a = dOnly(w.start).getTime(), b = Math.min(t1, a + 7 * 86400000);
+        sv("rect", {x: xs(a), y: f.B - 4, width: Math.max(1, xs(b) - xs(a) - 1), height: 4, fill: "var(--ph-" + w.phase + ")", rx: 1}, f.svg); });
+      sv("text", {x: f.L, y: f.h - 6}, f.svg, fmtShort(P.weeks[0].start)); sv("text", {x: f.R, y: f.h - 6, "text-anchor": "end"}, f.svg, "Race " + fmtShort(P.race.date));
+      var cur = x.rep_target, d = "";
+      pts.forEach(function(p){ if(p.target === cur || !cur) d += (d ? "L" : "M") + xs(dOnly(p.date).getTime()).toFixed(1) + " " + y(val(x, p)).toFixed(1); });
+      if(d.indexOf("L") > 0) sv("path", {d: d, fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round"}, f.svg);
+      pts.forEach(function(p, i){
+        var same = !cur || p.target === cur, cx = xs(dOnly(p.date).getTime()), cy = y(val(x, p));
+        sv("circle", {cx: cx, cy: cy, r: i === pts.length - 1 ? 4.5 : 3.5, fill: same ? "var(--s1)" : "var(--surface)", stroke: same ? "var(--surface)" : "var(--s1)", "stroke-width": 2}, f.svg);
+        var hit = sv("rect", {x: cx - 10, y: f.T - 4, width: 20, height: f.B - f.T + 4}, f.svg);
+        bindTip(hit, function(){ return [fmtLong(p.date), [[setText(p), "best set"], [p.sets + " set" + (p.sets === 1 ? "" : "s"), "logged"]]
+          .concat(p.rir != null ? [[p.rir + "", "in reserve"]] : []).concat(p.target ? [[p.target, "rep target"]] : [])
+          .concat(p.e1rm ? [[p.e1rm + " " + LU, "estimated 1RM (Epley)"]] : []).concat(p.phase ? [[PH[p.phase] || p.phase, "phase"]] : [])]; });
+      });
+      var last = pts[pts.length - 1];
+      sv("text", {x: Math.min(f.R - 2, xs(dOnly(last.date).getTime()) + 8), y: y(val(x, last)) - 8, "text-anchor": xs(dOnly(last.date).getTime()) > (f.L + f.R) / 2 ? "end" : "start", "class": "dl"}, f.svg,
+        x.kind === "weight" ? (last.added ? "+" : "") + last.weight + " " + LU : x.kind === "seconds" ? last.seconds + " s" : last.reps + " reps");
+    });
+    var notes = [];
+    if(x.trend_text) notes.push(x.trend_text.charAt(0).toUpperCase() + x.trend_text.slice(1) + ".");
+    if(x.e1rm_change) notes.push(x.e1rm_change.charAt(0).toUpperCase() + x.e1rm_change.slice(1) + " (an estimate).");
+    if(x.targets_note) notes.push("Hollow points were lifted against a different rep target.");
+    if(notes.length) el("div", {"class": "note"}, box, notes.join(" "));
+  });
+  later.forEach(chart);         /* after every panel exists, so each chart measures its own grid cell */
+  var lg = $("liftLegend");
+  ["base", "build", "specific", "taper"].forEach(function(ph){ if(P.weeks.some(function(w){ return w.phase === ph; })){ var sp = el("span", {}, lg); el("i", {style: "background:var(--ph-" + ph + ")"}, sp); sp.appendChild(document.createTextNode(PH[ph] + " phase")); } });
+  if(LT.other.length){
+    LT.other.forEach(function(x){ var li = el("li", {}, $("liftOther")), dd = el("div", {}, li);
+      el("b", {}, dd, fmtShort(x.last.date)); el("span", {"class": "k"}, dd, x.instead_of ? "swap" : "extra");
+      el("div", {}, li, x.name + ": " + setText(x.last) + (x.instead_of ? ", done instead of the prescribed " + (x.instead_of_label || x.instead_of) + "; not counted as progress on it." : ", not in the program; not counted as progress.")); });
+  }
+  $("liftNote").textContent = LT.estimate_note + " Export everything with coach.py lifts plan.json --csv lifts.csv.";
+  var rows = [];
+  main.forEach(function(x){ x.points.forEach(function(p){ rows.push([fmtShort(p.date), x.name, setText(p), p.sets, p.rir == null ? "–" : p.rir, p.target || "–", p.e1rm ? p.e1rm + " " + LU : "–", PH[p.phase] || "–"]); }); });
+  dataTable($("liftTable"), "Show every session", ["Date", "Lift", "Best set", "Sets", "In reserve", "Rep target", "Est. 1RM", "Phase"], rows);
 })();
 
 /* ================================================================ trends */

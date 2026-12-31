@@ -383,7 +383,11 @@ def test_cli_screens_writes_and_logs(tmp_path):
             "--load", "squat=16 kg x 12")
     assert r.returncode == 0 and "cut" in r.stdout
     logged = P.load(str(plan_path))["strength"]["sessions"][0]["log"]
-    assert logged == {"soreness": 6, "rir": 4, "loads": {"squat": "16 kg x 12"}}
+    assert logged == {"soreness": 6, "rir": 4}
+    # the older --load form now lands in lifts.json, set by set, next to the plan
+    kept = json.loads((tmp_path / "lifts.json").read_text())
+    squat = next(e for e in kept["sessions"][0]["exercises"] if e["id"] == "squat")
+    assert squat["sets"] == [{"reps": 12, "weight": 16, "unit": "kg"}]
     out = tmp_path / "w"
     assert run("strength-workouts", str(plan_path), "-o", str(out)).returncode == 0
     assert len(os.listdir(out)) == sum(1 for s in P.load(str(plan_path))["strength"]["sessions"] if s["status"] == "planned")

@@ -22,4 +22,6 @@ Work through the list in order and confirm each write succeeded before moving on
    (keep a copy of the plan before editing), or `--old "1:38:00" --old "7:29/mi"` for specific values. Also search upcoming calendar events for the old values. Fix every hit and run the sweep again until it reports none.
 7. **Report what changed and where**, one line per surface, including any surface you could not update and why.
 
+`lifts.json` (the lifting log) is not a surface: nothing regenerates it, a reflow or a new block never rewrites it, and only `coach.py strength-log` adds to it. Keep it with `plan.json` in the training folder.
+
 If a write fails on an approval prompt, retry once, then stop and say which surfaces are now out of date.

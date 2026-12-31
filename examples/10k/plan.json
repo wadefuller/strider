@@ -1304,7 +1304,7 @@
         "status": "done",
         "log": {
           "soreness": 2,
-          "rir": 3
+          "rir": 5
         }
       },
       {
@@ -1371,10 +1371,10 @@
           }
         ],
         "status": "done",
-        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "notes": "After the run, not before it: hard days hard, easy days easy. Last time weighted step-up, knee height finished with 5 reps in reserve against a target of 3: add about 5% load or one rep a set.",
         "log": {
           "soreness": 2,
-          "rir": 2
+          "rir": 4
         }
       },
       {
@@ -1453,8 +1453,7 @@
         ],
         "status": "done",
         "log": {
-          "soreness": 2,
-          "rir": 3
+          "soreness": 2
         }
       },
       {
@@ -1521,7 +1520,7 @@
           }
         ],
         "status": "skipped",
-        "notes": "After the run, not before it: hard days hard, easy days easy."
+        "notes": "After the run, not before it: hard days hard, easy days easy. Last time back squat or leg press finished with 4 reps in reserve against a target of 2: add about 5% load or one rep a set."
       },
       {
         "date": "2027-04-05",
@@ -1670,7 +1669,7 @@
         "notes": "After the run, not before it: hard days hard, easy days easy.",
         "log": {
           "soreness": 2,
-          "rir": 2
+          "rir": 4
         }
       },
       {
@@ -1748,7 +1747,7 @@
         ],
         "status": "done",
         "cut": 1,
-        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "notes": "After the run, not before it: hard days hard, easy days easy. Last time back squat or leg press finished with 4 reps in reserve against a target of 2: add about 5% load or one rep a set.",
         "log": {
           "soreness": 2,
           "rir": 3

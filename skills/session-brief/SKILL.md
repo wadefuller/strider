@@ -37,7 +37,7 @@ Moving or swapping a session changes the plan: follow `reference/propagation.md`
 3. **Targets:** pace band and heart-rate cap. For a race: the elapsed-time chart at course markers from `coach.py chart plan.json`, because the watch's distance drifts from the course.
 4. **The cue:** one sentence from history, with the numbers ("Last two sessions opened 8 seconds fast. Start rep 1 at the slow end.").
 5. **Weather** and what to wear.
-6. **Today's logistics** from the plan: shoes, gel, caffeine, strength. Only what the plan dates for today. If `coach.py today` returns `strength`, give its title, minutes, the exercises and its `action`: on a low-recovery or unchecked day it says to skip it or keep to upper body and core, because strength is cut before running.
+6. **Today's logistics** from the plan: shoes, gel, caffeine, strength. Only what the plan dates for today. If `coach.py today` returns `strength`, give its title, minutes, the exercises, last time's weights and today's target for each lift (`coach.py strength-show plan.json --from DATE --to DATE` prints both, from `lifts.json`), and its `action`: on a low-recovery or unchecked day it says to skip it or keep to upper body and core, because strength is cut before running.
 7. Races only: breakfast, caffeine and gel timing **only if rehearsed** in the plan; arrival and warm-up times.
 
 Apply active decisions without comment unless one changes today's session; then name it in one line.

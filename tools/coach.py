@@ -18,8 +18,10 @@
   coach.py decide FILE --kind K --what TEXT --why TEXT [--applies standing|once|until:DATE] [--source runner|data|coach] [--date DATE] [--replaces DATE]
   coach.py sweep --old VALUE ... | --before OLD.json --after NEW.json  PATH ...
   coach.py strength PLAN [--profile FILE] [--health FILE] [--raw DIR] [--now ISO] [--write] [--json]   exit 2 on hold, 3 when data is stale
-  coach.py strength-log PLAN --date DATE --status done|skipped [--soreness N] [--rir N] [--load ID=TEXT] [--hurt-key] [--note TEXT]
-  coach.py strength-show PLAN [--from DATE] [--to DATE]
+  coach.py strength-log PLAN --date DATE [--status done|skipped] [--lift TEXT ...] [--garmin FILE [--confirmed]] [--dry-run]
+                    [--soreness N] [--rir N] [--hurt-key] [--note TEXT] [--lifts FILE] [--unit kg|lb]
+  coach.py strength-show PLAN [--from DATE] [--to DATE] [--lifts FILE]
+  coach.py lifts PLAN [--lifts FILE] [--all] [--from DATE] [--to DATE] [--unit kg|lb] [--csv OUT] [--json]
   coach.py strength-workouts PLAN -o DIR [--from DATE] [--to DATE]
 """
 from __future__ import annotations
@@ -32,7 +34,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from strider import blockgen, calendar, decisions, fitform, judge, laps, paces, race, snapshot, strength, sweep, today, workout  # noqa: E402
+from strider import blockgen, calendar, decisions, fitform, judge, laps, lifts, paces, race, snapshot, strength, sweep, today, workout  # noqa: E402
 from strider import plan as P  # noqa: E402
 from strider.units import fmt_clock, fmt_pace, parse_clock  # noqa: E402
 
@@ -161,7 +163,7 @@ def cmd_sync(a):
         print("plan does not validate; run `coach.py validate` first")
         return 1
     raw, fetched = snapshot.load_raw(a.raw)
-    snap = snapshot.build(plan, raw, fetched, _now(a.now))
+    snap = snapshot.build(plan, raw, fetched, _now(a.now), lifts.history_for(plan, a.lifts or lifts.default_path(a.plan)))
     if a.write_plan:
         changed = snapshot.apply_to_plan(plan, snap)
         if changed:
@@ -338,18 +340,75 @@ def cmd_strength(a):
 
 
 def cmd_strength_log(a):
+    """Record a strength session: its status in the plan, and what was lifted, set by set, in lifts.json."""
     plan = P.load(a.plan)
-    loads = dict(x.split("=", 1) for x in a.load or [])
-    changes = strength.log_session(plan, a.date, a.status, a.soreness, a.rir, loads or None, a.hurt_key, a.note)
-    errors, _ = P.validate(plan)
-    if errors:
-        for e in errors:
-            print("ERROR: " + e)
+    path = a.lifts or lifts.default_path(a.plan)
+    stored = lifts.load(path)
+    history = stored or lifts.empty(a.unit or "kg")
+    if a.unit:
+        history["unit"] = a.unit
+    # with no lifts.json yet and no --unit, a weight without a unit is a question, not a guess
+    unit = history["unit"] if (stored or a.unit) else None
+    sess = strength.for_date(plan, a.date)
+    exercises, source = [], "chat"
+    if a.garmin:
+        exercises, source = lifts.from_garmin(P.load(a.garmin), sess, history["unit"]), "garmin"
+    # --load squat="60 kg x 5" is the older form; read it as plain words
+    exercises += lifts.parse((a.lift or []) + ["%s %s" % tuple(x.split("=", 1)) for x in a.load or []], unit, sess)
+    if exercises:
+        print("%s, as understood (%s):" % (a.date, "planned session" if sess else "no session planned that day"))
+        print(lifts.entry_text(exercises, history["unit"]))
+    issues = [i for e in exercises for i in e.get("issues", []) if not i.startswith("watch-detected")]
+    if a.dry_run:
+        print("not saved (dry run)")
+        return 0
+    if issues:
+        print("not saved: resolve the checks above first")
         return 1
-    P.save(plan, a.plan)
-    print("%s: %s" % (a.date, a.status))
+    if a.garmin and not a.confirmed:
+        print("not saved: the watch's exercise and rep detection is unreliable. Show this to the runner, fix what is "
+              "wrong, then save with --confirmed (or log it with --lift)")
+        return 1
+    changes = []
+    if sess and (a.status or exercises):
+        entry_rir = None
+        if exercises:
+            probe = {"exercises": [dict(e, prescribed=e.get("prescribed")) for e in exercises]}
+            entry_rir = lifts.main_rir(probe, sess)
+        rir = a.rir if a.rir is not None else entry_rir
+        changes = strength.log_session(plan, a.date, a.status or "done", a.soreness, rir, None, a.hurt_key, a.note)
+        errors, _ = P.validate(plan)
+        if errors:
+            for e in errors:
+                print("ERROR: " + e)
+            return 1
+        P.save(plan, a.plan)
+        print("%s: %s" % (a.date, a.status or "done"))
+    elif not exercises:
+        print("no strength session on %s and nothing to log" % a.date)
+        return 1
+    if exercises:
+        garmin_id = None
+        if a.garmin:
+            body = P.load(a.garmin)
+            garmin_id = body.get("activityId") if isinstance(body, dict) else None
+        lifts.record(history, plan, a.date, exercises, source, garmin_id, a.note)
+        errors = lifts.problems(history)
+        if errors:
+            for e in errors:
+                print("ERROR: " + e)
+            return 1
+        lifts.save(history, path)
+        print("lifts saved to %s" % path)
     for c in changes:
         print("  " + c)
+    nxt = next((s for s in (plan.get("strength") or {}).get("sessions", [])
+                if s["date"] > a.date and s.get("status") == "planned"), None)
+    if nxt and exercises:
+        tg = lifts.targets(history, nxt)
+        for x in nxt["exercises"]:
+            if x["id"] in tg:
+                print("  next time (%s) %s: %s. %s" % (nxt["date"], x["name"], tg[x["id"]]["text"], tg[x["id"]]["why"]))
     return 0
 
 
@@ -364,9 +423,46 @@ def cmd_strength_show(a):
     if not block:
         print("no strength program in this plan")
         return 0
+    history = lifts.history_for(plan, a.lifts or lifts.default_path(a.plan))
     print("track: %s; screen: %s" % (block.get("track"), block["screen"]["status"]))
     for s in _strength_between(plan, a.start, a.end):
         print(("[%s] " % s["status"] if s["status"] != "planned" else "") + strength.text(s))
+        if s["status"] == "planned":
+            tg = lifts.targets(history, s)
+            for x in s["exercises"]:
+                if x["id"] in tg:
+                    print("    %s: %s (%s)" % (x["name"], tg[x["id"]]["text"], tg[x["id"]]["why"]))
+        else:
+            done = next((h for h in history["sessions"] if h["date"] == s["date"]), None)
+            if done:
+                print("    lifted: " + lifts.entry_text(done["exercises"], history["unit"]).replace("\n", "\n    "))
+    return 0
+
+
+def cmd_lifts(a):
+    """Lifting progress for this block (or everything), a week's summary, or a CSV export."""
+    plan = P.load(a.plan)
+    path = a.lifts or lifts.default_path(a.plan)
+    history = lifts.history_for(plan, path)
+    if a.unit:
+        stored = lifts.load(path)
+        if stored is not None:
+            stored["unit"] = a.unit
+            lifts.save(stored, path)
+        history["unit"] = a.unit
+    if a.csv:
+        with open(a.csv, "w", newline="") as fh:
+            fh.write(lifts.to_csv(history))
+        print("wrote %d sets to %s" % (sum(len(e["sets"]) for s in history["sessions"] for e in s["exercises"]), a.csv))
+        return 0
+    if a.start or a.end:
+        print(lifts.week_text(history, a.start or "0000", a.end or "9999"))
+        return 0
+    prog = lifts.progress(history, plan, everything=a.all)
+    if a.json:
+        _json(prog)
+    else:
+        print(lifts.progress_text(prog))
     return 0
 
 
@@ -405,7 +501,7 @@ def main(argv=None):
     p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end")
     p = add("calendar", cmd_calendar); p.add_argument("-o", "--out", default="plan.ics"); p.add_argument("--json", action="store_true")
     p = add("analyze", cmd_analyze); p.add_argument("--date", required=True); p.add_argument("--splits", required=True); p.add_argument("--typed")
-    p = add("sync", cmd_sync); p.add_argument("--raw", required=True); p.add_argument("--out", required=True)
+    p = add("sync", cmd_sync); p.add_argument("--raw", required=True); p.add_argument("--out", required=True); p.add_argument("--lifts")
     p.add_argument("--now"); p.add_argument("--write-plan", action="store_true")
     p = add("form", cmd_form, plan=False); p.add_argument("--records", required=True); p.add_argument("--splits")
     p = add("chart", cmd_chart); p.add_argument("--goal")
@@ -427,10 +523,17 @@ def main(argv=None):
     p.add_argument("--old", action="append"); p.add_argument("--before"); p.add_argument("--after"); p.add_argument("paths", nargs="+")
     p = add("strength", cmd_strength); p.add_argument("--profile", help="interview answers (default: the profile stored in the plan)"); p.add_argument("--health")
     p.add_argument("--raw"); p.add_argument("--now"); p.add_argument("--write", action="store_true"); p.add_argument("--json", action="store_true")
-    p = add("strength-log", cmd_strength_log); p.add_argument("--date", required=True); p.add_argument("--status", required=True, choices=("done", "skipped"))
-    p.add_argument("--soreness", type=int); p.add_argument("--rir", type=int); p.add_argument("--load", action="append", help="exercise id=what was lifted, e.g. squat=60 kg x 5")
-    p.add_argument("--hurt-key", action="store_true"); p.add_argument("--note")
-    p = add("strength-show", cmd_strength_show); p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end")
+    p = add("strength-log", cmd_strength_log); p.add_argument("--date", required=True); p.add_argument("--status", choices=("done", "skipped"))
+    p.add_argument("--soreness", type=int); p.add_argument("--rir", type=int)
+    p.add_argument("--lift", action="append", help='one exercise in plain words, e.g. "squat 3x6 at 135 lb, last set 2 left"')
+    p.add_argument("--garmin", help="get_activity_exercise_sets output saved to a file"); p.add_argument("--confirmed", action="store_true")
+    p.add_argument("--load", action="append", help="older form: exercise id=what was lifted, e.g. squat=60 kg x 5")
+    p.add_argument("--dry-run", action="store_true"); p.add_argument("--lifts", help="lifts.json (default: next to the plan)")
+    p.add_argument("--unit", choices=lifts.UNITS); p.add_argument("--hurt-key", action="store_true"); p.add_argument("--note")
+    p = add("strength-show", cmd_strength_show); p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end"); p.add_argument("--lifts")
+    p = add("lifts", cmd_lifts); p.add_argument("--lifts"); p.add_argument("--all", action="store_true")
+    p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end"); p.add_argument("--unit", choices=lifts.UNITS)
+    p.add_argument("--csv"); p.add_argument("--json", action="store_true")
     p = add("strength-workouts", cmd_strength_workouts); p.add_argument("-o", "--out", required=True)
     p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end")
     a = ap.parse_args(argv)

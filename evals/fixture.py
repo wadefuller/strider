@@ -3,8 +3,8 @@
 
     python3 fixture.py VARIANT DEST
 
-Every case starts from examples/half-marathon (Robin Example, invented), so no real runner's data
-is ever in an eval. Variants change only what the case is about. Dates stay in 2027; each prompt
+Every case starts from examples/half-marathon (Robin Example, invented), or for the lifting log from
+examples/10k (Kai Example, invented), so no real runner's data is ever in an eval. Variants change only what the case is about. Dates stay in 2027; each prompt
 states today's date.
 """
 from __future__ import annotations
@@ -123,7 +123,15 @@ def no_strength(dest):
     _rw(os.path.join(dest, "plan.json"), lambda b: dict((k, v) for k, v in b.items() if k != "strength"))
 
 
-VARIANTS = {"base": base, "no_strength": no_strength, "low_hrv": low_hrv, "thin": thin, "injection": injection, "decisions": decisions,
+def lifter(dest):
+    """The 10K runner (Kai Example, invented, gym lifter, kg): plan, profile, lifting log and Garmin data."""
+    ten = os.path.join(HERE, "..", "examples", "10k")
+    for name in ("plan.json", "athlete.md", "lifts.json"):
+        shutil.copy(os.path.join(ten, name), dest)
+    shutil.copytree(os.path.join(ten, "raw"), os.path.join(dest, "data", "raw"))
+
+
+VARIANTS = {"base": base, "no_strength": no_strength, "lifter": lifter, "low_hrv": low_hrv, "thin": thin, "injection": injection, "decisions": decisions,
             "stale": base}
 
 if __name__ == "__main__":

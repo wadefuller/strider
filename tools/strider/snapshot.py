@@ -19,6 +19,7 @@ import os
 from . import judge as J
 from . import laps as L
 from . import match as M
+from . import lifts as LI
 from . import strength as ST
 from .plan import RUN_KINDS, SPIKE_LIMIT, all_days, d, rule, run_spikes
 
@@ -179,7 +180,7 @@ def series(plan, raw, days, today):
     return {"hrv": hrv, "sleep": sleep, "rhr": rhr, "runs": runs}
 
 
-def build(plan, raw, fetched, now):
+def build(plan, raw, fetched, now, lifting=None):
     """Compute the snapshot. `now` is a datetime; its date is 'today'."""
     today = now.date()
     factor = plan["athlete"]["watch_distance_factor"]
@@ -317,6 +318,10 @@ def build(plan, raw, fetched, now):
     }
     if plan.get("strength"):
         out["strength"] = _strength(plan, raw, today)
+        # lifting progress, from lifts.json (passed in) plus any older free-text loads in the plan
+        history = LI.history_for(plan, None) if lifting is None else lifting
+        if history.get("sessions"):
+            out["lifts"] = LI.snapshot_block(history, plan, today)
     return out
 
 

@@ -24,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 
-from strider import blockgen, calendar, snapshot, strength  # noqa: E402
+from strider import blockgen, calendar, lifts, snapshot, strength  # noqa: E402
 from strider import plan as P  # noqa: E402
 from strider.units import MI, fmt_band, fmt_clock, fmt_dist  # noqa: E402
 
@@ -52,6 +52,9 @@ EXAMPLES = {
                                              "goal_note": "synthetic example: legs go in the last 3 miles"}},
         },
         "strength_skipped": ["2027-03-03"], "strength_sore": {"2027-03-24": 6},
+        # what was lifted: bodyweight reps, plus a backpack on the hip raise once the build phase starts
+        "lifts": {"unit": "lb", "start": {"bridge": 10}, "added": ["bridge"], "weighted_stages": ["build", "maintain"],
+                  "extra": {}, "instead": {}},
         # week -> pace offset (s/km) on work reps; negative is faster than the band middle
         "key_offsets": {1: 1, 3: -9, 4: -10, 5: 0, 6: 1, 7: -1},
         "moved": {"2027-03-14": "2027-03-13"},      # long run a day early
@@ -81,12 +84,69 @@ EXAMPLES = {
                                              "recent_loads": "synthetic example: trap-bar deadlift 100 kg x 5"}},
         },
         "strength_skipped": ["2027-03-31"], "strength_sore": {"2027-04-21": 5},
+        "lifts": {"unit": "kg", "start": {"squat": 80, "hinge": 100, "stepup": 14, "bridge": 70, "calf": 40, "row": 45},
+                  "per_hand": ["stepup"], "weighted_stages": ["heavy", "maintain_heavy"],
+                  "extra": {"2027-04-05": ["pull-ups 3x6 bodyweight"]},
+                  "instead": {"2027-03-29": ("stepup", "leg press 3x10 at 120 kg, 3 left, instead of step-ups")}},
         "key_offsets": {1: 0, 2: 2, 3: -1, 4: -8, 5: -9},
         "moved": {"2027-04-07": "2027-04-08", "2027-04-08": "2027-04-07"},   # workout and easy day swapped
         "missed": [],
         "hr_lag_week": None, "fade_week": None, "form_drift_week": None,
     },
 }
+
+
+def simulate_lifts(plan, cfg, now):
+    """Invented lifting history. Loads follow the program's own advice (lifts.suggest), starting from the
+    configured weights; the first two outings on each lift are easy (two extra reps in reserve)."""
+    lc = cfg["lifts"]
+    unit = lc["unit"]
+    history = lifts.empty(unit)
+    seen = {}
+    for sess in [s for s in plan.get("strength", {}).get("sessions", []) if s["date"] < now.date().isoformat()]:
+        if sess["date"] in cfg["strength_skipped"]:
+            strength.log_session(plan, sess["date"], "skipped")
+            continue
+        done = []
+        swap = lc["instead"].get(sess["date"])
+        for x in sess["exercises"]:
+            if swap and swap[0] == x["id"]:
+                done += lifts.parse(swap[1], unit, sess)
+                continue
+            lo, hi = lifts._range(x["reps"])
+            n = seen.get(x["id"], 0)
+            seen[x["id"]] = n + 1
+            st = {"seconds": hi} if x["reps"].endswith("s") else {"reps": hi}
+            weighted = x["id"] in lc["start"] and sess["stage"] in lc["weighted_stages"]
+            tip = lifts.suggest(history, x, unit, cut=bool(sess.get("cut")), before=sess["date"], stage=sess["stage"])
+            if weighted:
+                st["weight"] = tip["weight"] if tip and tip.get("weight") is not None else lc["start"][x["id"]]
+                st["unit"] = unit
+                if x["id"] in lc.get("per_hand", []):
+                    st["per_hand"] = True
+                if x["id"] in lc.get("added", []):
+                    st["added"] = True
+            elif "reps" in st and tip and tip["text"].split()[0].isdigit() and "reps" in tip["text"]:
+                st["reps"] = max(lo, min(hi, int(tip["text"].split()[0])))
+            elif "reps" in st:
+                st["reps"] = lo
+            if x.get("each_side"):
+                st["each_side"] = True
+            sets = [dict(st) for _ in range(x["sets"])]
+            if "rir" in x:
+                sets[-1]["rir"] = x["rir"] + (2 if n < 2 else 0)
+            target = dict((k, x[k]) for k in ("sets", "reps", "rir") if k in x)
+            done.append({"id": x["id"], "name": x["name"], "prescribed": True, "target": target, "sets": sets})
+        done += lifts.parse(lc["extra"].get(sess["date"], []), unit, sess)
+        lifts.record(history, plan, sess["date"], [dict(e, issues=[]) for e in done], "chat")
+        entry = next(h for h in history["sessions"] if h["date"] == sess["date"])
+        strength.log_session(plan, sess["date"], "done", soreness=cfg["strength_sore"].get(sess["date"], 2),
+                             rir=lifts.main_rir(entry, sess))
+    for date, texts in lc["extra"].items():
+        if date < now.date().isoformat() and not any(h["date"] == date for h in history["sessions"]):
+            lifts.record(history, plan, date, lifts.parse(texts, unit), "chat")
+    assert not lifts.problems(history), lifts.problems(history)
+    return history
 
 
 def mid(band):
@@ -350,14 +410,10 @@ def build(name, cfg, seed):
         plan["log"].append({"date": plan["goal"]["decision"]["session_date"],
                             "text": "Decision session run. Applied tier: %s. Waiting for the runner to confirm the goal."
                                     % decision[0]["applied_tier"]})
-    # strength sessions before "now": logged as the runner would, so progression has something to act on
-    for sess in [s for s in plan.get("strength", {}).get("sessions", []) if s["date"] < now.date().isoformat()]:
-        if sess["date"] in cfg["strength_skipped"]:
-            strength.log_session(plan, sess["date"], "skipped")
-            continue
-        main = next((x for x in sess["exercises"] if x["lower"] and "rir" in x), None)
-        strength.log_session(plan, sess["date"], "done", soreness=cfg["strength_sore"].get(sess["date"], 2),
-                             rir=main["rir"] if main else None)
+    # strength sessions before "now": logged as the runner would, set by set, so progress and advice have
+    # something to act on
+    history = simulate_lifts(plan, cfg, now)
+    lifts.save(history, os.path.join(out, "lifts.json"))
     errors, warnings = P.validate(plan)
     assert not errors, errors
     P.save(plan, os.path.join(out, "plan.json"))
@@ -365,7 +421,7 @@ def build(name, cfg, seed):
         fh.write(athlete_md(plan, cfg))
     with open(os.path.join(out, "plan.ics"), "w", newline="") as fh:
         fh.write(calendar.to_ics(plan))
-    snap = snapshot.build(plan, raw, stamps, now)
+    snap = snapshot.build(plan, raw, stamps, now, history)
     snapshot.write(plan, snap, os.path.join(out, "dashboard"),
                    os.path.join(HERE, "..", "dashboard", "index.html"))
     print("%s: %d weeks, %d runs simulated, %d warnings, notes: %s" % (name, len(plan["weeks"]), len(activities), len(warnings), notes))

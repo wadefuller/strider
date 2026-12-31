@@ -13,4 +13,6 @@ __pycache__/
 /decisions.md
 /strength-health.json
 strength-health.json
+/lifts.json
+/lifts*.csv
 /evals/results/
