@@ -337,7 +337,7 @@ def build(plan, profile, screen_result, today=None):
     blocked = _blocked(plan)
     key_dates = _key_dates(plan)
     demanding = _demanding_dates(plan)
-    off_key_weeks = []
+    off_key_weeks, single_weeks = [], []
     taken = [_d(s["date"]) for s in kept if s.get("status") != "skipped"]
     sessions = []
     wanted = int(profile["sessions_per_week"])
@@ -366,6 +366,8 @@ def build(plan, profile, screen_result, today=None):
         stage_week = stage_for(track, week["phase"], week_index, days_left, profile["experience"],
                                screen_result.get("start_easy"))
         n = sessions_for_week(stage_week, week["phase"], week.get("down_week"), wanted)
+        if n < wanted and stage_week != "upper_core" and candidates:
+            single_weeks.append(week["n"])
         chosen = []
         for date in candidates:
             if len(chosen) >= n:
@@ -401,6 +403,11 @@ def build(plan, profile, screen_result, today=None):
             sessions.append(sess)
         taken += chosen
 
+    if single_weeks:
+        notes.append("week%s %s: one session instead of %d, because %s; it keeps the strength you have without leaving "
+                     "the legs sore for race-specific running"
+                     % ("s" if len(single_weeks) > 1 else "", ", ".join(str(w) for w in single_weeks), wanted,
+                        "down weeks and the specific and taper phases are for maintenance"))
     if off_key_weeks:
         notes.append("week%s %s: the key run is not on one of your strength days (or that day is blocked), so the "
                      "heavier session goes on the allowed day with the most recovery before the next hard run "
