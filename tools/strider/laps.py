@@ -9,7 +9,7 @@ reps, with warm-up, recoveries and cool-down removed.
 """
 from __future__ import annotations
 
-from .units import KM
+from .units import KM, fmt_climb, fmt_dist
 
 MIN_LAP_M = 120          # shorter laps are button noise
 MIN_LAP_S = 60
@@ -124,7 +124,7 @@ def _efficiency(reps, excluded):
     return (p / pd) / (h / hd) if pd and hd else None
 
 
-def summarize(laps, distance_factor=1.0, terrain="rolling"):
+def summarize(laps, distance_factor=1.0, terrain="rolling", units="km"):
     """Describe a session by its reps.
 
     distance_factor: watch distance / true distance for this runner (1.01 means
@@ -148,9 +148,9 @@ def summarize(laps, distance_factor=1.0, terrain="rolling"):
                      and total_gain / (total_m / KM) > FLAT_GAIN_M_PER_KM)
     if altimeter_bad:
         flags.append({"code": "altimeter_implausible", "rep": None,
-                      "detail": "%d m of climb recorded over %.1f km on a %s route. Elevation, "
+                      "detail": "%s of climb recorded over %s on a %s route. Elevation, "
                                 "power, fade and efficiency are not judged for this session."
-                                % (round(total_gain), total_m / KM, terrain)})
+                                % (fmt_climb(total_gain, units), fmt_dist(total_m, units), terrain)})
 
     rep_hrs = sorted(r["_hrw"] / r["_hrd"] for r in reps if r["_hrd"])
     median_hr = rep_hrs[len(rep_hrs) // 2] if rep_hrs else None
@@ -170,8 +170,8 @@ def summarize(laps, distance_factor=1.0, terrain="rolling"):
                                     % (i + 1, round(hr), round(median_hr - hr))})
         if hilly:
             flags.append({"code": "hill_power", "rep": i + 1,
-                          "detail": "Rep %d has %+d m net climb, which inflates wrist power. "
-                                    "Its power and fade are not judged." % (i + 1, round(r["climb_m"]))})
+                          "detail": "Rep %d has %s net climb, which inflates wrist power. "
+                                    "Its power and fade are not judged." % (i + 1, fmt_climb(r["climb_m"], units, True))})
         gap = r["_gap"]
         out.append({
             "n": i + 1,

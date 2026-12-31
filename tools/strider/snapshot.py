@@ -22,6 +22,7 @@ from . import match as M
 from . import lifts as LI
 from . import strength as ST
 from .plan import RUN_KINDS, SPIKE_LIMIT, all_days, d, rule, run_spikes
+from .units import fmt_dist
 
 
 def _unwrap(path):
@@ -207,7 +208,7 @@ def build(plan, raw, fetched, now, lifting=None):
             terrain = day.get("terrain") or ("track" if "track" in str(acts[aid].get("type")) else "rolling")
             use_factor = 1.0 if terrain == "track" else factor
             if day["kind"] in ("key", "test"):
-                summary = L.summarize(lap_list, use_factor, terrain)
+                summary = L.summarize(lap_list, use_factor, terrain, plan.get("units", "km"))
                 if summary:
                     judgement = J.judge_key(summary, day, plan)
                     form = L.form_by_rep(typed.get(str(aid)), summary)
@@ -215,7 +216,7 @@ def build(plan, raw, fetched, now, lifting=None):
                     if form:
                         entry["form"] = {"reps": form, "drift": L.form_drift(form)}
                     if day.get("decision") and plan["goal"].get("decision"):
-                        entry["decision"] = J.evaluate_decision(plan["goal"]["decision"], summary)
+                        entry["decision"] = J.evaluate_decision(plan["goal"]["decision"], summary, plan.get("units", "km"))
                     judged.append((m["ran_on"], judgement))
             else:
                 judgement = J.judge_long(lap_list, day, plan, use_factor, typed.get(str(aid)))
@@ -233,9 +234,10 @@ def build(plan, raw, fetched, now, lifting=None):
             if sp and day["kind"] != "race":
                 entry.setdefault("flags", []).append({
                     "code": "distance_spike", "rep": None,
-                    "detail": "This run was %.1f km, %.0f%% longer than your longest run in the previous 30 days "
-                              "(%.1f km). Single-run jumps past %d%% raise injury risk; keep the next long run at or "
-                              "below this one." % (sp["meters"] / 1000, sp["pct_over"], sp["reference_m"] / 1000,
+                    "detail": "This run was %s, %.0f%% longer than your longest run in the previous 30 days "
+                              "(%s). Single-run jumps past %d%% raise injury risk; keep the next long run at or "
+                              "below this one." % (fmt_dist(sp["meters"], plan.get("units", "km")), sp["pct_over"],
+                                                   fmt_dist(sp["reference_m"], plan.get("units", "km")),
                                                    round((SPIKE_LIMIT - 1) * 100))})
         days[day["date"]] = entry
 

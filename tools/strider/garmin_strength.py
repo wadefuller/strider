@@ -161,7 +161,7 @@ def _exec(order, desc, cond, value, category, key, weight_kg=None):
     if key:
         step["exerciseName"] = key
     if weight_kg is not None:
-        step["weightValue"] = float(round(weight_kg, 2))
+        step["weightValue"] = float(round(weight_kg, 3))     # to the gram, so 135 lb reads back as 135.0
         step["weightUnit"] = dict(KG)
     return step
 

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "unit": "kg",
+ "unit": "lb",
  "sessions": [
   {
    "date": "2027-03-22",
@@ -17,22 +17,22 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 14,
-       "unit": "kg",
+       "weight": 30,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 8,
-       "weight": 14,
-       "unit": "kg",
+       "weight": 30,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 8,
-       "weight": 14,
-       "unit": "kg",
+       "weight": 30,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true,
        "rir": 5
@@ -51,18 +51,18 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 70,
-       "unit": "kg"
+       "weight": 155,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 70,
-       "unit": "kg"
+       "weight": 155,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 70,
-       "unit": "kg",
+       "weight": 155,
+       "unit": "lb",
        "rir": 5
       }
      ]
@@ -79,13 +79,13 @@
      "sets": [
       {
        "reps": 12,
-       "weight": 40,
-       "unit": "kg"
+       "weight": 90,
+       "unit": "lb"
       },
       {
        "reps": 12,
-       "weight": 40,
-       "unit": "kg",
+       "weight": 90,
+       "unit": "lb",
        "rir": 5
       }
      ]
@@ -102,13 +102,13 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 45,
-       "unit": "kg"
+       "weight": 100,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 45,
-       "unit": "kg",
+       "weight": 100,
+       "unit": "lb",
        "rir": 4
       }
      ]
@@ -153,23 +153,23 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 80,
-       "unit": "kg"
+       "weight": 175,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 80,
-       "unit": "kg"
+       "weight": 175,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 80,
-       "unit": "kg"
+       "weight": 175,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 80,
-       "unit": "kg",
+       "weight": 175,
+       "unit": "lb",
        "rir": 4
       }
      ]
@@ -186,18 +186,18 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 100,
-       "unit": "kg"
+       "weight": 225,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 100,
-       "unit": "kg"
+       "weight": 225,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 100,
-       "unit": "kg",
+       "weight": 225,
+       "unit": "lb",
        "rir": 4
       }
      ]
@@ -234,22 +234,22 @@
      "sets": [
       {
        "reps": 12,
-       "weight": 14,
-       "unit": "kg",
+       "weight": 30,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 12,
-       "weight": 14,
-       "unit": "kg",
+       "weight": 30,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 12,
-       "weight": 14,
-       "unit": "kg",
+       "weight": 30,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true,
        "rir": 4
@@ -273,19 +273,19 @@
      "sets": [
       {
        "reps": 10,
-       "weight": 120,
-       "unit": "kg"
+       "weight": 270,
+       "unit": "lb"
       },
       {
        "reps": 10,
-       "weight": 120,
-       "unit": "kg"
+       "weight": 270,
+       "unit": "lb"
       },
       {
        "reps": 10,
-       "weight": 120,
+       "weight": 270,
        "rir": 3,
-       "unit": "kg"
+       "unit": "lb"
       }
      ],
      "instead_of": "stepup"
@@ -302,18 +302,18 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 72.5,
-       "unit": "kg"
+       "weight": 165,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 72.5,
-       "unit": "kg"
+       "weight": 165,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 72.5,
-       "unit": "kg",
+       "weight": 165,
+       "unit": "lb",
        "rir": 5
       }
      ]
@@ -330,13 +330,13 @@
      "sets": [
       {
        "reps": 12,
-       "weight": 42.5,
-       "unit": "kg"
+       "weight": 95,
+       "unit": "lb"
       },
       {
        "reps": 12,
-       "weight": 42.5,
-       "unit": "kg",
+       "weight": 95,
+       "unit": "lb",
        "rir": 5
       }
      ]
@@ -353,13 +353,13 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 47.5,
-       "unit": "kg"
+       "weight": 105,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 47.5,
-       "unit": "kg",
+       "weight": 105,
+       "unit": "lb",
        "rir": 4
       }
      ]
@@ -404,22 +404,22 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 8,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 8,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true,
        "rir": 3
@@ -438,18 +438,18 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 75,
-       "unit": "kg"
+       "weight": 175,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 75,
-       "unit": "kg"
+       "weight": 175,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 75,
-       "unit": "kg",
+       "weight": 175,
+       "unit": "lb",
        "rir": 3
       }
      ]
@@ -466,13 +466,13 @@
      "sets": [
       {
        "reps": 12,
-       "weight": 45,
-       "unit": "kg"
+       "weight": 100,
+       "unit": "lb"
       },
       {
        "reps": 12,
-       "weight": 45,
-       "unit": "kg",
+       "weight": 100,
+       "unit": "lb",
        "rir": 3
       }
      ]
@@ -489,13 +489,13 @@
      "sets": [
       {
        "reps": 8,
-       "weight": 50,
-       "unit": "kg"
+       "weight": 110,
+       "unit": "lb"
       },
       {
        "reps": 8,
-       "weight": 50,
-       "unit": "kg",
+       "weight": 110,
+       "unit": "lb",
        "rir": 2
       }
      ]
@@ -556,23 +556,23 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg"
+       "weight": 185,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg"
+       "weight": 185,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg"
+       "weight": 185,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg",
+       "weight": 185,
+       "unit": "lb",
        "rir": 4
       }
      ]
@@ -589,18 +589,18 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 105,
-       "unit": "kg"
+       "weight": 235,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 105,
-       "unit": "kg"
+       "weight": 235,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 105,
-       "unit": "kg",
+       "weight": 235,
+       "unit": "lb",
        "rir": 4
       }
      ]
@@ -637,22 +637,22 @@
      "sets": [
       {
        "reps": 12,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 12,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 12,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true,
        "rir": 2
@@ -681,18 +681,18 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg"
+       "weight": 185,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg"
+       "weight": 185,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg",
+       "weight": 185,
+       "unit": "lb",
        "rir": 3
       }
      ]
@@ -709,13 +709,13 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 105,
-       "unit": "kg"
+       "weight": 235,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 105,
-       "unit": "kg",
+       "weight": 235,
+       "unit": "lb",
        "rir": 3
       }
      ]
@@ -749,15 +749,15 @@
      "sets": [
       {
        "reps": 12,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 12,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true,
        "rir": 3
@@ -801,13 +801,13 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg"
+       "weight": 185,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 85,
-       "unit": "kg",
+       "weight": 185,
+       "unit": "lb",
        "rir": 3
       }
      ]
@@ -824,13 +824,13 @@
      "sets": [
       {
        "reps": 5,
-       "weight": 105,
-       "unit": "kg"
+       "weight": 235,
+       "unit": "lb"
       },
       {
        "reps": 5,
-       "weight": 105,
-       "unit": "kg",
+       "weight": 235,
+       "unit": "lb",
        "rir": 3
       }
      ]
@@ -864,15 +864,15 @@
      "sets": [
       {
        "reps": 12,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true
       },
       {
        "reps": 12,
-       "weight": 16,
-       "unit": "kg",
+       "weight": 35,
+       "unit": "lb",
        "per_hand": true,
        "each_side": true,
        "rir": 2

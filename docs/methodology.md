@@ -41,12 +41,12 @@ Riegel's model is well calibrated up to the half marathon but optimistic for the
 | Key sessions, base | threshold | threshold | threshold | threshold |
 | Key sessions, build | fast reps, threshold | threshold, fast reps | threshold, lengthening | threshold, marathon pace |
 | Key sessions, specific | race pace, fast reps | race pace, threshold | race pace | marathon pace |
-| Long run grows to (each run at most 10% past the longest of the previous 30 days) | 14 km | 18 km | 22 km | 32 km |
+| Long run grows to (each run at most 10% past the longest of the previous 30 days) | 9 mi (14 km) | 11 mi (18 km) | 14 mi (22 km) | 20 mi (32 km) |
 | Long run share of the week, at most | 33% | 33% | 40% | 48% |
 | Long-run content | easy | easy | steady finish in the specific phase | marathon-pace finish on alternate weeks |
 | Peak weekly volume over starting volume | +20% | +25% | +30% | +40% |
 | Taper | race week + 1 | race week + 1 | race week + 1 | race week + 2 |
-| Decision session | 5 × 1 km (3 × 1 mi) at goal | 3 × 3 km (3 × 2 mi) | 2 × 5 km (2 × 3 mi) | 2 × 8 km (2 × 5 mi) |
+| Decision session | 3 × 1 mi (5 × 1 km) at goal | 3 × 2 mi (3 × 3 km) | 2 × 3 mi (2 × 5 km) | 2 × 5 mi (2 × 8 km) |
 | Decision session, weeks before race | 2 | 2 | 3 | 5 |
 | Fuel during the race | none | none | 30 to 60 g carbohydrate per hour if rehearsed | 60 g per hour, building to 90 g if rehearsed |
 
@@ -86,12 +86,12 @@ When the runner asks for one, `strength-program` interviews them and `tools/stri
 
 ### Lifting log and progress
 
-- **Every set is kept, outside the plan.** `lifts.json` sits next to `plan.json` and records each set's reps or hold time, weight, unit (kg or lb, chosen apart from miles or kilometers), dumbbells per hand, load added to bodyweight, single-leg work and reps in reserve. Rebuilding the program or starting a new block never touches it, so lifting history carries from one race to the next. `coach.py lifts plan.json --csv` exports every set.
+- **Every set is kept, outside the plan.** `lifts.json` sits next to `plan.json` and records each set's reps or hold time, weight, unit (pounds with a plan in miles and kilograms with one in kilometers, unless the runner chooses otherwise; a log keeps the unit it was started in), dumbbells per hand, load added to bodyweight, single-leg work and reps in reserve. Rebuilding the program or starting a new block never touches it, so lifting history carries from one race to the next. `coach.py lifts plan.json --csv` exports every set.
 - **What counts as progress.** Only the lift the program prescribed that day. An extra exercise, or a swap such as leg press instead of squats, is logged and shown but never counted toward the prescribed lift.
-- **Like with like.** Rep targets change between phases and between the heavier and lighter session (3 to 5 in base, 6 to 8 for a lighter session, 10 to 12 in technique weeks), and 80 kg for 5 is not comparable to 70 kg for 10. The progress view shows reps with every weight, and "best" and "change since the start" compare only sessions lifted against the same rep target as the latest one. Bodyweight work is tracked in reps (or seconds for holds), not weight.
+- **Like with like.** Rep targets change between phases and between the heavier and lighter session (3 to 5 in base, 6 to 8 for a lighter session, 10 to 12 in technique weeks), and 185 lb for 5 is not comparable to 155 lb for 10. The progress view shows reps with every weight, and "best" and "change since the start" compare only sessions lifted against the same rep target as the latest one. Bodyweight work is tracked in reps (or seconds for holds), not weight.
 - **Estimated one-rep max.** Shown as an estimate, never a test: Epley (1985), weight x (1 + reps / 30), counting reps in reserve as reps the runner could still have done (Helms et al. 2016). Prediction equations were tested on sets of ten or fewer reps to failure and their accuracy varies by lift (LeSuer et al. 1997), so the estimate is skipped above ten reps plus reps in reserve, for bodyweight work and for load added to bodyweight. *Counting reps in reserve in the formula is a heuristic.*
 - **Maintenance is not a stall.** In the specific and taper phases the program holds the load with fewer sets (Wilson et al. 2012 on interference), so a flat line there is labeled planned maintenance.
-- **Next load, as a number.** From the last session with the same rep target: two or more extra reps in reserve, about 5% more; harder than prescribed, the same load; at the top of the rep range on target, the smallest step (2.5 kg or 5 lb on a bar or machine, 2 kg or 5 lb per dumbbell); a new rep range, estimated from the last set where the estimate is valid. Never more than about 10% at once. A session cut after soreness, and any maintenance session, holds the load. Bodyweight work adds a rep, then a slower lowering. *The step sizes and the 10% cap are heuristics.*
+- **Next load, as a number.** From the last session with the same rep target: two or more extra reps in reserve, about 5% more; harder than prescribed, the same load; at the top of the rep range on target, the smallest step (5 lb or 2.5 kg on a bar or machine, 5 lb or 2 kg per dumbbell); a new rep range, estimated from the last set where the estimate is valid. Never more than about 10% at once. A weight logged in the other unit is shown converted and rounded to a load the gym can make (85 kg is 187 lb, so holding it means 185 lb). A session cut after soreness, and any maintenance session, holds the load. Bodyweight work adds a rep, then a slower lowering. *The step sizes and the 10% cap are heuristics.*
 - **Watch data is a draft.** Garmin's `exerciseSets` (weight in grams, -1 for unweighted) come from the watch's exercise and rep detection, which is often wrong. Strider shows them to the runner and saves them only after the runner confirms or corrects them. It never writes to the runner's Garmin account.
 
 ## Racing

@@ -4,7 +4,9 @@
 Two made-up runners, two distances, two unit systems:
 
   half-marathon/   "Robin Example", miles, 10-week block, shown in week 7
-  10k/             "Kai Example", kilometers, 8-week block, shown in week 5
+  10k/             "Kai Example", miles and pounds, 8-week block, shown in week 5
+
+Both are in US units, the default. Metric is covered by the tests (tests/test_units.py builds a km plan).
 
 For each: block-input.json -> plan.json (blockgen) -> raw/ (simulated Garmin
 tool results in the shapes garmin_mcp returns) -> dashboard/ (sync).
@@ -64,7 +66,7 @@ EXAMPLES = {
     "10k": {
         "now": "2027-04-23T08:00:00",
         "input": {
-            "units": "km",
+            "units": "mi",
             "race": {"name": "Harbour Lights 10K (example)", "date": "2027-05-16", "start": "09:00",
                      "tz": "Etc/UTC", "distance": "10k", "location": "Example Town", "terrain": "rolling",
                      "course_notes": "Invented race. Two laps, one short hill each lap."},
@@ -74,20 +76,20 @@ EXAMPLES = {
             "threshold_pace_s_per_km": 245,
             "threshold_source": "synthetic example: 5 reps of 5+ min at 158-168 bpm in the month before the block",
             "baseline_pace_s_per_km": 252,
-            "current_weekly_m": 38000, "longest_recent_m": 12000,
+            "current_weekly_m": round(24 * MI), "longest_recent_m": round(7.5 * MI),
             "start": "2027-03-22",
             "run_days": ["Mon", "Wed", "Thu", "Sat"], "key_day": "Wed", "long_day": "Sat",
             "blocked_weekdays": ["Fri"], "strength": "lifts",
             "strength_program": {"profile": {"equipment": "gym", "experience": "regular", "limiter": "hills",
                                              "days": ["Mon", "Wed", "Thu"], "sessions_per_week": 2, "minutes": 45,
                                              "goal_note": "synthetic example: hold pace on the short hill each lap",
-                                             "recent_loads": "synthetic example: trap-bar deadlift 100 kg x 5"}},
+                                             "recent_loads": "synthetic example: trap-bar deadlift 225 lb x 5"}},
         },
         "strength_skipped": ["2027-03-31"], "strength_sore": {"2027-04-21": 5},
-        "lifts": {"unit": "kg", "start": {"squat": 80, "hinge": 100, "stepup": 14, "bridge": 70, "calf": 40, "row": 45},
+        "lifts": {"unit": "lb", "start": {"squat": 175, "hinge": 225, "stepup": 30, "bridge": 155, "calf": 90, "row": 100},
                   "per_hand": ["stepup"], "weighted_stages": ["heavy", "maintain_heavy"],
                   "extra": {"2027-04-05": ["pull-ups 3x6 bodyweight"]},
-                  "instead": {"2027-03-29": ("stepup", "leg press 3x10 at 120 kg, 3 left, instead of step-ups")}},
+                  "instead": {"2027-03-29": ("stepup", "leg press 3x10 at 270 lb, 3 left, instead of step-ups")}},
         "key_offsets": {1: 0, 2: 2, 3: -1, 4: -8, 5: -9},
         "moved": {"2027-04-07": "2027-04-08", "2027-04-08": "2027-04-07"},   # workout and easy day swapped
         "missed": [],

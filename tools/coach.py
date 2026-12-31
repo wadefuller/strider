@@ -141,7 +141,7 @@ def cmd_analyze(a):
     factor = 1.0 if terrain == "track" else plan["athlete"]["watch_distance_factor"]
     out = {"date": a.date, "title": day["title"]}
     if day["kind"] in ("key", "test"):
-        s = laps.summarize(lap_list, factor, terrain)
+        s = laps.summarize(lap_list, factor, terrain, plan.get("units", "km"))
         if not s:
             print("no usable work laps")
             return 1
@@ -150,7 +150,7 @@ def cmd_analyze(a):
         if form:
             out["form"] = {"reps": form, "drift": laps.form_drift(form)}
         if day.get("decision") and plan["goal"].get("decision"):
-            out["decision"] = judge.evaluate_decision(plan["goal"]["decision"], s)
+            out["decision"] = judge.evaluate_decision(plan["goal"]["decision"], s, plan.get("units", "km"))
     else:
         out["judgement"] = judge.judge_long(lap_list, day, plan, factor, typed)
     _json(out)
@@ -242,7 +242,7 @@ def cmd_goal(a):
     thr = None
     if a.threshold:
         thr = parse_clock(a.threshold) * (1000 / 1609.344 if a.units == "mi" else 1)
-    r = paces.goal_realism(a.distance, parse_clock(a.goal), a.weeks, recent, thr)
+    r = paces.goal_realism(a.distance, parse_clock(a.goal), a.weeks, recent, thr, a.units)
     if a.json:
         _json(r)
         return 0
@@ -345,7 +345,7 @@ def cmd_strength_log(a):
     plan = P.load(a.plan)
     path = a.lifts or lifts.default_path(a.plan)
     stored = lifts.load(path)
-    history = stored or lifts.empty(a.unit or "kg")
+    history = stored or lifts.empty(a.unit or lifts.default_unit(plan))
     if a.unit:
         history["unit"] = a.unit
     # with no lifts.json yet and no --unit, a weight without a unit is a question, not a guess
@@ -474,10 +474,7 @@ def cmd_strength_workouts(a):
     path = a.lifts or lifts.default_path(a.plan)
     saved = lifts.load(path)
     if a.choose:
-        if saved is None and not a.unit:
-            print("no lifts.json yet: add --unit kg or --unit lb so it can be created with the runner's unit")
-            return 1
-        saved = saved or lifts.empty(a.unit)
+        saved = saved or lifts.empty(a.unit or lifts.default_unit(plan))
         picks = saved.setdefault("choices", {})
         for item in a.choose:
             ex_id, _, option = item.partition("=")
@@ -547,7 +544,7 @@ def main(argv=None):
     p = add("goal", cmd_goal, plan=False)
     p.add_argument("--distance", required=True, choices=sorted(paces.DISTANCES)); p.add_argument("--goal", required=True)
     p.add_argument("--weeks", type=int, required=True); p.add_argument("--recent", help="distance:time, e.g. 10k:45:00")
-    p.add_argument("--threshold", help="threshold pace per --units, e.g. 4:30"); p.add_argument("--units", default="km", choices=("km", "mi"))
+    p.add_argument("--threshold", help="threshold pace per --units, e.g. 4:30"); p.add_argument("--units", default="mi", choices=("km", "mi"))
     p.add_argument("--json", action="store_true")
     p = add("decisions", cmd_decisions, plan=False); p.add_argument("file"); p.add_argument("--on"); p.add_argument("--json", action="store_true")
     p = add("decide", cmd_decide, plan=False); p.add_argument("file")

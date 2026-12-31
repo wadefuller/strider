@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "units": "km",
+  "units": "mi",
   "athlete": {
     "name": "Kai Example",
     "lthr": 168,
@@ -26,8 +26,8 @@
   },
   "baseline": {
     "as_of": "2027-03-21",
-    "weekly_m": 38000.0,
-    "longest_run_m": 12000.0
+    "weekly_m": 38624.0,
+    "longest_run_m": 12070.0
   },
   "goal": {
     "time_s": 2445,
@@ -68,10 +68,10 @@
     "realism": {
       "verdict": "within_reach",
       "predicted_s": 2394,
-      "from": "threshold pace 4:05/km as one-hour race pace",
+      "from": "threshold pace 6:34/mi as one-hour race pace",
       "gap_pct": -2.1,
       "block_gain_pct": 2.0,
-      "summary": "Goal 40:45 needs 4:04/km. Current fitness (from threshold pace 4:05/km as one-hour race pace) points to about 39:54 (3:59/km). You can already run about this; the block makes it secure."
+      "summary": "Goal 40:45 needs 6:33/mi. Current fitness (from threshold pace 6:34/mi as one-hour race pace) points to about 39:54 (6:25/mi). You can already run about this; the block makes it secure."
     }
   },
   "bands": {
@@ -137,18 +137,18 @@
       "n": 1,
       "start": "2027-03-22",
       "phase": "base",
-      "planned_m": 38000,
+      "planned_m": 38200,
       "days": [
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 8 km + 6 strides",
-          "distance_m": 8000.0,
+          "title": "Easy 5 mi + 6 strides",
+          "distance_m": 8046.7,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 8000.0,
+              "distance_m": 8046.7,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -162,9 +162,9 @@
           "date": "2027-03-22",
           "status": "done",
           "actual": {
-            "distance_m": 8032.0,
-            "pace_s_per_km": 312.9,
-            "hr": 141,
+            "distance_m": 8078.9,
+            "pace_s_per_km": 314.4,
+            "hr": 140,
             "verdict": "on_target",
             "activity_id": 9100001001
           }
@@ -214,10 +214,10 @@
             "pace_s_per_km": 244.8,
             "hr": 164,
             "reps_pace_s_per_km": [
-              244.7,
-              245.1,
-              244.0,
-              245.2
+              244.1,
+              246.0,
+              244.2,
+              245.0
             ],
             "verdict": "on_target",
             "activity_id": 9100001002
@@ -226,13 +226,13 @@
         {
           "kind": "easy",
           "session": "easy",
-          "title": "Easy 8 km",
-          "distance_m": 8000.0,
+          "title": "Easy 5 mi",
+          "distance_m": 8046.7,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 8000.0,
+              "distance_m": 8046.7,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -240,9 +240,9 @@
           "date": "2027-03-25",
           "status": "done",
           "actual": {
-            "distance_m": 8032.0,
-            "pace_s_per_km": 316.2,
-            "hr": 141,
+            "distance_m": 8078.9,
+            "pace_s_per_km": 321.1,
+            "hr": 145,
             "verdict": "on_target",
             "activity_id": 9100001003
           }
@@ -250,13 +250,13 @@
         {
           "kind": "long",
           "session": "long",
-          "title": "Long 12 km easy",
-          "distance_m": 12000.0,
+          "title": "Long 7.5 mi easy",
+          "distance_m": 12070.1,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 12000.0,
+              "distance_m": 12070.1,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -264,9 +264,9 @@
           "date": "2027-03-27",
           "status": "done",
           "actual": {
-            "distance_m": 12048.0,
-            "pace_s_per_km": 316.1,
-            "hr": 145,
+            "distance_m": 12118.4,
+            "pace_s_per_km": 318.9,
+            "hr": 141,
             "verdict": "on_target",
             "activity_id": 9100001004
           }
@@ -277,18 +277,18 @@
       "n": 2,
       "start": "2027-03-29",
       "phase": "base",
-      "planned_m": 41100,
+      "planned_m": 41700,
       "days": [
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 8.5 km + 6 strides",
-          "distance_m": 8500.0,
+          "title": "Easy 5.5 mi + 6 strides",
+          "distance_m": 8851.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 8500.0,
+              "distance_m": 8851.4,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -302,9 +302,9 @@
           "date": "2027-03-29",
           "status": "done",
           "actual": {
-            "distance_m": 8534.0,
-            "pace_s_per_km": 319.4,
-            "hr": 146,
+            "distance_m": 8886.8,
+            "pace_s_per_km": 322.0,
+            "hr": 141,
             "verdict": "on_target",
             "activity_id": 9100001005
           }
@@ -351,12 +351,12 @@
           "date": "2027-03-31",
           "status": "done",
           "actual": {
-            "pace_s_per_km": 246.9,
+            "pace_s_per_km": 246.3,
             "hr": 164,
             "reps_pace_s_per_km": [
-              246.4,
-              247.6,
-              246.7
+              245.6,
+              247.0,
+              246.4
             ],
             "verdict": "on_target",
             "activity_id": 9100001006
@@ -365,13 +365,13 @@
         {
           "kind": "easy",
           "session": "easy",
-          "title": "Easy 8.5 km",
-          "distance_m": 8500.0,
+          "title": "Easy 5.5 mi",
+          "distance_m": 8851.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 8500.0,
+              "distance_m": 8851.4,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -379,9 +379,9 @@
           "date": "2027-04-01",
           "status": "done",
           "actual": {
-            "distance_m": 8534.0,
-            "pace_s_per_km": 318.5,
-            "hr": 144,
+            "distance_m": 8886.8,
+            "pace_s_per_km": 317.8,
+            "hr": 141,
             "verdict": "on_target",
             "activity_id": 9100001007
           }
@@ -389,13 +389,13 @@
         {
           "kind": "long",
           "session": "long",
-          "title": "Long 13 km easy",
-          "distance_m": 13000.0,
+          "title": "Long 8 mi easy",
+          "distance_m": 12874.8,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 13000.0,
+              "distance_m": 12874.8,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -403,9 +403,9 @@
           "date": "2027-04-03",
           "status": "done",
           "actual": {
-            "distance_m": 13052.0,
-            "pace_s_per_km": 310.0,
-            "hr": 144,
+            "distance_m": 12926.3,
+            "pace_s_per_km": 312.7,
+            "hr": 141,
             "verdict": "on_target",
             "activity_id": 9100001008
           }
@@ -416,18 +416,18 @@
       "n": 3,
       "start": "2027-04-05",
       "phase": "build",
-      "planned_m": 44800,
+      "planned_m": 45800,
       "days": [
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 9 km + 6 strides",
-          "distance_m": 9000.0,
+          "title": "Easy 6 mi + 6 strides",
+          "distance_m": 9656.1,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 9000.0,
+              "distance_m": 9656.1,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -441,9 +441,9 @@
           "date": "2027-04-05",
           "status": "done",
           "actual": {
-            "distance_m": 9036.0,
-            "pace_s_per_km": 311.1,
-            "hr": 141,
+            "distance_m": 9694.7,
+            "pace_s_per_km": 321.7,
+            "hr": 143,
             "verdict": "on_target",
             "activity_id": 9100001009
           }
@@ -491,12 +491,12 @@
           "status": "moved",
           "ran_on": "2027-04-08",
           "actual": {
-            "pace_s_per_km": 245.0,
+            "pace_s_per_km": 243.3,
             "hr": 164,
             "reps_pace_s_per_km": [
-              245.0,
-              245.1,
-              244.9
+              242.6,
+              243.2,
+              244.2
             ],
             "verdict": "on_target",
             "activity_id": 9100001010
@@ -505,13 +505,13 @@
         {
           "kind": "easy",
           "session": "easy",
-          "title": "Easy 9 km",
-          "distance_m": 9000.0,
+          "title": "Easy 6 mi",
+          "distance_m": 9656.1,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 9000.0,
+              "distance_m": 9656.1,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -520,9 +520,9 @@
           "status": "moved",
           "ran_on": "2027-04-07",
           "actual": {
-            "distance_m": 9036.0,
-            "pace_s_per_km": 317.8,
-            "hr": 142,
+            "distance_m": 9694.7,
+            "pace_s_per_km": 316.5,
+            "hr": 141,
             "verdict": "on_target",
             "activity_id": 9100001011
           }
@@ -530,13 +530,13 @@
         {
           "kind": "long",
           "session": "long",
-          "title": "Long 14 km easy",
-          "distance_m": 14000.0,
+          "title": "Long 8.5 mi easy",
+          "distance_m": 13679.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 14000.0,
+              "distance_m": 13679.4,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -544,9 +544,9 @@
           "date": "2027-04-10",
           "status": "done",
           "actual": {
-            "distance_m": 14056.0,
-            "pace_s_per_km": 316.8,
-            "hr": 141,
+            "distance_m": 13734.1,
+            "pace_s_per_km": 311.8,
+            "hr": 143,
             "verdict": "on_target",
             "activity_id": 9100001012
           }
@@ -557,18 +557,18 @@
       "n": 4,
       "start": "2027-04-12",
       "phase": "build",
-      "planned_m": 35800,
+      "planned_m": 35200,
       "days": [
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 7.5 km + 6 strides",
-          "distance_m": 7500.0,
+          "title": "Easy 4.5 mi + 6 strides",
+          "distance_m": 7242.0,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 7500.0,
+              "distance_m": 7242.0,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -582,9 +582,9 @@
           "date": "2027-04-12",
           "status": "done",
           "actual": {
-            "distance_m": 7530.0,
-            "pace_s_per_km": 315.9,
-            "hr": 146,
+            "distance_m": 7271.0,
+            "pace_s_per_km": 315.2,
+            "hr": 143,
             "verdict": "on_target",
             "activity_id": 9100001013
           }
@@ -631,14 +631,14 @@
           "date": "2027-04-14",
           "status": "done",
           "actual": {
-            "pace_s_per_km": 221.3,
+            "pace_s_per_km": 221.2,
             "hr": 174,
             "reps_pace_s_per_km": [
-              221.7,
-              220.6,
-              221.8,
-              221.0,
-              221.2
+              221.5,
+              222.0,
+              221.1,
+              221.1,
+              220.4
             ],
             "verdict": "over_hr_cap",
             "activity_id": 9100001014
@@ -647,13 +647,13 @@
         {
           "kind": "easy",
           "session": "easy",
-          "title": "Easy 7.5 km",
-          "distance_m": 7500.0,
+          "title": "Easy 4.5 mi",
+          "distance_m": 7242.0,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 7500.0,
+              "distance_m": 7242.0,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -661,9 +661,9 @@
           "date": "2027-04-15",
           "status": "done",
           "actual": {
-            "distance_m": 7530.0,
-            "pace_s_per_km": 320.6,
-            "hr": 142,
+            "distance_m": 7271.0,
+            "pace_s_per_km": 314.3,
+            "hr": 143,
             "verdict": "on_target",
             "activity_id": 9100001015
           }
@@ -671,13 +671,13 @@
         {
           "kind": "long",
           "session": "long",
-          "title": "Long 10.5 km easy",
-          "distance_m": 10500.0,
+          "title": "Long 6.5 mi easy",
+          "distance_m": 10460.7,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 10500.0,
+              "distance_m": 10460.7,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -685,9 +685,9 @@
           "date": "2027-04-17",
           "status": "done",
           "actual": {
-            "distance_m": 10542.0,
-            "pace_s_per_km": 321.8,
-            "hr": 144,
+            "distance_m": 10502.5,
+            "pace_s_per_km": 312.7,
+            "hr": 145,
             "verdict": "on_target",
             "activity_id": 9100001016
           }
@@ -699,18 +699,18 @@
       "n": 5,
       "start": "2027-04-19",
       "phase": "specific",
-      "planned_m": 47700,
+      "planned_m": 48100,
       "days": [
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 9.5 km + 6 strides",
-          "distance_m": 9500.0,
+          "title": "Easy 6.5 mi + 6 strides",
+          "distance_m": 10460.7,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 9500.0,
+              "distance_m": 10460.7,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -724,9 +724,9 @@
           "date": "2027-04-19",
           "status": "done",
           "actual": {
-            "distance_m": 9538.0,
-            "pace_s_per_km": 318.3,
-            "hr": 146,
+            "distance_m": 10502.5,
+            "pace_s_per_km": 320.6,
+            "hr": 141,
             "verdict": "on_target",
             "activity_id": 9100001017
           }
@@ -734,7 +734,7 @@
         {
           "kind": "key",
           "session": "goal_pace",
-          "title": "4 x 2 km at race pace",
+          "title": "3 x 1.5 mi at race pace",
           "steps": [
             {
               "type": "warmup",
@@ -744,7 +744,7 @@
             },
             {
               "type": "repeat",
-              "count": 4,
+              "count": 3,
               "steps": [
                 {
                   "type": "work",
@@ -754,7 +754,7 @@
                   ],
                   "hr_cap": 171,
                   "band": "goal",
-                  "distance_m": 2000.0
+                  "distance_m": 2414.0
                 },
                 {
                   "type": "recovery",
@@ -769,17 +769,16 @@
               "hr_cap": 150
             }
           ],
-          "distance_m": 13700,
+          "distance_m": 12700,
           "date": "2027-04-21",
           "status": "done",
           "actual": {
-            "pace_s_per_km": 235.2,
-            "hr": 169,
+            "pace_s_per_km": 235.5,
+            "hr": 168,
             "reps_pace_s_per_km": [
-              235.2,
-              234.6,
-              236.4,
-              234.7
+              234.8,
+              235.6,
+              236.2
             ],
             "verdict": "faster_than_prescribed",
             "activity_id": 9100001018
@@ -788,13 +787,13 @@
         {
           "kind": "easy",
           "session": "easy",
-          "title": "Easy 9.5 km",
-          "distance_m": 9500.0,
+          "title": "Easy 6.5 mi",
+          "distance_m": 10460.7,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 9500.0,
+              "distance_m": 10460.7,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -805,13 +804,13 @@
         {
           "kind": "long",
           "session": "long",
-          "title": "Long 15 km easy",
-          "distance_m": 15000.0,
+          "title": "Long 9 mi easy",
+          "distance_m": 14484.1,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 15000.0,
+              "distance_m": 14484.1,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -820,9 +819,9 @@
           "status": "moved",
           "ran_on": "2027-04-22",
           "actual": {
-            "distance_m": 9538.0,
-            "pace_s_per_km": 317.6,
-            "hr": 145,
+            "distance_m": 10502.5,
+            "pace_s_per_km": 313.2,
+            "hr": 144,
             "verdict": "on_target",
             "activity_id": 9100001019
           }
@@ -833,18 +832,18 @@
       "n": 6,
       "start": "2027-04-26",
       "phase": "specific",
-      "planned_m": 47100,
+      "planned_m": 48300,
       "days": [
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 8.5 km + 6 strides",
-          "distance_m": 8500.0,
+          "title": "Easy 5.5 mi + 6 strides",
+          "distance_m": 8851.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 8500.0,
+              "distance_m": 8851.4,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -861,7 +860,7 @@
         {
           "kind": "key",
           "session": "goal_pace",
-          "title": "3 x 3 km at race pace, the decision session",
+          "title": "3 x 2 mi at race pace, the decision session",
           "steps": [
             {
               "type": "warmup",
@@ -881,7 +880,7 @@
                   ],
                   "hr_cap": 171,
                   "band": "goal",
-                  "distance_m": 3000.0
+                  "distance_m": 3218.7
                 },
                 {
                   "type": "recovery",
@@ -896,7 +895,7 @@
               "hr_cap": 150
             }
           ],
-          "distance_m": 14600,
+          "distance_m": 15300,
           "decision": true,
           "date": "2027-04-28",
           "status": "planned",
@@ -905,13 +904,13 @@
         {
           "kind": "easy",
           "session": "easy",
-          "title": "Easy 8.5 km",
-          "distance_m": 8500.0,
+          "title": "Easy 5.5 mi",
+          "distance_m": 8851.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 8500.0,
+              "distance_m": 8851.4,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -922,13 +921,13 @@
         {
           "kind": "long",
           "session": "long",
-          "title": "Long 15.5 km easy",
-          "distance_m": 15500.0,
+          "title": "Long 9.5 mi easy",
+          "distance_m": 15288.8,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 15500.0,
+              "distance_m": 15288.8,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -942,18 +941,18 @@
       "n": 7,
       "start": "2027-05-03",
       "phase": "taper",
-      "planned_m": 32200,
+      "planned_m": 31200,
       "days": [
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 4 km + 6 strides",
-          "distance_m": 4000.0,
+          "title": "Easy 2.5 mi + 6 strides",
+          "distance_m": 4023.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 4000.0,
+              "distance_m": 4023.4,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -970,108 +969,7 @@
         {
           "kind": "key",
           "session": "goal_pace",
-          "title": "4 x 2 km at race pace",
-          "steps": [
-            {
-              "type": "warmup",
-              "distance_m": 2500,
-              "hr_cap": 150,
-              "note": "easy, then 4 strides"
-            },
-            {
-              "type": "repeat",
-              "count": 4,
-              "steps": [
-                {
-                  "type": "work",
-                  "pace_s_per_km": [
-                    243.3,
-                    245.7
-                  ],
-                  "hr_cap": 171,
-                  "band": "goal",
-                  "distance_m": 2000.0
-                },
-                {
-                  "type": "recovery",
-                  "time_s": 120,
-                  "note": "jog"
-                }
-              ]
-            },
-            {
-              "type": "cooldown",
-              "distance_m": 2000,
-              "hr_cap": 150
-            }
-          ],
-          "distance_m": 13700,
-          "date": "2027-05-05",
-          "status": "planned"
-        },
-        {
-          "kind": "easy",
-          "session": "easy",
-          "title": "Easy 4 km",
-          "distance_m": 4000.0,
-          "hr_cap": 150,
-          "steps": [
-            {
-              "type": "easy",
-              "distance_m": 4000.0,
-              "hr_cap": 150,
-              "band": "easy"
-            }
-          ],
-          "date": "2027-05-06",
-          "status": "planned"
-        },
-        {
-          "kind": "long",
-          "session": "long",
-          "title": "Long 10.5 km easy",
-          "distance_m": 10500.0,
-          "hr_cap": 150,
-          "steps": [
-            {
-              "type": "easy",
-              "distance_m": 10500.0,
-              "hr_cap": 150,
-              "band": "easy"
-            }
-          ],
-          "date": "2027-05-08",
-          "status": "planned"
-        }
-      ]
-    },
-    {
-      "n": 8,
-      "start": "2027-05-10",
-      "phase": "taper",
-      "planned_m": 31900,
-      "days": [
-        {
-          "kind": "easy",
-          "session": "easy",
-          "title": "Easy 4.5 km",
-          "distance_m": 4500.0,
-          "hr_cap": 150,
-          "steps": [
-            {
-              "type": "easy",
-              "distance_m": 4500.0,
-              "hr_cap": 150,
-              "band": "easy"
-            }
-          ],
-          "date": "2027-05-10",
-          "status": "planned"
-        },
-        {
-          "kind": "key",
-          "session": "goal_pace",
-          "title": "3 x 1 km at race pace, sharpen",
+          "title": "3 x 1.5 mi at race pace",
           "steps": [
             {
               "type": "warmup",
@@ -1091,7 +989,7 @@
                   ],
                   "hr_cap": 171,
                   "band": "goal",
-                  "distance_m": 1000.0
+                  "distance_m": 2414.0
                 },
                 {
                   "type": "recovery",
@@ -1106,7 +1004,108 @@
               "hr_cap": 150
             }
           ],
-          "distance_m": 8400,
+          "distance_m": 12700,
+          "date": "2027-05-05",
+          "status": "planned"
+        },
+        {
+          "kind": "easy",
+          "session": "easy",
+          "title": "Easy 2.5 mi",
+          "distance_m": 4023.4,
+          "hr_cap": 150,
+          "steps": [
+            {
+              "type": "easy",
+              "distance_m": 4023.4,
+              "hr_cap": 150,
+              "band": "easy"
+            }
+          ],
+          "date": "2027-05-06",
+          "status": "planned"
+        },
+        {
+          "kind": "long",
+          "session": "long",
+          "title": "Long 6.5 mi easy",
+          "distance_m": 10460.7,
+          "hr_cap": 150,
+          "steps": [
+            {
+              "type": "easy",
+              "distance_m": 10460.7,
+              "hr_cap": 150,
+              "band": "easy"
+            }
+          ],
+          "date": "2027-05-08",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "start": "2027-05-10",
+      "phase": "taper",
+      "planned_m": 29900,
+      "days": [
+        {
+          "kind": "easy",
+          "session": "easy",
+          "title": "Easy 2.5 mi",
+          "distance_m": 4023.4,
+          "hr_cap": 150,
+          "steps": [
+            {
+              "type": "easy",
+              "distance_m": 4023.4,
+              "hr_cap": 150,
+              "band": "easy"
+            }
+          ],
+          "date": "2027-05-10",
+          "status": "planned"
+        },
+        {
+          "kind": "key",
+          "session": "goal_pace",
+          "title": "3 x 0.5 mi at race pace, sharpen",
+          "steps": [
+            {
+              "type": "warmup",
+              "distance_m": 2500,
+              "hr_cap": 150,
+              "note": "easy, then 4 strides"
+            },
+            {
+              "type": "repeat",
+              "count": 3,
+              "steps": [
+                {
+                  "type": "work",
+                  "pace_s_per_km": [
+                    243.3,
+                    245.7
+                  ],
+                  "hr_cap": 171,
+                  "band": "goal",
+                  "distance_m": 804.7
+                },
+                {
+                  "type": "recovery",
+                  "time_s": 120,
+                  "note": "jog"
+                }
+              ]
+            },
+            {
+              "type": "cooldown",
+              "distance_m": 2000,
+              "hr_cap": 150
+            }
+          ],
+          "distance_m": 7800,
           "notes": "Last run in race shoes. Short on purpose: you are checking the pace, not building.",
           "date": "2027-05-12",
           "status": "planned"
@@ -1114,13 +1113,13 @@
         {
           "kind": "easy",
           "session": "easy",
-          "title": "Easy 4.5 km",
-          "distance_m": 4500.0,
+          "title": "Easy 2.5 mi",
+          "distance_m": 4023.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 4500.0,
+              "distance_m": 4023.4,
               "hr_cap": 150,
               "band": "easy"
             }
@@ -1131,13 +1130,13 @@
         {
           "kind": "easy",
           "session": "strides",
-          "title": "Easy 4.5 km + 6 strides",
-          "distance_m": 4500.0,
+          "title": "Easy 2.5 mi + 6 strides",
+          "distance_m": 4023.4,
           "hr_cap": 150,
           "steps": [
             {
               "type": "easy",
-              "distance_m": 4500.0,
+              "distance_m": 4023.4,
               "hr_cap": 150,
               "band": "easy"
             },
@@ -1216,7 +1215,7 @@
       "sessions_per_week": 2,
       "minutes": 45,
       "goal_note": "synthetic example: hold pace on the short hill each lap",
-      "recent_loads": "synthetic example: trap-bar deadlift 100 kg x 5"
+      "recent_loads": "synthetic example: trap-bar deadlift 225 lb x 5"
     },
     "start": "2027-03-22",
     "screen": {

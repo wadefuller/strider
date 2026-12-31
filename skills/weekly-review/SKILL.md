@@ -25,7 +25,7 @@ Data-quality flags come first and are stated before any conclusion.
 - **Volume:** distance run against planned, and the week-on-week change.
 - **Key sessions:** reps, heart rate, fade, jog heart rate, efficiency, form; adherence to the band and cap. State `over_prescription_streak` as a number.
 - **Recovery trend:** 7-day HRV against the runner's baseline band, resting heart rate, sleep. Apply the HRV rule exactly: it needs both signals.
-- **Fitness direction:** VO2max over four weeks (`vo2_note`; under 0.5 is noise). Easy-run efficiency only between runs with similar climb per km.
+- **Fitness direction:** VO2max over four weeks (`vo2_note`; under 0.5 is noise). Easy-run efficiency only between runs with similar climb per mile (or km).
 - **Logistics:** which dated strength, fueling, shoe and caffeine items were due this week and whether they happened. Ask if unknown.
 - **Strength program** (when `plan.strength` exists): sessions done and skipped this week (`snapshot.strength`), soreness and whether it touched a key session or long run. Log anything unlogged with `coach.py strength-log` (`log-run`, "Logging lifts"). Summarize the week's lifts from `coach.py lifts plan.json --from MONDAY --to SUNDAY`: the best set on each main lift and anything that changed (more load, a hold, a cut). Extras and swaps are listed but not counted as progress. In the specific and taper phases a flat line is planned maintenance; say so rather than calling it a stall. Two skips in a row: ask whether the days or minutes still work, and rebuild with `coach.py strength` if they changed. Next week's sessions go in the week's list with the runs.
 - **Max heart rate test:** if it was scheduled and not run, reschedule it inside the next seven days. It does not get dropped.

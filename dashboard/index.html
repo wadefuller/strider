@@ -332,7 +332,7 @@ footer{padding-top:18px;border-top:1px solid var(--grid);font-size:13.5px;color:
     <div class="card" id="sessList"></div>
     <div class="card">
       <h3>Easy-run efficiency</h3>
-      <p class="cap">Watts per heartbeat on easy runs. Rising over weeks on similar routes means the same output costs less heart rate. Climb per km is in the tooltip, because hills change the number.</p>
+      <p class="cap">Watts per heartbeat on easy runs. Rising over weeks on similar routes means the same output costs less heart rate. Climb per <span class="unit-word">km</span> is in the tooltip, because hills change the number.</p>
       <div id="cEff"></div>
     </div>
   </section>
@@ -517,10 +517,14 @@ if(!D || !D.plan){
 var P = D.plan, S = D.snapshot || {days: {}, weeks: [], recovery: {}, series: {}};
 S.series = S.series || {};
 var U = P.units, UNIT_M = U === "mi" ? 1609.344 : 1000, R = P.rules || {};
+Array.prototype.forEach.call(document.querySelectorAll(".unit-word"), function(n){ n.textContent = U === "mi" ? "mile" : "km"; });
 var NOW = P.synthetic ? new Date(S.generated_at) : new Date();
 function clock(sec){ var s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
   return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x; }
 function pace(spk){ return spk == null ? "–" : clock(spk * UNIT_M / 1000); }
+/* a pace difference and a climb rate in the runner's unit: "2.4 s per mile", "53 ft/mi" */
+function gap(spk){ var v = spk * UNIT_M / 1000; return (Math.round(v * 10) / 10) + " s per " + (U === "mi" ? "mile" : "km"); }
+function climb(mpk){ return mpk == null ? "–" : U === "mi" ? Math.round(mpk * 1.609344 / 0.3048) + " ft/mi" : mpk + " m/km"; }
 function dist(m, dp){ return (m / UNIT_M).toFixed(dp == null ? 1 : dp); }
 function dOnly(ds){ return new Date(ds + "T12:00:00"); }
 function today(){ var n = new Date(NOW.getTime()); n.setHours(12, 0, 0, 0); return n; }
@@ -858,7 +862,7 @@ function sessionCard(host, d, open){
       sv("circle", {cx: cx, cy: y(r.pace_s_per_km), r: 5, fill: off ? "var(--warn)" : tp.c, stroke: "var(--surface)", "stroke-width": 2}, f.svg);
       sv("text", {x: cx, y: f.h - 6, "text-anchor": "middle"}, f.svg, "R" + r.n);
       var hit = sv("rect", {x: cx - slot / 2, y: f.T, width: slot, height: f.B - f.T}, f.svg);
-      bindTip(hit, function(){ return ["Rep " + r.n + " · " + dist(r.distance_m, 2) + " " + U, [[pace(r.pace_s_per_km) + "/" + U, jr[i] ? {fast: "faster than the band", slow: "slower than the band", "in": "inside the band", no_target: ""}[jr[i].pace_status] : "", tp.c]].concat(r.climb_m ? [[(r.climb_m > 0 ? "+" : "") + Math.round(r.climb_m) + " m", "net climb"]] : [])]; });
+      bindTip(hit, function(){ return ["Rep " + r.n + " · " + dist(r.distance_m, 2) + " " + U, [[pace(r.pace_s_per_km) + "/" + U, jr[i] ? {fast: "faster than the band", slow: "slower than the band", "in": "inside the band", no_target: ""}[jr[i].pace_status] : "", tp.c]].concat(r.climb_m ? [[(r.climb_m > 0 ? "+" : "") + Math.round(U === "mi" ? r.climb_m / 0.3048 : r.climb_m) + (U === "mi" ? " ft" : " m"), "net climb"]] : [])]; });
     });
   });
   chart(function(){
@@ -908,7 +912,7 @@ chart(function(){
   eff.forEach(function(r, i){ sv("circle", {cx: x(i), cy: y(r.efficiency), r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2}, f.svg); });
   var last = eff[eff.length - 1]; sv("text", {x: x(eff.length - 1), y: y(last.efficiency) - 10, "text-anchor": "end", "class": "dl"}, f.svg, last.efficiency.toFixed(2));
   sv("text", {x: f.L, y: f.h - 6}, f.svg, fmtShort(eff[0].date)); sv("text", {x: f.R, y: f.h - 6, "text-anchor": "end"}, f.svg, fmtShort(last.date));
-  crosshair(f, eff.map(function(r, i){ return x(i); }), function(i){ var r = eff[i]; return [fmtLong(r.date), [[r.efficiency.toFixed(2) + " W/beat", "efficiency", "var(--s1)"], [r.gain_m_per_km + " m/km", "climb"]]]; });
+  crosshair(f, eff.map(function(r, i){ return x(i); }), function(i){ var r = eff[i]; return [fmtLong(r.date), [[r.efficiency.toFixed(2) + " W/beat", "efficiency", "var(--s1)"], [climb(r.gain_m_per_km), "climb"]]]; });
 });
 
 /* ================================================================ decision */
@@ -964,7 +968,7 @@ chart(function(){
     var hit = res && res.applied_tier === t.id;
     el("div", {"class": "if" + (hit ? " hit" : "")}, tg, (hit ? "→ " : "") + txt); el("div", {"class": "t"}, tg, clock(t.goal_time_s));
   });
-  el("p", {"class": "fine", style: "margin-top:10px"}, side, "Tiers are tried top to bottom; the first match wins. A result within " + dec.borderline.pace_s_per_km + " s/km or " + dec.borderline.hr_bpm + " bpm of a limit takes the slower tier.");
+  el("p", {"class": "fine", style: "margin-top:10px"}, side, "Tiers are tried top to bottom; the first match wins. A result within " + gap(dec.borderline.pace_s_per_km) + " or " + dec.borderline.hr_bpm + " bpm of a limit takes the slower tier.");
 })();
 
 /* ================================================================ the plan */

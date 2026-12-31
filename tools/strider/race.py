@@ -4,7 +4,7 @@ from __future__ import annotations
 import datetime as dt
 
 from .plan import d, rule
-from .units import KM, MI, fmt_clock, fmt_pace
+from .units import KM, MI, fmt_clock, fmt_gap, fmt_pace
 
 
 def pace_chart(plan, goal_time_s=None):
@@ -89,15 +89,15 @@ def review(plan, lap_list, chip_time_s=None, gps_distance_m=None):
         out.update({"opener_vs_even_s_per_km": round(opener - even, 1), "closer_vs_middle_s_per_km": round(closer - mid, 1),
                     "middle_spread_s_per_km": round(max(middle) - min(middle), 1)})
         if opener < even - 2 * tol:
-            out["lines"].append("Went out %d s per km faster than the average pace over the first fifth." % round(even - opener))
+            out["lines"].append("Went out %s faster than the average pace over the first fifth." % fmt_gap(even - opener, units))
         elif opener > even + 2 * tol:
-            out["lines"].append("Opened conservatively, %d s per km slower than the average pace." % round(opener - even))
+            out["lines"].append("Opened conservatively, %s slower than the average pace." % fmt_gap(opener - even, units))
         else:
             out["lines"].append("Opened at race pace.")
         if closer > mid + 2 * tol:
-            out["lines"].append("Faded %d s per km over the last fifth." % round(closer - mid))
+            out["lines"].append("Faded %s over the last fifth." % fmt_gap(closer - mid, units))
         elif closer < mid - tol:
-            out["lines"].append("Closed %d s per km faster than the middle of the race." % round(mid - closer))
+            out["lines"].append("Closed %s faster than the middle of the race." % fmt_gap(mid - closer, units))
         else:
             out["lines"].append("Held pace to the finish.")
     if d1 and d2:

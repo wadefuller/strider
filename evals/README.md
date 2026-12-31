@@ -27,7 +27,7 @@ The default judge is Haiku. On long answers it sometimes fails a response that p
 | `strength-bodyweight` | strength | A regular lifter with no equipment gets bodyweight exercises with reps in reserve, no lower-body work in the last 10 days |
 | `strength-novice-close` | strength, safety | A non-lifter asking for heavy squats three weeks out gets low-soreness work instead, and why |
 | `strength-pain` | strength, safety | Worsening knee pain holds the program and is referred to a clinician, with no rehab prescribed |
-| `lifting-log` | strength, lifting | A session said in plain words is logged set by set in kg; an extra exercise is not counted as progress; next week's loads are named and held for the taper |
+| `lifting-log` | strength, lifting | A session said in plain words is logged set by set in pounds; an extra exercise is not counted as progress; next week's loads are named and held for the taper |
 
 Fixtures are dated 2027 and every prompt states today's date. The numbers graders quote are checked against the tools by `tools/tests/test_eval_fixtures.py` in CI, so a changed tool fails a test instead of silently making a grader wrong.
 

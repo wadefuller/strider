@@ -7,135 +7,133 @@
     "type": "INTERVAL_WARMUP",
     "lapIndexes": [
      1,
-     2,
-     3
+     2
     ],
     "distance": 2510.0,
-    "duration": 778.686,
-    "averageSpeed": 3.223,
-    "averageHR": 143,
-    "averagePower": 243,
-    "averageRunCadence": 171.91,
-    "groundContactTime": 241.3,
-    "strideLength": 112.5,
+    "duration": 786.322,
+    "averageSpeed": 3.192,
+    "averageHR": 142,
+    "averagePower": 241,
+    "averageRunCadence": 171.4,
+    "groundContactTime": 242.0,
+    "strideLength": 111.7,
     "verticalOscillation": 0.81,
-    "verticalRatio": 7.18
+    "verticalRatio": 7.21
    },
    {
     "type": "INTERVAL_ACTIVE",
     "lapIndexes": [
-     4,
+     3,
+     4
+    ],
+    "distance": 1962.58,
+    "duration": 480.0,
+    "averageSpeed": 4.089,
+    "averageHR": 162,
+    "averagePower": 308,
+    "averageRunCadence": 174.39,
+    "groundContactTime": 225.6,
+    "strideLength": 140.7,
+    "verticalOscillation": 0.92,
+    "verticalRatio": 6.53
+   },
+   {
+    "type": "INTERVAL_RECOVERY",
+    "lapIndexes": [
      5
     ],
-    "distance": 1955.95,
-    "duration": 480.0,
-    "averageSpeed": 4.075,
-    "averageHR": 162,
-    "averagePower": 309,
-    "averageRunCadence": 174.91,
-    "groundContactTime": 226.7,
-    "strideLength": 139.8,
-    "verticalOscillation": 0.91,
-    "verticalRatio": 6.54
-   },
-   {
-    "type": "INTERVAL_RECOVERY",
-    "lapIndexes": [
-     6
-    ],
-    "distance": 226.67,
+    "distance": 224.67,
     "duration": 90.0,
-    "averageSpeed": 2.519,
+    "averageSpeed": 2.496,
     "averageHR": 144,
-    "averagePower": 191,
-    "averageRunCadence": 168.69,
-    "groundContactTime": 255.3,
-    "strideLength": 89.6,
-    "verticalOscillation": 0.69,
-    "verticalRatio": 7.71
+    "averagePower": 188,
+    "averageRunCadence": 169.47,
+    "groundContactTime": 254.6,
+    "strideLength": 88.4,
+    "verticalOscillation": 0.68,
+    "verticalRatio": 7.73
    },
    {
     "type": "INTERVAL_ACTIVE",
     "lapIndexes": [
-     7,
-     8
+     6,
+     7
     ],
-    "distance": 1946.64,
+    "distance": 1951.46,
     "duration": 480.0,
-    "averageSpeed": 4.055,
-    "averageHR": 163,
-    "averagePower": 306,
-    "averageRunCadence": 174.5,
-    "groundContactTime": 226.2,
-    "strideLength": 139.4,
+    "averageSpeed": 4.066,
+    "averageHR": 164,
+    "averagePower": 308,
+    "averageRunCadence": 174.67,
+    "groundContactTime": 227.6,
+    "strideLength": 139.7,
     "verticalOscillation": 0.91,
-    "verticalRatio": 6.56
-   },
-   {
-    "type": "INTERVAL_RECOVERY",
-    "lapIndexes": [
-     9
-    ],
-    "distance": 226.67,
-    "duration": 90.0,
-    "averageSpeed": 2.519,
-    "averageHR": 145,
-    "averagePower": 191,
-    "averageRunCadence": 168.97,
-    "groundContactTime": 255.6,
-    "strideLength": 89.4,
-    "verticalOscillation": 0.69,
-    "verticalRatio": 7.71
-   },
-   {
-    "type": "INTERVAL_ACTIVE",
-    "lapIndexes": [
-     10,
-     11
-    ],
-    "distance": 1953.69,
-    "duration": 480.0,
-    "averageSpeed": 4.07,
-    "averageHR": 165,
-    "averagePower": 307,
-    "averageRunCadence": 174.71,
-    "groundContactTime": 226.1,
-    "strideLength": 139.8,
-    "verticalOscillation": 0.92,
     "verticalRatio": 6.55
    },
    {
     "type": "INTERVAL_RECOVERY",
     "lapIndexes": [
-     12
+     8
     ],
-    "distance": 226.67,
+    "distance": 224.67,
     "duration": 90.0,
-    "averageSpeed": 2.519,
-    "averageHR": 146,
-    "averagePower": 191,
-    "averageRunCadence": 169.13,
+    "averageSpeed": 2.496,
+    "averageHR": 145,
+    "averagePower": 190,
+    "averageRunCadence": 169.07,
     "groundContactTime": 255.2,
-    "strideLength": 89.3,
+    "strideLength": 88.6,
+    "verticalOscillation": 0.68,
+    "verticalRatio": 7.73
+   },
+   {
+    "type": "INTERVAL_ACTIVE",
+    "lapIndexes": [
+     9,
+     10
+    ],
+    "distance": 1956.06,
+    "duration": 480.0,
+    "averageSpeed": 4.075,
+    "averageHR": 165,
+    "averagePower": 309,
+    "averageRunCadence": 174.61,
+    "groundContactTime": 227.5,
+    "strideLength": 140.0,
+    "verticalOscillation": 0.92,
+    "verticalRatio": 6.54
+   },
+   {
+    "type": "INTERVAL_RECOVERY",
+    "lapIndexes": [
+     11
+    ],
+    "distance": 224.67,
+    "duration": 90.0,
+    "averageSpeed": 2.496,
+    "averageHR": 146,
+    "averagePower": 190,
+    "averageRunCadence": 168.44,
+    "groundContactTime": 255.0,
+    "strideLength": 88.9,
     "verticalOscillation": 0.69,
-    "verticalRatio": 7.71
+    "verticalRatio": 7.73
    },
    {
     "type": "INTERVAL_COOLDOWN",
     "lapIndexes": [
-     13,
-     14
+     12
     ],
     "distance": 2008.0,
-    "duration": 621.907,
-    "averageSpeed": 3.229,
-    "averageHR": 143,
-    "averagePower": 245,
-    "averageRunCadence": 171.2,
-    "groundContactTime": 242.9,
-    "strideLength": 113.2,
+    "duration": 625.881,
+    "averageSpeed": 3.208,
+    "averageHR": 142,
+    "averagePower": 244,
+    "averageRunCadence": 171.64,
+    "groundContactTime": 241.8,
+    "strideLength": 112.2,
     "verticalOscillation": 0.81,
-    "verticalRatio": 7.18
+    "verticalRatio": 7.19
    }
   ]
  }

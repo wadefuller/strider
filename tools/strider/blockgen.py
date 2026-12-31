@@ -13,7 +13,7 @@ import math
 from . import paces as P
 from . import strength as ST
 from .plan import DEFAULT_RULES, SPIKE_LIMIT, WEEKDAYS
-from .units import DISTANCES, DISTANCE_NAMES, MI, fmt_clock
+from .units import DEFAULT_UNITS, DISTANCES, DISTANCE_NAMES, MI, fmt_clock, fmt_dist
 
 PROFILE = {
     "5k": {"weeks": (6, 8, 12), "taper": [0.65], "race_week": 0.45, "peak_gain": 1.20,
@@ -69,7 +69,7 @@ def _round5(seconds):
 class Builder:
     def __init__(self, spec):
         self.s = spec
-        self.units = spec.get("units", "km")
+        self.units = spec.get("units", DEFAULT_UNITS)
         self.unit_m = MI if self.units == "mi" else 1000.0
         self.distance = spec["race"]["distance"]
         self.p = PROFILE[self.distance]
@@ -412,7 +412,7 @@ class Builder:
         plan = {"schema_version": 1, "units": self.units, "athlete": s["athlete"], "race": race, "baseline": baseline,
                 "goal": plan_goal, "bands": self.bands, "rules": rules, "weeks": weeks,
                 "logistics": logistics, "log": []}
-        realism = P.goal_realism(self.distance, goal, n, s.get("recent_race"), s["threshold_pace_s_per_km"])
+        realism = P.goal_realism(self.distance, goal, n, s.get("recent_race"), s["threshold_pace_s_per_km"], self.units)
         plan["goal"]["realism"] = dict((k, realism[k]) for k in
                                        ("verdict", "predicted_s", "from", "gap_pct", "block_gain_pct", "summary"))
         # say it when the goal is off in either direction, and for a marathon goal that leans on Riegel
@@ -542,8 +542,8 @@ def build_block(spec):
     return Builder(spec).build()
 
 
-def describe(distance):
+def describe(distance, units=DEFAULT_UNITS):
     p = PROFILE[distance]
-    return "%s: %d-%d weeks (default %d), long run to %.0f km, %d-week taper" % (
-        DISTANCE_NAMES[distance], p["weeks"][0], p["weeks"][2], p["weeks"][1], p["long_cap_m"] / 1000,
+    return "%s: %d-%d weeks (default %d), long run to %s, %d-week taper" % (
+        DISTANCE_NAMES[distance], p["weeks"][0], p["weeks"][2], p["weeks"][1], fmt_dist(p["long_cap_m"], units, 0),
         len(p["taper"]) + 1)

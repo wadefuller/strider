@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from . import laps as L
 from .plan import flat_steps, rule
-from .units import fmt_band, fmt_dist, fmt_pace
+from .units import fmt_band, fmt_dist, fmt_gap, fmt_pace
 
 
 def _work_targets(day):
@@ -89,7 +89,7 @@ def judge_key(summary, day, plan):
     if "fast_opener" in shape:
         lines.append("Opened faster than the band on rep 1, then settled.")
     if "uneven" in shape:
-        lines.append("Uneven: %d s per km between fastest and slowest rep." % round(spread))
+        lines.append("Uneven: %s between fastest and slowest rep." % fmt_gap(spread, units))
     if "fade" in shape:
         lines.append("Power faded more than %s%% inside a rep: that rep was too hard to hold."
                      % rule(plan, "fade_pct"))
@@ -155,7 +155,7 @@ def judge_long(lap_list, day, plan, factor, typed=None):
     return out
 
 
-def evaluate_decision(decision, summary):
+def evaluate_decision(decision, summary, units="km"):
     """Apply the plan's goal-setting tiers to a decision session.
 
     Tiers are tried fastest first. The slowest reliable rep and the highest
@@ -183,7 +183,7 @@ def evaluate_decision(decision, summary):
             qualified = i
             if pmax is not None and pmax - slowest < margin["pace_s_per_km"]:
                 borderline = True
-                why.append("slowest rep is within %s s per km of the tier limit" % margin["pace_s_per_km"])
+                why.append("slowest rep is within %s of the tier limit" % fmt_gap(margin["pace_s_per_km"], units))
             if hmax is not None and top_hr is not None and hmax - top_hr < margin["hr_bpm"]:
                 borderline = True
                 why.append("highest rep heart rate is at the tier limit")

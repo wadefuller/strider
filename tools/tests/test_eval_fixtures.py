@@ -115,20 +115,20 @@ def test_lifting_log_case(tmp_path):
     subprocess.check_call([sys.executable, os.path.join(EVALS, "fixture.py"), "lifter", dest])
     coach = os.path.join(HERE, "..", "coach.py")
     r = subprocess.run([sys.executable, coach, "strength-log", os.path.join(dest, "plan.json"), "--date", "2027-04-28",
-                        "--soreness", "2", "--lift", "squats 2x5 at 85, last set 3 left",
-                        "--lift", "trap bar 2x5 at 105, 3 in reserve", "--lift", "box jumps 2x5",
-                        "--lift", "step-ups 2x10 each leg holding 16 kg dumbbells", "--lift", "pull-ups 3x6"],
+                        "--soreness", "2", "--lift", "squats 2x5 at 185, last set 3 left",
+                        "--lift", "trap bar 2x5 at 235, 3 in reserve", "--lift", "box jumps 2x5",
+                        "--lift", "step-ups 2x10 each leg holding 35 lb dumbbells", "--lift", "pull-ups 3x6"],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     from strider import lifts
     day = next(s for s in lifts.load(os.path.join(dest, "lifts.json"))["sessions"] if s["date"] == "2027-04-28")
     ex = dict((e["id"], e) for e in day["exercises"])
-    assert ex["squat"]["sets"][-1] == {"reps": 5, "weight": 85, "unit": "kg", "rir": 3} and len(ex["squat"]["sets"]) == 2
-    assert ex["hinge"]["sets"][0]["weight"] == 105
-    assert ex["stepup"]["sets"][0] == {"reps": 10, "weight": 16, "unit": "kg", "per_hand": True, "each_side": True}
+    assert ex["squat"]["sets"][-1] == {"reps": 5, "weight": 185, "unit": "lb", "rir": 3} and len(ex["squat"]["sets"]) == 2
+    assert ex["hinge"]["sets"][0]["weight"] == 235
+    assert ex["stepup"]["sets"][0] == {"reps": 10, "weight": 35, "unit": "lb", "per_hand": True, "each_side": True}
     assert not ex["other:pull-ups"]["prescribed"]
     plan = P.load(os.path.join(dest, "plan.json"))
     nxt = strength.for_date(plan, "2027-05-05")
     assert nxt["stage"] == "maintain_heavy" and nxt["phase"] == "taper"
     tg = lifts.targets(lifts.load(os.path.join(dest, "lifts.json")), nxt)
-    assert tg["squat"]["text"] == "85 kg" and tg["hinge"]["text"] == "105 kg" and "maintenance" in tg["squat"]["why"]
+    assert tg["squat"]["text"] == "185 lb" and tg["hinge"]["text"] == "235 lb" and "maintenance" in tg["squat"]["why"]

@@ -141,13 +141,17 @@ def test_older_free_text_loads_are_still_read():
     assert h["sessions"][0]["source"] == "plan"
 
 
+def _weights(history):
+    return [st["weight"] for x in history["sessions"] for e in x["exercises"] for st in e["sets"] if st.get("weight") is not None]
+
+
 def test_examples_are_valid_and_believable():
     for name in ("10k", "half-marathon"):
         h = L.load(os.path.join(EX, name, "lifts.json"))
         assert not L.problems(h), name
     tenk = L.load(os.path.join(EX, "10k", "lifts.json"))
-    assert tenk["unit"] == "kg"
-    assert L.load(os.path.join(EX, "half-marathon", "lifts.json"))["unit"] == "lb"   # independent of miles
+    assert tenk["unit"] == "lb" and all(w % 5 == 0 for w in _weights(tenk))     # loads a US gym can make
+    assert L.load(os.path.join(EX, "half-marathon", "lifts.json"))["unit"] == "lb"
     squat = L.progress(tenk, TENK)["lifts"][0]
     weights = [p["weight"] for p in squat["points"]]
     assert weights == sorted(weights) and weights[-1] > weights[0]   # it went up, and never jumped back
@@ -272,8 +276,8 @@ def test_snapshot_carries_progress_and_next_targets():
     raw, fetched = snapshot.load_raw(os.path.join(EX, "10k", "raw"))
     shipped = P.load(os.path.join(EX, "10k", "dashboard", "snapshot.json"))
     lifts = shipped["lifts"]
-    assert lifts["unit"] == "kg" and lifts["next_date"] == "2027-04-28"
-    assert lifts["next_targets"]["squat"]["text"] == "85 kg"          # cut after soreness: hold
+    assert lifts["unit"] == "lb" and lifts["next_date"] == "2027-04-28"
+    assert lifts["next_targets"]["squat"]["text"] == "185 lb"         # cut after soreness: hold
     plan = copy.deepcopy(TENK)
     plan.pop("strength")
     snap = snapshot.build(plan, raw, fetched, __import__("datetime").datetime(2027, 4, 23, 8), L.load(os.path.join(EX, "10k", "lifts.json")))

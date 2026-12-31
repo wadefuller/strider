@@ -61,6 +61,14 @@ def empty(unit="kg"):
     return {"version": 1, "unit": unit, "sessions": []}
 
 
+def default_unit(plan):
+    """The weight unit for a new lifting log: the plan's override, else pounds with miles and kilograms with km."""
+    from .units import weight_unit
+    plan = plan or {}
+    # a plan that names no units has always been shown in km, so its log stays in kg
+    return (plan.get("athlete") or {}).get("weight_unit") or weight_unit(plan.get("units", "km"))
+
+
 def choices(history):
     """exercise id -> the option the runner does for an "X or Y" exercise (see garmin_strength.OPTIONS)."""
     return dict((history or {}).get("choices") or {})
@@ -436,9 +444,13 @@ def from_plan_loads(plan, unit=None):
     return out
 
 
-def history_for(plan, path=None, unit="kg"):
-    """The lifting history: lifts.json, plus any older free-text loads in the plan it does not already have."""
-    history = load(path) or empty(unit)
+def history_for(plan, path=None, unit=None):
+    """The lifting history: lifts.json, plus any older free-text loads in the plan it does not already have.
+
+    A lifts.json keeps the unit it names. Without one, the unit is the plan's (default_unit). Older free-text
+    loads with no unit of their own were written when kilograms were the default, so they are read as kg
+    (each set records its unit, so they are converted, never relabeled)."""
+    history = load(path) or empty(unit or default_unit(plan))
     have = set(s["date"] for s in history["sessions"])
     for s in from_plan_loads(plan, history.get("unit")) if plan else []:
         if s["date"] not in have:
@@ -626,12 +638,13 @@ def suggest(history, item, unit=None, cut=False, before=None, stage=None):
             continue
         ex = next((e for e in s.get("exercises", []) if e["id"] == item["id"] and e.get("prescribed")), None)
         if ex and ex.get("sets"):
-            found.append((s, _top(ex, unit), ex.get("target") or {}))
+            other = any(x.get("unit") not in (None, unit) for x in ex["sets"] if x.get("weight") is not None)
+            found.append((s, _top(ex, unit), ex.get("target") or {}, other))
     if not found:
         return None
     # like with like: the last time this lift was done against the same rep target, else the last time at all
     last = next((f for f in found if f[2].get("reps") == item.get("reps")), found[0])
-    s, p, then = last
+    s, p, then, converted = last
     lo, hi = _range(item.get("reps"))
     # judge the last session against what it asked for (a cut session asked for more in reserve)
     target = then.get("rir", item.get("rir"))
@@ -679,6 +692,10 @@ def suggest(history, item, unit=None, cut=False, before=None, stage=None):
                 item["reps"], target if target is not None else "the prescribed reps")
     if new > w:      # never more than about 10% at once, but always allow the smallest step
         new = min(new, max(w + step, _round(w * (1 + MAX_JUMP_PCT / 100.0), step, "down")))
+    # a load the gym can make. A weight logged in the other unit lands off the grid (85 kg is 187 lb), so a
+    # hold rounds down to the step and an increase goes to at least the next step up.
+    if converted:
+        new = max(_round(new, step, "nearest"), _round(w, step, "down") + step) if new > w else _round(new, step, "down")
     new = max(new, 0)
     return {"text": fmt_weight(new, unit, p.get("per_hand"), p.get("added")), "weight": tidy(new, unit), "unit": unit,
             "per_hand": bool(p.get("per_hand")), "added": bool(p.get("added")), "why": why}

@@ -22,7 +22,7 @@ Shared rules: `../../reference/decisions.md`, `../../reference/data-quality.md` 
 
 ## 3. Derive, with the checks applied
 
-- **Units:** from `get_unit_system`. Confirm in one line.
+- **Units:** from `get_unit_system`: `statute_us` means miles and pounds, `metric` means kilometers and kilograms. If Garmin gives no answer, use miles and pounds, the default. Pass the choice as `"units"` in the block input; add `"weight_unit"` to the athlete only if the runner lifts in the other unit. Confirm in one line.
 - **Threshold heart rate:** take Garmin's detected value from `get_lactate_threshold` if it is under six months old, then look for corroboration: a race of 30 to 70 minutes whose average heart rate sits within a few beats of it. Record the source and the cross-check. If there is no detected value, estimate from the hardest sustained effort and mark it an estimate.
 - **Do not use Garmin's threshold speed or race predictor** for any pace. Run `coach.py threshold --raw data/raw --lthr <LTHR>`: it derives threshold pace from reps of five minutes or more at or just under threshold heart rate. If fewer than two reps qualify, estimate from the most recent official race time and say it is an estimate to confirm with a threshold session.
 - **Max heart rate:** list the highest readings with the kind of run each came from. A high reading in an easy run is a spike, not a max. Set `Verified: no` unless there is an all-out effort behind it. Never infer max from age.

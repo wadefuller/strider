@@ -55,6 +55,37 @@ def fmt_dist(meters, units="km", digits=1):
     return "%.*f %s" % (digits, meters / unit_m(units), units)
 
 
+FT = 0.3048
+DEFAULT_UNITS = "mi"        # US customary unless the runner chooses metric
+
+
+def unit_word(units):
+    return "mile" if units == "mi" else "km"
+
+
+def fmt_gap(s_per_km, units="km"):
+    """A pace difference, e.g. '8 s per mile'."""
+    return "%d s per %s" % (round(pace_in_units(s_per_km, units)), unit_word(units))
+
+
+def fmt_climb(meters, units="km", signed=False):
+    """Climb in feet for miles, meters for kilometers."""
+    v, u = (meters / FT, "ft") if units == "mi" else (meters, "m")
+    return ("%+d %s" if signed else "%d %s") % (round(v), u)
+
+
+def climb_rate(m_per_km, units="km"):
+    """(value, label): ft per mile or m per km."""
+    if units == "mi":
+        return round(m_per_km * (MI / KM) / FT), "ft/mi"
+    return round(m_per_km, 1), "m/km"
+
+
+def weight_unit(units):
+    """The default weight unit that goes with a distance unit: pounds with miles."""
+    return "lb" if units == "mi" else "kg"
+
+
 def pace_to_mps(s_per_km):
     return KM / s_per_km
 

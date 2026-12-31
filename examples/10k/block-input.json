@@ -1,5 +1,5 @@
 {
- "units": "km",
+ "units": "mi",
  "race": {
   "name": "Harbour Lights 10K (example)",
   "date": "2027-05-16",
@@ -26,8 +26,8 @@
  "threshold_pace_s_per_km": 245,
  "threshold_source": "synthetic example: 5 reps of 5+ min at 158-168 bpm in the month before the block",
  "baseline_pace_s_per_km": 252,
- "current_weekly_m": 38000,
- "longest_recent_m": 12000,
+ "current_weekly_m": 38624,
+ "longest_recent_m": 12070,
  "start": "2027-03-22",
  "run_days": [
   "Mon",
@@ -54,7 +54,7 @@
    "sessions_per_week": 2,
    "minutes": 45,
    "goal_note": "synthetic example: hold pace on the short hill each lap",
-   "recent_loads": "synthetic example: trap-bar deadlift 100 kg x 5"
+   "recent_loads": "synthetic example: trap-bar deadlift 225 lb x 5"
   }
  }
 }

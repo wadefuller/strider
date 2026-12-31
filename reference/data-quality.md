@@ -4,7 +4,7 @@ Run these before saying anything about a session. Every skill that reads a run f
 
 ## 1. Laps, never the whole-run average
 
-A session is described by its work reps, with warm-up, recoveries and cool-down removed. A 10 km workout that averages 5:10/km can hold three reps at 4:00/km.
+A session is described by its work reps, with warm-up, recoveries and cool-down removed. A 6-mile workout that averages 8:20/mi can hold three reps at 6:25/mi.
 
 - Always pull `get_activity_splits` for a run before describing it.
 - If the run is a single lap, or you need to know whether a prescribed finish was run, pull `get_activity_typed_splits` and read the `RWD_RUN` segments (the watch breaks the run wherever running stopped and restarted) and any `INTERVAL_ACTIVE` entries.
@@ -20,8 +20,8 @@ A session is described by its work reps, with warm-up, recoveries and cool-down 
 ## 3. Power and elevation
 
 - **Hill-inflated power** (`hill_power`): a rep with more than 25 m net climb or descent distorts wrist power. Do not call the result fade and do not use the rep for efficiency comparisons.
-- **Implausible altimeter** (`altimeter_implausible`): more than 8 m of climb per km on a track or a route the plan marks flat is sensor error. Power, fade, efficiency and any grade adjustment are not judged for that session. Set `terrain` on the planned day (`track`, `flat`, `rolling`, `hilly`) so this check can run.
-- Efficiency (watts per heartbeat) is only compared between runs on similar routes. The snapshot lists climb per km beside each easy-run value for that reason.
+- **Implausible altimeter** (`altimeter_implausible`): more than about 42 ft of climb per mile (8 m per km) on a track or a route the plan marks flat is sensor error. Power, fade, efficiency and any grade adjustment are not judged for that session. Set `terrain` on the planned day (`track`, `flat`, `rolling`, `hilly`) so this check can run.
+- Efficiency (watts per heartbeat) is only compared between runs on similar routes. The snapshot lists climb per mile (or per km) beside each easy-run value for that reason.
 
 ## 4. Distance and pace
 

@@ -34,6 +34,11 @@ def flat(body):
     return list(walk(body["workoutSegments"][0]["workoutSteps"]))
 
 
+def kg(lb):
+    """What is sent to Garmin for a weight in pounds: kilograms to the gram."""
+    return round(lb * L.KG_PER_LB, 3)
+
+
 def work_steps(body):
     return [s for s in flat(body) if s["type"] == "ExecutableStepDTO" and s["stepType"]["stepTypeKey"] == "interval"]
 
@@ -139,7 +144,7 @@ def test_an_or_exercise_uses_the_runners_choice_or_their_own_words_or_asks():
     body, asks = G.workout(s, None, chosen, G.next_weights([s], chosen)[s["date"]])
     names = [x.get("exerciseName") for x in work_steps(body)]
     assert asks == [] and names[:2] == ["LEG_PRESS", "TRAP_BAR_DEADLIFT"]
-    assert work_steps(body)[0]["description"] == "3-5 reps, 4 in reserve, 85 kg"
+    assert work_steps(body)[0]["description"] == "3-5 reps, 4 in reserve, 185 lb"
 
     said = copy.deepcopy(history)
     last = next(e for e in said["sessions"][-1]["exercises"] if e["id"] == "squat")
@@ -156,11 +161,11 @@ def test_target_weight_goes_on_the_next_session_of_each_lift_only():
     upcoming = [s for s in plan["strength"]["sessions"] if s["status"] == "planned" and s["date"] >= "2027-04-22"]
     weights = G.next_weights(upcoming, history)
     first, later = upcoming[0], upcoming[1]
-    assert weights[first["date"]]["squat"]["weight"] == 85 and weights[first["date"]]["stepup"]["per_hand"]
+    assert weights[first["date"]]["squat"]["weight"] == 185 and weights[first["date"]]["stepup"]["per_hand"]
     assert "squat" not in weights[later["date"]]
     body, _ = G.workout(first, None, history, weights[first["date"]])
     w = [x.get("weightValue") for x in work_steps(body)]
-    assert w[:4] == [85.0, 105.0, None, 16.0]                  # squat, deadlift, box jump (none), step-up per hand
+    assert w[:4] == [kg(185), kg(235), None, kg(35)]                  # squat, deadlift, box jump (none), step-up per hand
     body, _ = G.workout(later, None, history, weights[later["date"]])
     assert not any("weightValue" in x for x in work_steps(body))
 
@@ -217,16 +222,18 @@ def test_cli_writes_upload_bodies_remembers_a_choice_and_keeps_the_fallback(tmp_
     assert json.loads((tmp_path / "lifts.json").read_text())["choices"] == {"squat": "leg-press"}
     assert L.problems(json.loads((tmp_path / "lifts.json").read_text())) == []
     body = json.loads((tmp_path / "w" / "strength-2027-04-28.json").read_text())
-    assert work_steps(body)[0]["exerciseName"] == "LEG_PRESS" and work_steps(body)[0]["weightValue"] == 85.0
+    assert work_steps(body)[0]["exerciseName"] == "LEG_PRESS" and work_steps(body)[0]["weightValue"] == kg(185)
     r = run("strength-workouts", plan, "-o", str(tmp_path / "s"), "--simple")
     simple = json.loads((tmp_path / "s" / "strength-2027-04-28.json").read_text())
     assert r.returncode == 0 and set(simple) == {"name", "exercises"}
 
 
-def test_cli_will_not_create_a_lifts_file_without_a_unit(tmp_path):
+def test_cli_creates_a_choice_file_in_the_plans_weight_unit(tmp_path):
     (tmp_path / "plan.json").write_text(open(os.path.join(EX, "10k", "plan.json")).read())
     plan = str(tmp_path / "plan.json")
-    r = run("strength-workouts", plan, "-o", str(tmp_path / "w"), "--choose", "squat=leg-press")
-    assert r.returncode == 1 and not (tmp_path / "lifts.json").exists()
+    assert run("strength-workouts", plan, "-o", str(tmp_path / "w"), "--choose", "squat=leg-press").returncode == 0
+    want = "lb" if json.load(open(plan)).get("units") == "mi" else "kg"
+    assert json.loads((tmp_path / "lifts.json").read_text()) == {"version": 1, "unit": want, "sessions": [], "choices": {"squat": "leg-press"}}
+    (tmp_path / "lifts.json").unlink()
     assert run("strength-workouts", plan, "-o", str(tmp_path / "w"), "--choose", "squat=leg-press", "--unit", "kg").returncode == 0
-    assert json.loads((tmp_path / "lifts.json").read_text()) == {"version": 1, "unit": "kg", "sessions": [], "choices": {"squat": "leg-press"}}
+    assert json.loads((tmp_path / "lifts.json").read_text())["unit"] == "kg"     # an explicit choice wins

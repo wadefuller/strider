@@ -27,7 +27,8 @@
       "enum": [
         "km",
         "mi"
-      ]
+      ],
+      "description": "Display units for distance and pace: mi (miles, the default for new plans) or km. Storage is always metric."
     },
     "athlete": {
       "$ref": "#/$defs/athlete"
@@ -152,6 +153,13 @@
           "minimum": 0.95,
           "maximum": 1.05,
           "description": "Watch distance divided by certified distance, from races. 1.01 means the watch reads 1% long."
+        },
+        "weight_unit": {
+          "enum": [
+            "lb",
+            "kg"
+          ],
+          "description": "Override for strength weights. Without it, weights follow units: lb with mi, kg with km. lifts.json records its own unit and keeps it."
         }
       }
     },

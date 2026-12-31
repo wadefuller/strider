@@ -165,7 +165,9 @@ def schema_errors(plan, schema=None):
 
 def coaching_checks(plan):
     """Return (errors, warnings). Errors block generating workouts."""
+    from .units import fmt_dist
     errors, warnings = [], []
+    units = plan.get("units", "km")
     weeks = plan["weeks"]
     race = plan["race"]
 
@@ -251,8 +253,8 @@ def coaching_checks(plan):
     for i, week in enumerate(weeks):
         total = sum(day.get("distance_m", 0) for day in week["days"] if day["kind"] in RUN_KINDS)
         if week["planned_m"] and abs(total - week["planned_m"]) / week["planned_m"] > 0.1:
-            warnings.append("week %d: days add up to %.1f km but planned_m says %.1f km"
-                            % (week["n"], total / 1000, week["planned_m"] / 1000))
+            warnings.append("week %d: days add up to %s but planned_m says %s"
+                            % (week["n"], fmt_dist(total, units), fmt_dist(week["planned_m"], units)))
         if i and planned[i - 1] and not weeks[i - 1].get("down_week") and planned[i] > planned[i - 1] * 1.12:
             warnings.append("week %d: volume rises %.0f%% on the week before"
                             % (week["n"], (planned[i] / planned[i - 1] - 1) * 100))
@@ -267,9 +269,9 @@ def coaching_checks(plan):
     runs = [(day["date"], day.get("distance_m", 0), day["title"]) for _, day in all_days(plan)
             if day["kind"] in RUN_KINDS and day["kind"] != "race" and day.get("distance_m")]
     for spike in run_spikes(runs, plan.get("baseline")):
-        errors.append("%s (%s): %.1f km is %.0f%% longer than the longest run in the previous 30 days (%.1f km); "
-                      "keep each run within %d%% of it" % (spike["date"], spike["label"], spike["meters"] / 1000,
-                                                           spike["pct_over"], spike["reference_m"] / 1000,
+        errors.append("%s (%s): %s is %.0f%% longer than the longest run in the previous 30 days (%s); "
+                      "keep each run within %d%% of it" % (spike["date"], spike["label"], fmt_dist(spike["meters"], units),
+                                                           spike["pct_over"], fmt_dist(spike["reference_m"], units),
                                                            round((SPIKE_LIMIT - 1) * 100)))
 
     from . import strength  # here, not at the top: strength imports this module

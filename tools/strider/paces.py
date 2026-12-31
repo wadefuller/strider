@@ -10,7 +10,7 @@ See docs/methodology.md.
 """
 from __future__ import annotations
 
-from .units import DISTANCES, fmt_clock, riegel
+from .units import DISTANCES, fmt_clock, fmt_pace, riegel
 
 # Friel's running zones are anchored to lactate-threshold heart rate (LTHR):
 # Z1 <85%, Z2 85-89%, Z3 90-94%, Z4 95-99%, Z5 100%+ (Friel, The Triathlete's Training Bible).
@@ -137,7 +137,7 @@ CONSERVATIVE_MARGIN = 0.03   # a goal this much slower than the prediction is pr
 WITHIN_REACH = 0.005         # within half a percent of the prediction counts as already in reach
 
 
-def predict(distance, recent_race=None, threshold_pace=None):
+def predict(distance, recent_race=None, threshold_pace=None, units="km"):
     """Current-fitness prediction for `distance`, from a recent race (preferred) or threshold pace.
 
     recent_race: {"distance", "time_s"}. Threshold pace is treated as one-hour race pace and carried
@@ -152,7 +152,7 @@ def predict(distance, recent_race=None, threshold_pace=None):
         shorter = recent_race["distance"] != "marathon"
     elif threshold_pace:
         best = riegel(3600, 3600 / threshold_pace * 1000, target)
-        source = "threshold pace %s/km as one-hour race pace" % fmt_clock(threshold_pace)
+        source = "threshold pace %s as one-hour race pace" % fmt_pace(threshold_pace, units)
         shorter = True
     else:
         return None
@@ -164,7 +164,7 @@ def _pct(x):
     return ("%.1f" % x).rstrip("0").rstrip(".")
 
 
-def goal_realism(distance, goal_time_s, weeks, recent_race=None, threshold_pace=None):
+def goal_realism(distance, goal_time_s, weeks, recent_race=None, threshold_pace=None, units="km"):
     """Is the goal realistic for this block? Honest in both directions, with options when it is not.
 
     Returns {"verdict", "predicted_s", "from", "gap_pct", "block_gain_pct", "summary", "options"}.
@@ -172,7 +172,7 @@ def goal_realism(distance, goal_time_s, weeks, recent_race=None, threshold_pace=
     improvement a block can plausibly bring), "stretch" (needs up to twice that), "unlikely" (needs
     more), "conservative" (slower than current fitness), or "unknown" (nothing to predict from).
     """
-    pred = predict(distance, recent_race, threshold_pace)
+    pred = predict(distance, recent_race, threshold_pace, units)
     if not pred:
         return {"verdict": "unknown", "predicted_s": None, "from": None, "gap_pct": None, "block_gain_pct": None,
                 "summary": "No recent race or threshold pace to check the goal against. Keep it provisional and "
@@ -183,8 +183,8 @@ def goal_realism(distance, goal_time_s, weeks, recent_race=None, threshold_pace=
     reach = round(p * (1 - gain))          # what this block can plausibly bring
     goal_pace = goal_time_s / (DISTANCES[distance] / 1000)
     pred_pace = p / (DISTANCES[distance] / 1000)
-    head = "Goal %s needs %s/km. Current fitness (from %s) points to about %s (%s/km)." % (
-        fmt_clock(goal_time_s), fmt_clock(goal_pace), pred["from"], fmt_clock(p), fmt_clock(pred_pace))
+    head = "Goal %s needs %s. Current fitness (from %s) points to about %s (%s)." % (
+        fmt_clock(goal_time_s), fmt_pace(goal_pace, units), pred["from"], fmt_clock(p), fmt_pace(pred_pace, units))
     out = {"predicted_s": p, "from": pred["from"], "gap_pct": round(gap * 100, 1),
            "block_gain_pct": round(gain * 100, 1), "options": []}
     if gap < -CONSERVATIVE_MARGIN:

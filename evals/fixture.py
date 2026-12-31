@@ -124,7 +124,7 @@ def no_strength(dest):
 
 
 def lifter(dest):
-    """The 10K runner (Kai Example, invented, gym lifter, kg): plan, profile, lifting log and Garmin data."""
+    """The 10K runner (Kai Example, invented, gym lifter, pounds): plan, profile, lifting log and Garmin data."""
     ten = os.path.join(HERE, "..", "examples", "10k")
     for name in ("plan.json", "athlete.md", "lifts.json"):
         shutil.copy(os.path.join(ten, name), dest)

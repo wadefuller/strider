@@ -27,7 +27,7 @@ Derived from sessions, not from Garmin's threshold speed or race predictor.
 ## Watch
 
 - **Device:** {model}. Running power: {yes/no}. Running dynamics (ground contact, vertical oscillation): {yes/no}.
-- **Watch distance factor:** {1.000}. Source: {RACE on DATE: watch 10.07 km on a certified 10 km} or "no certified race yet; assume 1.000".
+- **Watch distance factor:** {1.000}. Source: {RACE on DATE: watch 6.25 mi on a certified 10K} or "no certified race yet; assume 1.000".
 
 ## Personal records (official chip times only)
 
