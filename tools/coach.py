@@ -24,6 +24,10 @@
   coach.py lifts PLAN [--lifts FILE] [--all] [--from DATE] [--to DATE] [--unit kg|lb] [--csv OUT] [--json]
   coach.py strength-workouts PLAN -o DIR [--from DATE] [--to DATE] [--lifts FILE] [--choose ID=OPTION ...] [--unit kg|lb]
                     [--simple]   upload_workout bodies (exercise keys, timed holds, next target weights); --simple: create_strength_workout arguments
+  coach.py refresh FOLDER [--now ISO] [--signed-in] [--publish] [--token-dir DIR]   fetch from Garmin without Claude, rebuild the dashboard
+                    (needs python-garminconnect: uv run --no-project --with garminconnect==0.3.22 python3 tools/coach.py refresh ...)
+  coach.py publish FOLDER [--remote NAME] [--what dashboard|folder]   commit allowlisted files and push to a private GitHub repo
+  coach.py schedule install|status|uninstall [--folder FOLDER] [--times 06:30,12:30,19:30] [--dry-run]   macOS launchd job for refresh
 """
 from __future__ import annotations
 
@@ -35,7 +39,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from strider import blockgen, calendar, decisions, fitform, garmin_strength, judge, laps, lifts, paces, race, snapshot, strength, sweep, today, workout  # noqa: E402
+from strider import blockgen, calendar, decisions, fitform, garmin_fetch, garmin_strength, judge, laps, lifts, paces, race, snapshot, strength, sweep, today, workout  # noqa: E402
 from strider import plan as P  # noqa: E402
 from strider.units import fmt_clock, fmt_pace, parse_clock  # noqa: E402
 
@@ -513,6 +517,65 @@ def cmd_strength_workouts(a):
     return 0
 
 
+def _refresh_config(folder):
+    path = os.path.join(folder, "strider-refresh.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as fh:
+        return json.load(fh)
+
+
+def cmd_refresh(a):
+    from strider import publish as PUB, refresh as R
+    folder = os.path.abspath(a.folder)
+    if not os.path.exists(os.path.join(folder, "plan.json")):
+        print("no plan.json in %s" % folder)
+        return 1
+    if a.signed_in:
+        state = R.load_state(folder)
+        state.pop("sign_in_expired", None)
+        R.save_state(folder, state)
+    stamp = lambda text: print("%s %s" % (dt.datetime.now().isoformat(timespec="seconds"), text))
+    code = R.run(folder, lambda: garmin_fetch.connect(a.token_dir), _now(a.now), DASHBOARD, log=stamp)
+    pub = _refresh_config(folder).get("publish") or {}
+    if code != 4 and (a.publish or pub.get("enabled")):
+        try:
+            stamp(PUB.publish(folder, pub.get("remote", "origin"), pub.get("what", "dashboard")))
+        except PUB.Refused as e:
+            stamp("not published: %s" % e)
+            return code or 5
+    return code
+
+
+def cmd_publish(a):
+    from strider import publish as PUB
+    try:
+        print(PUB.publish(os.path.abspath(a.folder), a.remote, a.what))
+    except PUB.Refused as e:
+        print("not published: %s" % e)
+        return 5
+    return 0
+
+
+def cmd_schedule(a):
+    from strider import schedule as SCH
+    if a.action == "status":
+        print(SCH.status())
+        return 0
+    if a.action == "uninstall":
+        print(SCH.uninstall())
+        return 0
+    if not a.folder or not os.path.exists(os.path.join(a.folder, "plan.json")):
+        print("--folder must be the training folder (the one with plan.json)")
+        return 1
+    target, text = SCH.install(a.folder, os.path.abspath(__file__), a.times.split(","), dry_run=a.dry_run)
+    if text:
+        print("would write %s:\n%s" % (target, text))
+    else:
+        print("installed %s; it runs at %s and at the next wake if the Mac was asleep" % (target, a.times))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="coach.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -569,6 +632,12 @@ def main(argv=None):
     p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end"); p.add_argument("--lifts")
     p.add_argument("--choose", action="append", default=[]); p.add_argument("--unit", choices=["kg", "lb"])
     p.add_argument("--simple", action="store_true")
+    p = add("refresh", cmd_refresh, plan=False); p.add_argument("folder"); p.add_argument("--now"); p.add_argument("--signed-in", action="store_true")
+    p.add_argument("--publish", action="store_true"); p.add_argument("--token-dir")
+    p = add("publish", cmd_publish, plan=False); p.add_argument("folder"); p.add_argument("--remote", default="origin")
+    p.add_argument("--what", choices=["dashboard", "folder"], default="dashboard")
+    p = add("schedule", cmd_schedule, plan=False); p.add_argument("action", choices=["install", "status", "uninstall"])
+    p.add_argument("--folder"); p.add_argument("--times", default="06:30,12:30,19:30"); p.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     return a.fn(a)
 

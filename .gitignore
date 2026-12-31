@@ -16,3 +16,11 @@ strength-health.json
 /lifts.json
 /lifts*.csv
 /evals/results/
+
+# scheduled refresh (coach.py refresh)
+/data/refresh-state.json
+/data/refresh.log
+/data/raw.new/
+/dashboard.new/
+.strider-refresh.lock
+/strider-refresh.json

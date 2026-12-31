@@ -48,6 +48,10 @@ Not used: Garmin's race predictor, training status and load ratio, body battery,
 
 What has been checked: one `create_strength_workout` upload, read back with `get_workout_by_id` and looked at on a Forerunner 965. Garmin kept the repeat groups, set counts, reps, timed rests and categories; it stored `exerciseName` as empty, had no weight, and turned a 30 s hold into 1 rep. That is why the full form above exists. The full form has since been uploaded once and looked right on the watch (names, weights, rests, timed holds). Which unit the watch showed the weights in, and whether a dumbbell weight reads per hand or in total, was not recorded.
 
+## Without Claude: `coach.py refresh`
+
+`tools/strider/garmin_fetch.py` writes the same `data/raw/` files from python-garminconnect 0.3.22 directly (the library garmin_mcp pins), for a scheduled refresh. It calls `get_activities_by_date`, `get_activity_splits`, `get_activity_typed_splits`, `get_hrv_data`, `get_sleep_data`, `get_rhr_day`, `get_training_readiness` and `get_max_metrics_range`, all read only. The recovery clock comes from the latest training-readiness snapshot, as garmin_mcp's tool does first; there is no fallback estimate from recent activities. The raw shapes it maps from were taken from the library's source and garmin_mcp's mapping, not from a live response. `get_rhr_day`'s shape in particular has not been seen live. Guide: `docs/auto-refresh.md`.
+
 ## Saving results so the tools can read them
 
 The Python tools never talk to Garmin. A skill saves each tool result as JSON under `data/raw/` and `coach.py sync` reads them:

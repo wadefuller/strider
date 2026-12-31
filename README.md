@@ -152,6 +152,7 @@ python3 tools/coach.py lifts examples/10k/plan.json
 python3 tools/coach.py lifts examples/10k/plan.json --csv /tmp/lifts.csv
 python3 tools/coach.py strength-log examples/10k/plan.json --date 2027-04-28 --lift "squat 2x5 at 185 lb, 3 left" --dry-run
 python3 tools/coach.py strength-workouts examples/10k/plan.json -o /tmp/strength --from 2027-04-22
+python3 tools/coach.py schedule install --folder ~/training --dry-run   # scheduled refresh: docs/auto-refresh.md
 ```
 
 `coach.py today` exits 3 when the Garmin data is stale, so a scheduled job can tell "not synced" from "rest day". `coach.py strength` exits 2 when the health check holds the program and 3 when the data is stale.
@@ -228,6 +229,7 @@ Each rule in Strider either rests on a published study or is labeled a coaching 
 - **Garmin only**, through an unofficial API (below). Running power and form metrics need a watch that records them; everything degrades to pace and heart rate without them.
 - **The lap-analysis tools were rewritten for this release** from the behavior of the original private scripts, and are covered by tests against synthetic laps. Garmin workout upload follows the server's documented format but has been exercised less than the read path.
 - **No TrainingPeaks sync.** TrainingPeaks grants API access only to approved commercial developers, not for personal use, so Strider keeps its own lifting log (`lifts.json`, exportable to CSV). If TrainingPeaks is connected to Garmin Connect, the watch's strength activities reach it through that sync instead.
+- **Scheduled refresh without Claude** (`coach.py refresh`) is tested only against a fake Garmin client with synthetic responses. It reads Garmin through python-garminconnect directly, never writes the plan, and backs off for 12 hours after a 429.
 - **Strength workouts on the watch.** The basic Garmin strength upload (sets, reps, rests, exercise categories) has been checked on one Forerunner 965. The full form Strider now sends (Garmin's exercise names, timed holds, target weights) has been uploaded once and looked right on the watch. Weights are sent in kilograms, the only workout weight unit garmin_mcp and python-garminconnect define, to the gram so a target in pounds converts back exactly; which unit the watch displays has not been checked.
 - **Watch-detected strength sets** (exercise names and rep counts) are often wrong. Strider imports them only after you confirm them, and never edits sets on your Garmin account.
 - **Per-second form analysis** needs the optional `fitparse` package and a downloaded `.fit` file.
@@ -237,7 +239,7 @@ Each rule in Strider either rests on a published study or is labeled a coaching 
 
 - **Not medical advice.** Strider is a training aid, not a doctor, physiotherapist or dietitian. Get medical clearance before hard training if you have any doubt about your health, and see a clinician for pain that changes how you run, chest symptoms, or illness. Heart-rate and HRV readings from a watch are estimates.
 - **Unofficial Garmin API.** garmin_mcp uses an unofficial interface to Garmin Connect. It can break without notice, and using it is at your own risk under Garmin's terms. Strider is not affiliated with or endorsed by Garmin or Anthropic.
-- **Your credentials stay on your machine.** Sign-in happens between your computer and Garmin; tokens are stored locally by garmin_mcp. Strider never asks for, stores or transmits them. Your training folder (`athlete.md`, `plan.json`, `decisions.md`, `strength-health.json`, `lifts.json`, `data/`) holds health data: do not commit it to a public repository. The `.gitignore` here excludes the usual file names as a backstop.
+- **Your credentials stay on your machine.** Sign-in happens between your computer and Garmin; tokens are stored locally by garmin_mcp. Strider never asks for, stores or transmits them. The optional scheduled refresh (`coach.py refresh`, [docs/auto-refresh.md](docs/auto-refresh.md)) reuses those saved tokens on your Mac, never signs in with a password, and stops when the sign-in expires. Its optional publish step pushes only an allowlist of dashboard files, and only to a GitHub repository it has confirmed is private. Your training folder (`athlete.md`, `plan.json`, `decisions.md`, `strength-health.json`, `lifts.json`, `data/`) holds health data: do not commit it to a public repository. The `.gitignore` here excludes the usual file names as a backstop.
 
 ## Acknowledgements
 
