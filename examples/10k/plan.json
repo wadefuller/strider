@@ -1177,56 +1177,6 @@
   ],
   "logistics": [
     {
-      "date": "2027-03-22",
-      "kind": "strength",
-      "text": "Strength, second session: same heavy lifts, 3 sets of 3 to 5. At least two days before the long run."
-    },
-    {
-      "date": "2027-03-24",
-      "kind": "strength",
-      "text": "Strength, after the session: heavy lower-body work. 3 to 4 sets of 3 to 5 reps at a load you could lift about 5 times (back or trap-bar squat, deadlift, split squat), then 3 sets of 5 jumps. Heavy and combined strength work improved running performance in a 2024 meta-analysis."
-    },
-    {
-      "date": "2027-03-29",
-      "kind": "strength",
-      "text": "Strength, second session: same heavy lifts, 3 sets of 3 to 5. At least two days before the long run."
-    },
-    {
-      "date": "2027-03-31",
-      "kind": "strength",
-      "text": "Strength, after the session: heavy lower-body work. 3 to 4 sets of 3 to 5 reps at a load you could lift about 5 times (back or trap-bar squat, deadlift, split squat), then 3 sets of 5 jumps. Heavy and combined strength work improved running performance in a 2024 meta-analysis."
-    },
-    {
-      "date": "2027-04-05",
-      "kind": "strength",
-      "text": "Strength, second session: same heavy lifts, 3 sets of 3 to 5. At least two days before the long run."
-    },
-    {
-      "date": "2027-04-07",
-      "kind": "strength",
-      "text": "Strength, after the session: heavy lower-body work. 3 to 4 sets of 3 to 5 reps at a load you could lift about 5 times (back or trap-bar squat, deadlift, split squat), then 3 sets of 5 jumps. Heavy and combined strength work improved running performance in a 2024 meta-analysis."
-    },
-    {
-      "date": "2027-04-12",
-      "kind": "strength",
-      "text": "Strength, second session: same heavy lifts, 3 sets of 3 to 5. At least two days before the long run."
-    },
-    {
-      "date": "2027-04-14",
-      "kind": "strength",
-      "text": "Strength, after the session: heavy lower-body work. 3 to 4 sets of 3 to 5 reps at a load you could lift about 5 times (back or trap-bar squat, deadlift, split squat), then 3 sets of 5 jumps. Heavy and combined strength work improved running performance in a 2024 meta-analysis."
-    },
-    {
-      "date": "2027-04-21",
-      "kind": "strength",
-      "text": "Strength, after the session: keep the load heavy but drop to 2 to 3 sets, so legs are fresh for race-pace work."
-    },
-    {
-      "date": "2027-04-28",
-      "kind": "strength",
-      "text": "Strength, after the session: keep the load heavy but drop to 2 to 3 sets, so legs are fresh for race-pace work."
-    },
-    {
       "date": "2027-04-28",
       "kind": "shoes",
       "text": "Run the decision session in the shoes you intend to race in. Decide today, not race week."
@@ -1235,16 +1185,6 @@
       "date": "2027-04-28",
       "kind": "caffeine",
       "text": "If you will use caffeine on race day, take the same dose at the same lead time before this session."
-    },
-    {
-      "date": "2027-05-05",
-      "kind": "strength",
-      "text": "Strength, after the session: heavy lower-body work. 3 to 4 sets of 3 to 5 reps at a load you could lift about 5 times (back or trap-bar squat, deadlift, split squat), then 3 sets of 5 jumps. Heavy and combined strength work improved running performance in a 2024 meta-analysis."
-    },
-    {
-      "date": "2027-05-06",
-      "kind": "strength",
-      "text": "Last lower-body lifting session before the race."
     },
     {
       "date": "2027-05-09",
@@ -1263,5 +1203,851 @@
     }
   ],
   "log": [],
+  "strength": {
+    "profile": {
+      "equipment": "gym",
+      "experience": "regular",
+      "limiter": "hills",
+      "days": [
+        "Mon",
+        "Wed",
+        "Thu"
+      ],
+      "sessions_per_week": 2,
+      "minutes": 45,
+      "goal_note": "synthetic example: hold pace on the short hill each lap",
+      "recent_loads": "synthetic example: trap-bar deadlift 100 kg x 5"
+    },
+    "start": "2027-03-22",
+    "screen": {
+      "status": "clear",
+      "reasons": [],
+      "start_easy": false,
+      "checked": "2027-03-22"
+    },
+    "track": "heavy",
+    "sessions": [
+      {
+        "date": "2027-03-22",
+        "title": "Strength: heavy, legs and core",
+        "stage": "heavy",
+        "phase": "base",
+        "minutes": 44,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Back squat or leg press",
+            "sets": 4,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "home": "Goblet squat (dumbbell or kettlebell)",
+              "bodyweight": "Rear-foot-elevated split squat, 3 s down"
+            },
+            "rir": 2
+          },
+          {
+            "id": "hinge",
+            "name": "Trap-bar or Romanian deadlift",
+            "sets": 3,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "home": "Dumbbell Romanian deadlift",
+              "bodyweight": "Single-leg Romanian deadlift, slow"
+            },
+            "rir": 2
+          },
+          {
+            "id": "jump",
+            "name": "Box jump, step down",
+            "sets": 3,
+            "reps": "5",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "PLYO",
+            "alternatives": {
+              "home": "Squat jump"
+            }
+          },
+          {
+            "id": "stepup",
+            "name": "Weighted step-up, knee height",
+            "sets": 3,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell step-up, knee height",
+              "bodyweight": "Step-up onto a chair, slow down"
+            },
+            "rir": 2,
+            "each_side": true
+          }
+        ],
+        "status": "done",
+        "log": {
+          "soreness": 2,
+          "rir": 2
+        }
+      },
+      {
+        "date": "2027-03-24",
+        "title": "Strength: heavy, legs and core",
+        "stage": "heavy",
+        "phase": "base",
+        "minutes": 37,
+        "exercises": [
+          {
+            "id": "split",
+            "name": "Barbell or dumbbell split squat",
+            "sets": 3,
+            "reps": "4-6",
+            "rest_s": 150,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell split squat",
+              "bodyweight": "Split squat, 3 s down"
+            },
+            "rir": 2,
+            "each_side": true
+          },
+          {
+            "id": "bridge",
+            "name": "Barbell hip thrust",
+            "sets": 3,
+            "reps": "5-8",
+            "rest_s": 120,
+            "lower": true,
+            "garmin_category": "HIP_RAISE",
+            "alternatives": {
+              "home": "Single-leg hip thrust, dumbbell on the hip",
+              "bodyweight": "Single-leg hip raise, foot on a chair"
+            },
+            "rir": 2
+          },
+          {
+            "id": "calf",
+            "name": "Standing calf raise on a machine or Smith bar, 3 s down",
+            "sets": 3,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "CALF_RAISE",
+            "alternatives": {
+              "home": "Single-leg calf raise holding a dumbbell, 3 s down",
+              "bodyweight": "Single-leg calf raise off a step, 3 s down"
+            },
+            "rir": 2
+          },
+          {
+            "id": "row",
+            "name": "Seated cable row",
+            "sets": 2,
+            "reps": "6-8",
+            "rest_s": 90,
+            "lower": false,
+            "garmin_category": "ROW",
+            "alternatives": {
+              "home": "One-arm dumbbell row",
+              "bodyweight": "Inverted row under a sturdy table"
+            },
+            "rir": 2
+          },
+          {
+            "id": "dead_bug",
+            "name": "Dead bug",
+            "sets": 2,
+            "reps": "8",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "HIP_STABILITY"
+          }
+        ],
+        "status": "done",
+        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "log": {
+          "soreness": 2,
+          "rir": 2
+        }
+      },
+      {
+        "date": "2027-03-29",
+        "title": "Strength: heavy, legs and core",
+        "stage": "heavy",
+        "phase": "base",
+        "minutes": 44,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Back squat or leg press",
+            "sets": 4,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "home": "Goblet squat (dumbbell or kettlebell)",
+              "bodyweight": "Rear-foot-elevated split squat, 3 s down"
+            },
+            "rir": 2
+          },
+          {
+            "id": "hinge",
+            "name": "Trap-bar or Romanian deadlift",
+            "sets": 3,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "home": "Dumbbell Romanian deadlift",
+              "bodyweight": "Single-leg Romanian deadlift, slow"
+            },
+            "rir": 2
+          },
+          {
+            "id": "jump",
+            "name": "Box jump, step down",
+            "sets": 3,
+            "reps": "5",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "PLYO",
+            "alternatives": {
+              "home": "Squat jump"
+            }
+          },
+          {
+            "id": "stepup",
+            "name": "Weighted step-up, knee height",
+            "sets": 3,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell step-up, knee height",
+              "bodyweight": "Step-up onto a chair, slow down"
+            },
+            "rir": 2,
+            "each_side": true
+          }
+        ],
+        "status": "done",
+        "log": {
+          "soreness": 2,
+          "rir": 2
+        }
+      },
+      {
+        "date": "2027-03-31",
+        "title": "Strength: heavy, legs and core",
+        "stage": "heavy",
+        "phase": "base",
+        "minutes": 37,
+        "exercises": [
+          {
+            "id": "split",
+            "name": "Barbell or dumbbell split squat",
+            "sets": 3,
+            "reps": "4-6",
+            "rest_s": 150,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell split squat",
+              "bodyweight": "Split squat, 3 s down"
+            },
+            "rir": 2,
+            "each_side": true
+          },
+          {
+            "id": "bridge",
+            "name": "Barbell hip thrust",
+            "sets": 3,
+            "reps": "5-8",
+            "rest_s": 120,
+            "lower": true,
+            "garmin_category": "HIP_RAISE",
+            "alternatives": {
+              "home": "Single-leg hip thrust, dumbbell on the hip",
+              "bodyweight": "Single-leg hip raise, foot on a chair"
+            },
+            "rir": 2
+          },
+          {
+            "id": "calf",
+            "name": "Standing calf raise on a machine or Smith bar, 3 s down",
+            "sets": 3,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "CALF_RAISE",
+            "alternatives": {
+              "home": "Single-leg calf raise holding a dumbbell, 3 s down",
+              "bodyweight": "Single-leg calf raise off a step, 3 s down"
+            },
+            "rir": 2
+          },
+          {
+            "id": "row",
+            "name": "Seated cable row",
+            "sets": 2,
+            "reps": "6-8",
+            "rest_s": 90,
+            "lower": false,
+            "garmin_category": "ROW",
+            "alternatives": {
+              "home": "One-arm dumbbell row",
+              "bodyweight": "Inverted row under a sturdy table"
+            },
+            "rir": 2
+          },
+          {
+            "id": "dead_bug",
+            "name": "Dead bug",
+            "sets": 2,
+            "reps": "8",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "HIP_STABILITY"
+          }
+        ],
+        "status": "skipped",
+        "notes": "After the run, not before it: hard days hard, easy days easy."
+      },
+      {
+        "date": "2027-04-05",
+        "title": "Strength: heavy, legs and core",
+        "stage": "heavy",
+        "phase": "build",
+        "minutes": 44,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Back squat or leg press",
+            "sets": 4,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "home": "Goblet squat (dumbbell or kettlebell)",
+              "bodyweight": "Rear-foot-elevated split squat, 3 s down"
+            },
+            "rir": 2
+          },
+          {
+            "id": "hinge",
+            "name": "Trap-bar or Romanian deadlift",
+            "sets": 3,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "home": "Dumbbell Romanian deadlift",
+              "bodyweight": "Single-leg Romanian deadlift, slow"
+            },
+            "rir": 2
+          },
+          {
+            "id": "jump",
+            "name": "Box jump, step down",
+            "sets": 3,
+            "reps": "5",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "PLYO",
+            "alternatives": {
+              "home": "Squat jump"
+            }
+          },
+          {
+            "id": "stepup",
+            "name": "Weighted step-up, knee height",
+            "sets": 3,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell step-up, knee height",
+              "bodyweight": "Step-up onto a chair, slow down"
+            },
+            "rir": 2,
+            "each_side": true
+          }
+        ],
+        "status": "done",
+        "log": {
+          "soreness": 2,
+          "rir": 2
+        }
+      },
+      {
+        "date": "2027-04-07",
+        "title": "Strength: heavy, legs and core",
+        "stage": "heavy",
+        "phase": "build",
+        "minutes": 37,
+        "exercises": [
+          {
+            "id": "split",
+            "name": "Barbell or dumbbell split squat",
+            "sets": 3,
+            "reps": "4-6",
+            "rest_s": 150,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell split squat",
+              "bodyweight": "Split squat, 3 s down"
+            },
+            "rir": 2,
+            "each_side": true
+          },
+          {
+            "id": "bridge",
+            "name": "Barbell hip thrust",
+            "sets": 3,
+            "reps": "5-8",
+            "rest_s": 120,
+            "lower": true,
+            "garmin_category": "HIP_RAISE",
+            "alternatives": {
+              "home": "Single-leg hip thrust, dumbbell on the hip",
+              "bodyweight": "Single-leg hip raise, foot on a chair"
+            },
+            "rir": 2
+          },
+          {
+            "id": "calf",
+            "name": "Standing calf raise on a machine or Smith bar, 3 s down",
+            "sets": 3,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "CALF_RAISE",
+            "alternatives": {
+              "home": "Single-leg calf raise holding a dumbbell, 3 s down",
+              "bodyweight": "Single-leg calf raise off a step, 3 s down"
+            },
+            "rir": 2
+          },
+          {
+            "id": "row",
+            "name": "Seated cable row",
+            "sets": 2,
+            "reps": "6-8",
+            "rest_s": 90,
+            "lower": false,
+            "garmin_category": "ROW",
+            "alternatives": {
+              "home": "One-arm dumbbell row",
+              "bodyweight": "Inverted row under a sturdy table"
+            },
+            "rir": 2
+          },
+          {
+            "id": "dead_bug",
+            "name": "Dead bug",
+            "sets": 2,
+            "reps": "8",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "HIP_STABILITY"
+          }
+        ],
+        "status": "done",
+        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "log": {
+          "soreness": 2,
+          "rir": 2
+        }
+      },
+      {
+        "date": "2027-04-14",
+        "title": "Strength: heavy, legs and core",
+        "stage": "heavy",
+        "phase": "build",
+        "minutes": 34,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Back squat or leg press",
+            "sets": 3,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "home": "Goblet squat (dumbbell or kettlebell)",
+              "bodyweight": "Rear-foot-elevated split squat, 3 s down"
+            },
+            "rir": 3
+          },
+          {
+            "id": "hinge",
+            "name": "Trap-bar or Romanian deadlift",
+            "sets": 2,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "home": "Dumbbell Romanian deadlift",
+              "bodyweight": "Single-leg Romanian deadlift, slow"
+            },
+            "rir": 3
+          },
+          {
+            "id": "jump",
+            "name": "Box jump, step down",
+            "sets": 2,
+            "reps": "5",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "PLYO",
+            "alternatives": {
+              "home": "Squat jump"
+            }
+          },
+          {
+            "id": "stepup",
+            "name": "Weighted step-up, knee height",
+            "sets": 2,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell step-up, knee height",
+              "bodyweight": "Step-up onto a chair, slow down"
+            },
+            "rir": 3,
+            "each_side": true
+          },
+          {
+            "id": "side_plank",
+            "name": "Side plank",
+            "sets": 1,
+            "reps": "30 s",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "PLANK",
+            "each_side": true
+          }
+        ],
+        "status": "done",
+        "cut": 1,
+        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "log": {
+          "soreness": 2,
+          "rir": 3
+        }
+      },
+      {
+        "date": "2027-04-21",
+        "title": "Strength: heavy, maintenance, legs and core",
+        "stage": "maintain_heavy",
+        "phase": "specific",
+        "minutes": 32,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Back squat or leg press",
+            "sets": 2,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "home": "Goblet squat (dumbbell or kettlebell)",
+              "bodyweight": "Rear-foot-elevated split squat, 3 s down"
+            },
+            "rir": 3
+          },
+          {
+            "id": "hinge",
+            "name": "Trap-bar or Romanian deadlift",
+            "sets": 2,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "home": "Dumbbell Romanian deadlift",
+              "bodyweight": "Single-leg Romanian deadlift, slow"
+            },
+            "rir": 3
+          },
+          {
+            "id": "jump",
+            "name": "Box jump, step down",
+            "sets": 2,
+            "reps": "5",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "PLYO",
+            "alternatives": {
+              "home": "Squat jump"
+            }
+          },
+          {
+            "id": "stepup",
+            "name": "Weighted step-up, knee height",
+            "sets": 2,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell step-up, knee height",
+              "bodyweight": "Step-up onto a chair, slow down"
+            },
+            "rir": 2,
+            "each_side": true
+          },
+          {
+            "id": "side_plank",
+            "name": "Side plank",
+            "sets": 2,
+            "reps": "30 s",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "PLANK",
+            "each_side": true
+          }
+        ],
+        "status": "done",
+        "notes": "After the run, not before it: hard days hard, easy days easy.",
+        "log": {
+          "soreness": 5,
+          "rir": 3
+        }
+      },
+      {
+        "date": "2027-04-28",
+        "title": "Strength: heavy, maintenance, legs and core",
+        "stage": "maintain_heavy",
+        "phase": "specific",
+        "minutes": 20,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Back squat or leg press",
+            "sets": 1,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "home": "Goblet squat (dumbbell or kettlebell)",
+              "bodyweight": "Rear-foot-elevated split squat, 3 s down"
+            },
+            "rir": 4
+          },
+          {
+            "id": "hinge",
+            "name": "Trap-bar or Romanian deadlift",
+            "sets": 1,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "home": "Dumbbell Romanian deadlift",
+              "bodyweight": "Single-leg Romanian deadlift, slow"
+            },
+            "rir": 4
+          },
+          {
+            "id": "jump",
+            "name": "Box jump, step down",
+            "sets": 1,
+            "reps": "5",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "PLYO",
+            "alternatives": {
+              "home": "Squat jump"
+            }
+          },
+          {
+            "id": "stepup",
+            "name": "Weighted step-up, knee height",
+            "sets": 1,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell step-up, knee height",
+              "bodyweight": "Step-up onto a chair, slow down"
+            },
+            "rir": 3,
+            "each_side": true
+          },
+          {
+            "id": "side_plank",
+            "name": "Side plank",
+            "sets": 1,
+            "reps": "30 s",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "PLANK",
+            "each_side": true
+          }
+        ],
+        "status": "planned",
+        "notes": "Cut after soreness from 2027-04-21: one set fewer, one more rep in reserve.",
+        "cut": 1
+      },
+      {
+        "date": "2027-05-05",
+        "title": "Strength: heavy, maintenance, legs and core",
+        "stage": "maintain_heavy",
+        "phase": "taper",
+        "minutes": 32,
+        "exercises": [
+          {
+            "id": "squat",
+            "name": "Back squat or leg press",
+            "sets": 2,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "SQUAT",
+            "alternatives": {
+              "home": "Goblet squat (dumbbell or kettlebell)",
+              "bodyweight": "Rear-foot-elevated split squat, 3 s down"
+            },
+            "rir": 3
+          },
+          {
+            "id": "hinge",
+            "name": "Trap-bar or Romanian deadlift",
+            "sets": 2,
+            "reps": "3-5",
+            "rest_s": 180,
+            "lower": true,
+            "garmin_category": "DEADLIFT",
+            "alternatives": {
+              "home": "Dumbbell Romanian deadlift",
+              "bodyweight": "Single-leg Romanian deadlift, slow"
+            },
+            "rir": 3
+          },
+          {
+            "id": "jump",
+            "name": "Box jump, step down",
+            "sets": 2,
+            "reps": "5",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "PLYO",
+            "alternatives": {
+              "home": "Squat jump"
+            }
+          },
+          {
+            "id": "stepup",
+            "name": "Weighted step-up, knee height",
+            "sets": 2,
+            "reps": "8-12",
+            "rest_s": 60,
+            "lower": true,
+            "garmin_category": "LUNGE",
+            "alternatives": {
+              "home": "Dumbbell step-up, knee height",
+              "bodyweight": "Step-up onto a chair, slow down"
+            },
+            "rir": 2,
+            "each_side": true
+          },
+          {
+            "id": "side_plank",
+            "name": "Side plank",
+            "sets": 2,
+            "reps": "30 s",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "PLANK",
+            "each_side": true
+          }
+        ],
+        "status": "planned",
+        "notes": "After the run, not before it: hard days hard, easy days easy."
+      },
+      {
+        "date": "2027-05-12",
+        "title": "Strength: upper body and core",
+        "stage": "upper_core",
+        "phase": "taper",
+        "minutes": 19,
+        "exercises": [
+          {
+            "id": "row",
+            "name": "Seated cable row",
+            "sets": 2,
+            "reps": "8-10",
+            "rest_s": 60,
+            "lower": false,
+            "garmin_category": "ROW",
+            "alternatives": {
+              "home": "One-arm dumbbell row",
+              "bodyweight": "Inverted row under a sturdy table"
+            },
+            "rir": 3
+          },
+          {
+            "id": "push",
+            "name": "Push-up or dumbbell bench press",
+            "sets": 2,
+            "reps": "8-10",
+            "rest_s": 60,
+            "lower": false,
+            "garmin_category": "PUSH_UP",
+            "alternatives": {
+              "home": "Push-up"
+            },
+            "rir": 3
+          },
+          {
+            "id": "side_plank",
+            "name": "Side plank",
+            "sets": 2,
+            "reps": "30 s",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "PLANK",
+            "each_side": true
+          },
+          {
+            "id": "dead_bug",
+            "name": "Dead bug",
+            "sets": 2,
+            "reps": "8",
+            "rest_s": 30,
+            "lower": false,
+            "garmin_category": "HIP_STABILITY"
+          }
+        ],
+        "status": "planned",
+        "notes": "After the run, not before it: hard days hard, easy days easy."
+      }
+    ],
+    "notes": [
+      "last lower-body session 2027-05-05, 11 days before the race"
+    ]
+  },
   "synthetic": true
 }

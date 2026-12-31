@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 
 from . import snapshot as S
+from . import strength as ST
 from .plan import find_day, flat_steps, rule
 from .units import fmt_band, unit_m
 
@@ -129,7 +130,7 @@ def call(plan, raw, fetched, now):
         applies = verdict in ("move", "easy_instead", "unknown")
         action = ("Keep it easy and on the short side; stop early if it feels heavy." if applies else
                   "Easy as written. The cap is the limit, not the target.")
-    return {
+    out = {
         "date": today,
         "verdict": verdict,
         "verdict_applies": applies,
@@ -141,6 +142,24 @@ def call(plan, raw, fetched, now):
         "stale": stale,
         "data_age_h": None if age is None else round(age, 1),
     }
+    st = _strength(plan, today, verdict)
+    if st:
+        out["strength"] = st
+    return out
+
+
+def _strength(plan, today, verdict):
+    """Today's strength session, if any. Strength is cut before running when recovery is low."""
+    sess = ST.for_date(plan, today)
+    if not sess or sess.get("status") != "planned":
+        return None
+    out = {"title": sess["title"], "minutes": sess["minutes"], "lines": [ST._reps_text(x) for x in sess["exercises"]]}
+    if verdict in ("move", "easy_instead", "unknown"):
+        out["action"] = ("Recovery is low or unchecked: skip it, or do only the upper-body and core exercises. "
+                         "Strength is cut before running.")
+    else:
+        out["action"] = "After the run if there is one, at the reps in reserve written."
+    return out
 
 
 def text(c):
@@ -158,6 +177,11 @@ def text(c):
         lines.append("  - " + v)
     if c["missing_signals"]:
         lines.append("  - missing: " + ", ".join(c["missing_signals"]))
+    if c.get("strength"):
+        st = c["strength"]
+        lines.append("Strength: %s (about %d min). %s" % (st["title"].replace("Strength: ", ""), st["minutes"], st["action"]))
+        for x in st["lines"]:
+            lines.append("  - " + x)
     if c.get("decisions"):
         lines.append("Standing decisions:")
         for e in c["decisions"]:

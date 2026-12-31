@@ -82,6 +82,9 @@
     },
     "baseline": {
       "$ref": "#/$defs/baseline"
+    },
+    "strength": {
+      "$ref": "#/$defs/strength"
     }
   },
   "$defs": {
@@ -723,6 +726,317 @@
         "weekly_m": {
           "type": "number",
           "minimum": 0
+        }
+      }
+    },
+    "strength": {
+      "type": "object",
+      "description": "Optional strength program built around the goal race (tools/strider/strength.py). Its sessions replace the one-line strength logistics. Running always wins: no session the day before a key session, test, long run or race, and no lower-body work in the last 10 days.",
+      "required": [
+        "profile",
+        "screen",
+        "sessions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "type": "object",
+          "required": [
+            "equipment",
+            "experience",
+            "days",
+            "sessions_per_week",
+            "minutes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "equipment": {
+              "enum": [
+                "gym",
+                "home",
+                "bodyweight"
+              ]
+            },
+            "experience": {
+              "enum": [
+                "none",
+                "some",
+                "regular"
+              ]
+            },
+            "limiter": {
+              "enum": [
+                "late_fade",
+                "hills",
+                "speed",
+                "durability",
+                "general"
+              ]
+            },
+            "days": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "Mon",
+                  "Tue",
+                  "Wed",
+                  "Thu",
+                  "Fri",
+                  "Sat",
+                  "Sun"
+                ]
+              }
+            },
+            "sessions_per_week": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 15,
+              "maximum": 90
+            },
+            "goal_note": {
+              "type": "string",
+              "description": "The runner's words on what they want from strength work for this race."
+            },
+            "recent_loads": {
+              "type": "string"
+            }
+          }
+        },
+        "start": {
+          "$ref": "#/$defs/date"
+        },
+        "track": {
+          "enum": [
+            "heavy",
+            "progressive",
+            "foundation",
+            null
+          ],
+          "description": "heavy: already lifts. progressive: a non-lifter with at least six weeks before the cutoff. foundation: low-soreness work only. null: no program (screen on hold)."
+        },
+        "screen": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false,
+          "description": "The health check's outcome only. Health details stay in the conversation, not here.",
+          "properties": {
+            "status": {
+              "enum": [
+                "clear",
+                "limited",
+                "hold",
+                "refresh"
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "start_easy": {
+              "type": "boolean"
+            },
+            "checked": {
+              "$ref": "#/$defs/date"
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/strength_session"
+          }
+        }
+      }
+    },
+    "strength_session": {
+      "type": "object",
+      "required": [
+        "date",
+        "title",
+        "stage",
+        "minutes",
+        "exercises",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "title": {
+          "type": "string"
+        },
+        "stage": {
+          "enum": [
+            "heavy",
+            "maintain_heavy",
+            "technique",
+            "build",
+            "maintain",
+            "foundation",
+            "upper_core"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "base",
+            "build",
+            "specific",
+            "taper"
+          ]
+        },
+        "minutes": {
+          "type": "integer",
+          "minimum": 5
+        },
+        "exercises": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/strength_exercise"
+          }
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "done",
+            "skipped"
+          ]
+        },
+        "cut": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string"
+        },
+        "log": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "soreness": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "rir": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "loads": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "hurt_key": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "garmin": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "workout_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "scheduled_id": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "garmin_activity_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "calendar_event_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "strength_exercise": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "sets",
+        "reps",
+        "rest_s",
+        "lower"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sets": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "reps": {
+          "type": "string",
+          "description": "A range such as 3-5, a count, or a hold such as 30 s."
+        },
+        "rir": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Reps in reserve: stop each set this many reps short of failure. No max testing."
+        },
+        "rest_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lower": {
+          "type": "boolean"
+        },
+        "each_side": {
+          "type": "boolean"
+        },
+        "garmin_category": {
+          "type": "string"
+        },
+        "alternatives": {
+          "type": "object",
+          "description": "The same movement at the other equipment levels.",
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       }
     }

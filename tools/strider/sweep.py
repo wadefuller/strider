@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 
+from . import strength
 from .units import fmt_clock, fmt_pace
 
 TEXT_EXT = (".json", ".md", ".html", ".js", ".ics", ".txt")
@@ -23,6 +24,9 @@ def _goal_strings(plan):
         for p in band.get("pace_s_per_km") or []:
             for units in ("km", "mi"):
                 out.add(fmt_pace(p, units))
+    for sess in (plan.get("strength") or {}).get("sessions", []):
+        if sess.get("status") == "planned":
+            out.add(strength.describe(sess))
     return out
 
 
@@ -42,9 +46,14 @@ def sweep(paths, old_values):
             files.append(p)
     hits = []
     for path in sorted(set(files)):
-        with open(path, errors="replace") as fh:
-            for i, line in enumerate(fh, 1):
-                for v in old_values:
-                    if v and v in line:
-                        hits.append((path, i, v, line.strip()[:160]))
+        with open(path, errors="replace", newline="") as fh:
+            text = fh.read()
+        if path.endswith(".ics"):
+            # unfold continuation lines and undo iCalendar escaping, so a value is found however it was wrapped
+            text = text.replace("\r\n ", "").replace("\n ", "")
+            text = text.replace("\\n", "\n").replace("\\,", ",").replace("\\;", ";").replace("\\\\", "\\")
+        for i, line in enumerate(text.splitlines(), 1):
+            for v in old_values:
+                if v and v in line:
+                    hits.append((path, i, v, line.strip()[:160]))
     return hits

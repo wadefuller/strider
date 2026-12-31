@@ -2056,5 +2056,24 @@
     "ceiling_m": 15461.6
    }
   ]
+ },
+ "strength": {
+  "track": "heavy",
+  "status": "clear",
+  "week": [
+   {
+    "date": "2027-04-21",
+    "title": "Strength: heavy, maintenance, legs and core",
+    "status": "done"
+   }
+  ],
+  "done": 7,
+  "skipped": 1,
+  "next": {
+   "date": "2027-04-28",
+   "title": "Strength: heavy, maintenance, legs and core",
+   "minutes": 20
+  },
+  "activities": []
  }
 }

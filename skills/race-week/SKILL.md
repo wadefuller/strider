@@ -19,7 +19,7 @@ Run it seven days out, then again two days out (forecast, kit, watch). Race morn
 From the snapshot, after a fresh sync:
 
 - Volume this week against the plan. The taper cuts volume, keeps how often the runner runs, and keeps a short race-pace session.
-- No new workouts, no make-up sessions for anything missed, no new strength work, no new shoes.
+- No new workouts, no make-up sessions for anything missed, no new strength work, no new shoes. With a strength program, the last lower-body session was at least 10 days out; anything left is upper body and core, and nothing in the last three days. A missed strength session is not made up.
 - Recovery signals. A dip in HRV or a restless night in race week is common and is not a reason to change the goal. Illness is: say so and suggest the runner decide with a clinician if there is fever or chest symptoms.
 
 ## 3. The race plan

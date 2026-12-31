@@ -17,6 +17,10 @@
   coach.py decisions FILE [--on DATE] [--json]
   coach.py decide FILE --kind K --what TEXT --why TEXT [--applies standing|once|until:DATE] [--source runner|data|coach] [--date DATE] [--replaces DATE]
   coach.py sweep --old VALUE ... | --before OLD.json --after NEW.json  PATH ...
+  coach.py strength PLAN [--profile FILE] [--health FILE] [--raw DIR] [--now ISO] [--write] [--json]   exit 2 on hold, 3 when data is stale
+  coach.py strength-log PLAN --date DATE --status done|skipped [--soreness N] [--rir N] [--load ID=TEXT] [--hurt-key] [--note TEXT]
+  coach.py strength-show PLAN [--from DATE] [--to DATE]
+  coach.py strength-workouts PLAN -o DIR [--from DATE] [--to DATE]
 """
 from __future__ import annotations
 
@@ -28,7 +32,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from strider import blockgen, calendar, decisions, fitform, judge, laps, paces, race, snapshot, sweep, today, workout  # noqa: E402
+from strider import blockgen, calendar, decisions, fitform, judge, laps, paces, race, snapshot, strength, sweep, today, workout  # noqa: E402
 from strider import plan as P  # noqa: E402
 from strider.units import fmt_clock, fmt_pace, parse_clock  # noqa: E402
 
@@ -287,6 +291,101 @@ def cmd_sweep(a):
     return 1 if hits else 0
 
 
+def cmd_strength(a):
+    """Screen, then write the program into the plan. Rebuilding keeps done and skipped sessions and
+    reflows the planned ones around the current running plan."""
+    plan = P.load(a.plan)
+    old = plan.get("strength") or {}
+    if not a.profile and not old.get("profile"):
+        print("no profile: pass --profile (the interview answers)")
+        return 1
+    profile = P.load(a.profile) if a.profile else old["profile"]
+    health = P.load(a.health) if a.health else {}
+    now = _now(a.now)
+    verdict, stale = None, False
+    if a.raw:
+        raw, fetched = snapshot.load_raw(a.raw)
+        c = today.call(plan, raw, fetched, now)
+        verdict, stale = c["verdict"], c["stale"]
+    result = strength.screen(health, verdict, stale)
+    if not a.health and old.get("screen", {}).get("status") in ("limited", "hold") and result["status"] == "clear":
+        # no new health answers: a reflow keeps the last screen's limits
+        result = dict(old["screen"])
+        result.pop("checked", None)
+    block, notes = strength.build(plan, profile, result, now.date())
+    strength.apply(plan, block)
+    errors, _ = P.validate(plan)
+    if a.write and not errors:
+        P.save(plan, a.plan)
+    if a.json:
+        _json({"screen": result, "track": block.get("track"), "notes": notes, "errors": errors,
+               "sessions": block["sessions"], "written": bool(a.write and not errors)})
+    else:
+        print("screen: %s%s" % (result["status"], "".join("\n  " + r for r in result["reasons"])))
+        if block.get("track"):
+            print("track: %s, %d sessions" % (block["track"], sum(1 for s in block["sessions"] if s["status"] == "planned")))
+        for n in notes:
+            if n not in result["reasons"]:
+                print("note: " + n)
+        for s in [x for x in block["sessions"] if x["status"] == "planned"][:3]:
+            print(strength.text(s))
+        for e in errors:
+            print("ERROR: " + e)
+        print("written to %s" % a.plan if a.write and not errors else "not written (pass --write)")
+    if errors:
+        return 1
+    return {"hold": 2, "refresh": 3}.get(result["status"], 0)
+
+
+def cmd_strength_log(a):
+    plan = P.load(a.plan)
+    loads = dict(x.split("=", 1) for x in a.load or [])
+    changes = strength.log_session(plan, a.date, a.status, a.soreness, a.rir, loads or None, a.hurt_key, a.note)
+    errors, _ = P.validate(plan)
+    if errors:
+        for e in errors:
+            print("ERROR: " + e)
+        return 1
+    P.save(plan, a.plan)
+    print("%s: %s" % (a.date, a.status))
+    for c in changes:
+        print("  " + c)
+    return 0
+
+
+def _strength_between(plan, start, end):
+    return [s for s in (plan.get("strength") or {}).get("sessions", [])
+            if (not start or s["date"] >= start) and (not end or s["date"] <= end)]
+
+
+def cmd_strength_show(a):
+    plan = P.load(a.plan)
+    block = plan.get("strength")
+    if not block:
+        print("no strength program in this plan")
+        return 0
+    print("track: %s; screen: %s" % (block.get("track"), block["screen"]["status"]))
+    for s in _strength_between(plan, a.start, a.end):
+        print(("[%s] " % s["status"] if s["status"] != "planned" else "") + strength.text(s))
+    return 0
+
+
+def cmd_strength_workouts(a):
+    plan = P.load(a.plan)
+    os.makedirs(a.out, exist_ok=True)
+    weeks = dict((day["date"], w["n"]) for w in plan["weeks"] for day in [{"date": (dt.date.fromisoformat(w["start"]) + dt.timedelta(days=k)).isoformat()} for k in range(7)])
+    n = 0
+    for s in _strength_between(plan, a.start, a.end):
+        if s["status"] != "planned":
+            continue
+        path = os.path.join(a.out, "strength-%s.json" % s["date"])
+        with open(path, "w") as fh:
+            json.dump(strength.garmin_workout(s, weeks.get(s["date"])), fh, indent=2)
+        n += 1
+    print("wrote %d strength workouts to %s (arguments for create_strength_workout)" % (n, a.out))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="coach.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -326,6 +425,14 @@ def main(argv=None):
     p.add_argument("--applies", default="standing"); p.add_argument("--source", default="runner", choices=decisions.SOURCES); p.add_argument("--date"); p.add_argument("--replaces")
     p = add("sweep", cmd_sweep, plan=False)
     p.add_argument("--old", action="append"); p.add_argument("--before"); p.add_argument("--after"); p.add_argument("paths", nargs="+")
+    p = add("strength", cmd_strength); p.add_argument("--profile", help="interview answers (default: the profile stored in the plan)"); p.add_argument("--health")
+    p.add_argument("--raw"); p.add_argument("--now"); p.add_argument("--write", action="store_true"); p.add_argument("--json", action="store_true")
+    p = add("strength-log", cmd_strength_log); p.add_argument("--date", required=True); p.add_argument("--status", required=True, choices=("done", "skipped"))
+    p.add_argument("--soreness", type=int); p.add_argument("--rir", type=int); p.add_argument("--load", action="append", help="exercise id=what was lifted, e.g. squat=60 kg x 5")
+    p.add_argument("--hurt-key", action="store_true"); p.add_argument("--note")
+    p = add("strength-show", cmd_strength_show); p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end")
+    p = add("strength-workouts", cmd_strength_workouts); p.add_argument("-o", "--out", required=True)
+    p.add_argument("--from", dest="start"); p.add_argument("--to", dest="end")
     a = ap.parse_args(argv)
     return a.fn(a)
 

@@ -298,6 +298,11 @@ footer{padding-top:18px;border-top:1px solid var(--grid);font-size:13.5px;color:
   <section id="week">
     <div class="sh"><h2>This week</h2><p id="weekCap"></p></div>
     <div class="days" id="days"></div>
+    <div class="card" id="strengthCard" hidden>
+      <h3>Strength</h3>
+      <p class="cap" id="strengthCap"></p>
+      <ul class="plain" id="strengthList"></ul>
+    </div>
     <div class="card">
       <h3>Recovery</h3>
       <p class="cap" id="recCap"></p>
@@ -654,6 +659,7 @@ var HOURS = (function(){
 })();
 
 /* ================================================================ this week */
+var LIFTS = {}; ((P.strength || {}).sessions || []).forEach(function(s){ LIFTS[s.date] = s; });
 (function(){
   var host = $("days");
   if(!CW){ $("weekCap").textContent = TODAY < P.weeks[0].start ? "The block starts " + fmtLong(P.weeks[0].start) + "." : "Block complete."; host.hidden = true; return; }
@@ -666,7 +672,12 @@ var HOURS = (function(){
     card.style.setProperty("--kc", d ? kindColor(d) : "transparent");
     var h = el("div", {"class": "dh"}, card); el("span", {"class": "dw"}, h, wd(ds)); el("span", {"class": "dd"}, h, fmtShort(ds));
     if(ds === TODAY) el("span", {"class": "tag-today"}, h, "Today");
-    if(!d || d.kind === "rest"){ el("div", {"class": "dt fine"}, card, "Rest"); continue; }
+    var lift = LIFTS[ds];
+    if(!d || d.kind === "rest"){
+      if(lift){ el("div", {"class": "dt"}, card, lift.title.replace("Strength: ", "Strength, ")); liftLine(card, lift, true); }
+      else el("div", {"class": "dt fine"}, card, "Rest");
+      continue;
+    }
     el("div", {"class": "dt"}, card, d.title);
     var e = snap(d), st = status(d), meta = el("div", {"class": "dm"}, card);
     if(st === "done" || st === "moved"){
@@ -675,7 +686,47 @@ var HOURS = (function(){
       if(e.distance_m) el("div", {style: "margin-top:4px"}, meta, dist(e.distance_m) + " " + U + " run");
     } else if(st === "missed") chip(meta, "crit", "Missed");
     else meta.textContent = dist(d.distance_m) + " " + U + " planned";
+    if(lift) liftLine(card, lift, false);
   }
+})();
+
+/* strength program */
+function liftLine(card, s, alone){
+  var line = el("div", {"class": "dm", style: "margin-top:6px"}, card);
+  line.title = s.title + ", about " + s.minutes + " min";
+  if(s.status === "done") chip(line, "good", alone ? "Done" : "Lift done");
+  else if(s.status === "skipped") chip(line, "warn", alone ? "Skipped" : "Lift skipped");
+  else line.textContent = (alone ? "" : "+ lift, ") + s.minutes + " min";
+}
+(function(){
+  var ST = P.strength, card = $("strengthCard");
+  if(!ST) return;
+  card.hidden = false;
+  var host = $("strengthList"), sessions = ST.sessions || [];
+  if(!ST.track){
+    $("strengthCap").textContent = ST.screen.status === "hold" ? "On hold: no program until a clinician clears it." : "Waiting for fresh Garmin data.";
+    (ST.screen.reasons || []).forEach(function(r){ el("li", {style: "grid-template-columns:1fr"}, host, r); });
+    return;
+  }
+  var done = sessions.filter(function(s){ return s.status === "done"; }).length, skipped = sessions.filter(function(s){ return s.status === "skipped"; }).length;
+  var next = sessions.filter(function(s){ return s.date >= TODAY && s.status === "planned"; })[0];
+  var track = {heavy: "Heavy lifting, phased with the block", progressive: "Technique first, then moderate loads", foundation: "Low-soreness work"}[ST.track];
+  $("strengthCap").textContent = track + ". " + done + " done" + (skipped ? ", " + skipped + " skipped" : "") + ". " +
+    (next ? "Next: " + fmtLong(next.date) + ", " + next.title.replace("Strength: ", "") + ", about " + next.minutes + " min." : "No more sessions this block.") +
+    " Stop each set with the reps in reserve shown; no max testing.";
+  if(!next) return;
+  next.exercises.forEach(function(x){
+    var li = el("li", {}, host), left = el("div", {}, li);
+    el("b", {}, left, x.sets + " × " + x.reps.replace(" s", "s"));
+    if(x.each_side) el("span", {"class": "k", style: "text-transform:none"}, left, "each side");
+    var right = el("div", {}, li);
+    el("div", {style: "color:var(--ink)"}, right, x.name);
+    var bits = []; if(x.rir != null) bits.push(x.rir + " in reserve"); bits.push("rest " + (x.rest_s >= 120 ? (x.rest_s / 60) + " min" : x.rest_s + " s"));
+    el("div", {"class": "fine"}, right, bits.join(" · "));
+    var alt = x.alternatives ? Object.keys(x.alternatives).map(function(k){ return x.alternatives[k]; }) : [];
+    if(alt.length) el("div", {"class": "fine"}, right, "Or: " + alt.join("; "));
+  });
+  if(next.notes) el("li", {style: "grid-template-columns:1fr"}, host, next.notes);
 })();
 
 /* recovery charts */
@@ -1037,7 +1088,10 @@ dataTable($("cLadder").parentNode, "Show the numbers", ["Week", "Session", "Band
   });
 })();
 (function(){
-  var items = (P.logistics || []).filter(function(x){ return x.date >= TODAY && !x.done; }).slice(0, 6), host = $("logistics");
+  var lifts = ((P.strength || {}).sessions || []).filter(function(s){ return s.status === "planned"; })
+    .map(function(s){ return {date: s.date, kind: "strength", text: s.title.replace("Strength: ", "") + ", about " + s.minutes + " min."}; });
+  var items = (P.logistics || []).concat(lifts).filter(function(x){ return x.date >= TODAY && !x.done; })
+    .sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).slice(0, 6), host = $("logistics");
   if(!items.length){ el("li", {}, host, "Nothing dated ahead."); return; }
   items.forEach(function(x){ var li = el("li", {}, host), d = el("div", {}, li); el("b", {}, d, fmtShort(x.date)); el("span", {"class": "k"}, d, x.kind); el("div", {}, li, x.text); });
 })();

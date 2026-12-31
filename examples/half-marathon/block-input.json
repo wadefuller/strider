@@ -41,5 +41,20 @@
  ],
  "key_day": "Wed",
  "long_day": "Sun",
- "strength": "none"
+ "strength": "none",
+ "strength_program": {
+  "profile": {
+   "equipment": "bodyweight",
+   "experience": "some",
+   "limiter": "late_fade",
+   "days": [
+    "Mon",
+    "Wed",
+    "Thu"
+   ],
+   "sessions_per_week": 2,
+   "minutes": 30,
+   "goal_note": "synthetic example: legs go in the last 3 miles"
+  }
+ }
 }

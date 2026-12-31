@@ -7,7 +7,7 @@ import os
 
 import pytest
 
-from strider import blockgen, calendar, fitform, race, snapshot, sweep, workout
+from strider import blockgen, calendar, fitform, race, snapshot, strength, sweep, workout
 from strider import plan as P
 from strider.units import DISTANCES, fmt_pace, parse_clock, fmt_clock
 
@@ -178,7 +178,12 @@ def test_calendar_has_an_event_per_run_day_and_valid_ics(path):
     plan = P.load(path)
     events = calendar.events(plan)
     run_days = [d for _, d in P.all_days(plan) if d["kind"] in P.RUN_KINDS]
-    assert len([e for e in events if not e["uid"].endswith("notes")]) == len(run_days)
+    assert len([e for e in events if not e["uid"].endswith(("notes", "strength"))]) == len(run_days)
+    lifts = (plan.get("strength") or {}).get("sessions", [])
+    on_run_days = set(d["date"] for d in run_days)
+    assert len([e for e in events if e["uid"].endswith("strength")]) == len([s for s in lifts if s["date"] not in on_run_days])
+    for s in lifts:                                   # every session is on the calendar, with its prescription
+        assert any(strength.describe(s) in e["description"] for e in events if e["date"] == s["date"])
     key = [e for e in events if "decision session" in e["title"]][0]
     assert "Go/no-go" in key["description"] and "Shoes:" in key["description"]
     ics = calendar.to_ics(plan)

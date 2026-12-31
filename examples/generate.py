@@ -24,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 
-from strider import blockgen, calendar, snapshot  # noqa: E402
+from strider import blockgen, calendar, snapshot, strength  # noqa: E402
 from strider import plan as P  # noqa: E402
 from strider.units import MI, fmt_band, fmt_clock, fmt_dist  # noqa: E402
 
@@ -47,7 +47,11 @@ EXAMPLES = {
             "start": "2027-02-08",
             "run_days": ["Tue", "Wed", "Fri", "Sun"], "key_day": "Wed", "long_day": "Sun",
             "strength": "none",
+            "strength_program": {"profile": {"equipment": "bodyweight", "experience": "some", "limiter": "late_fade",
+                                             "days": ["Mon", "Wed", "Thu"], "sessions_per_week": 2, "minutes": 30,
+                                             "goal_note": "synthetic example: legs go in the last 3 miles"}},
         },
+        "strength_skipped": ["2027-03-03"], "strength_sore": {"2027-03-24": 6},
         # week -> pace offset (s/km) on work reps; negative is faster than the band middle
         "key_offsets": {1: 1, 3: -9, 4: -10, 5: 0, 6: 1, 7: -1},
         "moved": {"2027-03-14": "2027-03-13"},      # long run a day early
@@ -71,7 +75,12 @@ EXAMPLES = {
             "start": "2027-03-22",
             "run_days": ["Mon", "Wed", "Thu", "Sat"], "key_day": "Wed", "long_day": "Sat",
             "blocked_weekdays": ["Fri"], "strength": "lifts",
+            "strength_program": {"profile": {"equipment": "gym", "experience": "regular", "limiter": "hills",
+                                             "days": ["Mon", "Wed", "Thu"], "sessions_per_week": 2, "minutes": 45,
+                                             "goal_note": "synthetic example: hold pace on the short hill each lap",
+                                             "recent_loads": "synthetic example: trap-bar deadlift 100 kg x 5"}},
         },
+        "strength_skipped": ["2027-03-31"], "strength_sore": {"2027-04-21": 5},
         "key_offsets": {1: 0, 2: 2, 3: -1, 4: -8, 5: -9},
         "moved": {"2027-04-07": "2027-04-08", "2027-04-08": "2027-04-07"},   # workout and easy day swapped
         "missed": [],
@@ -341,6 +350,14 @@ def build(name, cfg, seed):
         plan["log"].append({"date": plan["goal"]["decision"]["session_date"],
                             "text": "Decision session run. Applied tier: %s. Waiting for the runner to confirm the goal."
                                     % decision[0]["applied_tier"]})
+    # strength sessions before "now": logged as the runner would, so progression has something to act on
+    for sess in [s for s in plan.get("strength", {}).get("sessions", []) if s["date"] < now.date().isoformat()]:
+        if sess["date"] in cfg["strength_skipped"]:
+            strength.log_session(plan, sess["date"], "skipped")
+            continue
+        main = next((x for x in sess["exercises"] if x["lower"] and "rir" in x), None)
+        strength.log_session(plan, sess["date"], "done", soreness=cfg["strength_sore"].get(sess["date"], 2),
+                             rir=main["rir"] if main else None)
     errors, warnings = P.validate(plan)
     assert not errors, errors
     P.save(plan, os.path.join(out, "plan.json"))

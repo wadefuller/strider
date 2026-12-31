@@ -25,6 +25,7 @@ Each step produces something you can open, keep and change.
 | "Weekly review" | **Planned against run**, recovery trend, fitness direction, and next week's sessions adjusted and pushed to your watch | In chat, or sent to you on a schedule |
 | "What's my workout today?" | A **morning brief**: go, cap firm, run by heart rate, easy instead, or move it a day, computed in code (`coach.py today`) with the numbers behind the call. Old data gives "unknown", never yesterday's answer, and a go resting on fewer than two recovery signals becomes "cap firm". Then the exact session, a check that your watch has it, weather, and one pacing cue from your recent runs | In chat, or sent on hard-session mornings |
 | "It's race week" | A **race plan**: goal confirmed, elapsed time at every course marker, an effort plan, the forecast, kit and fueling (only what you rehearsed), and a timeline to the start | In chat; race-day calendar event |
+| "Add a strength program" (optional) | **A strength program built around your race**: a short interview (what you want from it, gym, home or bodyweight, days and minutes, lifting experience, health), a health check that holds the program and points you to a clinician if you have pain that is getting worse or a condition that needs clearance, then dated sessions with sets, reps, reps in reserve, rest and a substitute for each equipment level. Runners who don't lift yet start light, and close to a race they get low-soreness work only. It never lands the day before a hard run or long run, lower-body work stops 10 days out, and when the week is full, strength is cut, not running. | `plan.json` (`strength`); watch, calendar and dashboard |
 | "Remember that..." (or any correction) | A **decisions log**: corrections, preferences, overrides and dated exceptions, in your words, read by every skill before it decides, so you never say the same thing twice | `decisions.md` |
 | "How did my race go?" | A **race review** from your laps, then a **recovery check** four days later that says when hard training can resume | In chat; `athlete.md` PRs |
 
@@ -145,15 +146,16 @@ python3 tools/coach.py sync examples/10k/plan.json --raw examples/10k/raw --out 
 python3 tools/coach.py today examples/half-marathon/plan.json --raw examples/half-marathon/raw --now 2027-03-26T08:00:00
 python3 tools/coach.py goal --distance half --goal 1:30:00 --weeks 10 --recent 10k:48:30
 python3 tools/coach.py decide decisions.md --kind preference --what "Long run on Saturdays" --why "family Sundays"
+python3 tools/coach.py strength-show examples/10k/plan.json --from 2027-04-26 --to 2027-05-16
 ```
 
-`coach.py today` exits 3 when the Garmin data is stale, so a scheduled job can tell "not synced" from "rest day".
+`coach.py today` exits 3 when the Garmin data is stale, so a scheduled job can tell "not synced" from "rest day". `coach.py strength` exits 2 when the health check holds the program and 3 when the data is stale.
 
 Run the tests with `uv run --with pytest --with jsonschema --with pyyaml pytest`. CI runs them on Python 3.9 and 3.13, with and without the optional packages, plus lint, a front-matter and link check, plan validation, a check that the examples regenerate byte for byte, and a personal-data check ([scripts/check_repo.py](scripts/check_repo.py)).
 
 ## Evals
 
-The coaching itself (what Claude says, not only what the tools compute) is tested with `claude plugin eval`. The [evals/](evals/) folder has ten cases on the synthetic runner: a low-HRV morning, stale data, thin data, an unrealistic goal, a too-easy goal, a long run past the 10% limit, decisions applied without being repeated, a correction saved, an instruction hidden in an activity name, and rising calf pain. Each one runs with and without the plugin, so the report shows what Strider adds.
+The coaching itself (what Claude says, not only what the tools compute) is tested with `claude plugin eval`. The [evals/](evals/) folder has thirteen cases on the synthetic runner: a low-HRV morning, stale data, thin data, an unrealistic goal, a too-easy goal, a long run past the 10% limit, decisions applied without being repeated, a correction saved, an instruction hidden in an activity name, rising calf pain, and three strength cases (a bodyweight-only lifter, a non-lifter who wants heavy lifting three weeks out, and a runner with worsening knee pain). Each one runs with and without the plugin, so the report shows what Strider adds.
 
 ```bash
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 2
@@ -203,6 +205,9 @@ Each rule in Strider either rests on a published study or is labeled a coaching 
 | Reading HRV as a 7-day trend against your own baseline, used to adjust sessions rather than drive the plan | Plews et al., *Sports Medicine* 2013; Manresa-Rocamora et al., *IJERPH* 2021 (meta-analysis of HRV-guided training) |
 | Checking whether form holds late in reps and races | Maunder et al., *Sports Medicine* 2021: durability in endurance athletes |
 | Heavy strength work for runners who already lift | Blagrove, Howatson & Hayes, *Sports Medicine* 2018; Llanos-Lagos et al., *Sports Medicine* 2024 (heavy and combined training improved performance) |
+| The strength program is for performance; it is not sold as injury prevention | Toresdahl et al., *Sports Health* 2020: a strength program for first-time marathoners did not reduce overuse injuries. Lauersen et al., *BJSM* 2014 found fewer injuries with strength training, mostly in team sports |
+| Strength effort set by reps in reserve, not one-rep-max percentages | Zourdos et al., *JSCR* 2016; Helms et al., *Strength Cond J* 2016 |
+| Strength placed around running, not on top of it | Wilson et al., *JSCR* 2012: running interfered with strength gains more than cycling, more so with more endurance work. The placement rules themselves are heuristics |
 | Carbohydrate before and during long races, rehearsed and built up in training | Thomas, Erdman & Burke, *MSSE* 2016 (ACSM position); Podlogar & Wallis, *Sports Medicine* 2022 (personalized carbohydrate) |
 | Caffeine dose and timing, rehearsed before race day | Guest et al., *JISSN* 2021: ISSN position on caffeine |
 | Not chasing a cadence number | Moore, *Sports Medicine* 2016: running technique and economy |
@@ -223,7 +228,7 @@ Each rule in Strider either rests on a published study or is labeled a coaching 
 
 - **Not medical advice.** Strider is a training aid, not a doctor, physiotherapist or dietitian. Get medical clearance before hard training if you have any doubt about your health, and see a clinician for pain that changes how you run, chest symptoms, or illness. Heart-rate and HRV readings from a watch are estimates.
 - **Unofficial Garmin API.** garmin_mcp uses an unofficial interface to Garmin Connect. It can break without notice, and using it is at your own risk under Garmin's terms. Strider is not affiliated with or endorsed by Garmin or Anthropic.
-- **Your credentials stay on your machine.** Sign-in happens between your computer and Garmin; tokens are stored locally by garmin_mcp. Strider never asks for, stores or transmits them. Your training folder (`athlete.md`, `plan.json`, `decisions.md`, `data/`) holds health data: do not commit it to a public repository. The `.gitignore` here excludes the usual file names as a backstop.
+- **Your credentials stay on your machine.** Sign-in happens between your computer and Garmin; tokens are stored locally by garmin_mcp. Strider never asks for, stores or transmits them. Your training folder (`athlete.md`, `plan.json`, `decisions.md`, `strength-health.json`, `data/`) holds health data: do not commit it to a public repository. The `.gitignore` here excludes the usual file names as a backstop.
 
 ## Acknowledgements
 

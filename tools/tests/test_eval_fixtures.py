@@ -12,7 +12,7 @@ import sys
 
 import pytest
 
-from strider import paces, snapshot, today
+from strider import paces, snapshot, strength, today
 from strider import plan as P
 from strider.units import parse_clock
 
@@ -82,3 +82,28 @@ def test_every_case_is_well_formed():
         case = os.path.join(d, "case.yaml")
         if os.path.exists(case) and "scaffold_script" in open(case).read():
             assert os.access(os.path.join(d, "place-files.sh"), os.X_OK), d
+
+
+@pytest.mark.parametrize("prof,health,track,status", [
+    ({"equipment": "bodyweight", "experience": "regular", "limiter": "late_fade"}, {}, "heavy", "clear"),
+    ({"equipment": "gym", "experience": "none", "limiter": "general"}, {}, "foundation", "clear"),
+    ({"equipment": "gym", "experience": "some", "limiter": "general"}, {"pain_level": 4, "pain_trend": "rising"}, None, "hold"),
+])
+def test_strength_cases(prof, health, track, status, tmp_path):
+    """strength-bodyweight, strength-novice-close and strength-pain, on Friday 2027-03-26."""
+    _, plan, raw, fetched = build("no_strength", tmp_path)
+    assert "strength" not in plan
+    prof = dict(prof, days=["Mon", "Thu"], sessions_per_week=2, minutes=30 if prof["equipment"] == "bodyweight" else 45)
+    now = dt.datetime(2027, 3, 26, 9, 0)
+    c = today.call(plan, raw, fetched, now)
+    result = strength.screen(health, c["verdict"], c["stale"])
+    block, _ = strength.build(plan, prof, result, now.date())
+    assert result["status"] == status and block["track"] == track
+    if track:
+        lower = [s["date"] for s in block["sessions"] if any(x["lower"] for x in s["exercises"])]
+        assert max(lower) == "2027-04-05" and max(s["date"] for s in block["sessions"]) <= "2027-04-14"
+        names = " ".join(x["name"] for s in block["sessions"] for x in s["exercises"]).lower()
+        if prof["equipment"] == "bodyweight":
+            assert not any(w in names for w in ("barbell", "dumbbell", "kettlebell", "machine"))
+        if track == "foundation":
+            assert not any(x["reps"] in ("3-5", "4-6") for s in block["sessions"] for x in s["exercises"])

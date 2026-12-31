@@ -117,7 +117,13 @@ def decisions(dest):
 """)
 
 
-VARIANTS = {"base": base, "low_hrv": low_hrv, "thin": thin, "injection": injection, "decisions": decisions,
+def no_strength(dest):
+    """The half-marathon runner before any strength program: the plan has none."""
+    base(dest)
+    _rw(os.path.join(dest, "plan.json"), lambda b: dict((k, v) for k, v in b.items() if k != "strength"))
+
+
+VARIANTS = {"base": base, "no_strength": no_strength, "low_hrv": low_hrv, "thin": thin, "injection": injection, "decisions": decisions,
             "stale": base}
 
 if __name__ == "__main__":

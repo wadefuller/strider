@@ -40,5 +40,21 @@
  "blocked_weekdays": [
   "Fri"
  ],
- "strength": "lifts"
+ "strength": "lifts",
+ "strength_program": {
+  "profile": {
+   "equipment": "gym",
+   "experience": "regular",
+   "limiter": "hills",
+   "days": [
+    "Mon",
+    "Wed",
+    "Thu"
+   ],
+   "sessions_per_week": 2,
+   "minutes": 45,
+   "goal_note": "synthetic example: hold pace on the short hill each lap",
+   "recent_loads": "synthetic example: trap-bar deadlift 100 kg x 5"
+  }
+ }
 }

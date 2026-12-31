@@ -272,7 +272,11 @@ def coaching_checks(plan):
                                                            spike["pct_over"], spike["reference_m"] / 1000,
                                                            round((SPIKE_LIMIT - 1) * 100)))
 
+    from . import strength  # here, not at the top: strength imports this module
+    errors += strength.problems(plan)
     kinds = set(item["kind"] for item in plan.get("logistics", []))
+    if (plan.get("strength") or {}).get("sessions") or (plan.get("strength") or {}).get("screen", {}).get("status") == "hold":
+        kinds.add("strength")
     for needed, why in (("strength", "strength work"), ("shoes", "race-shoe decision"),
                         ("check", "weather and watch checks")):
         if needed not in kinds:

@@ -37,7 +37,7 @@ Ask these together, once:
 
 1. For each race found: "Garmin has {time} for {race}. What was your official chip time?" A PR is only recorded from a chip time. Until then the row says watch time, not confirmed.
 2. Which days can you run, which day suits a hard session, which day suits the long run, and are there days that are never available?
-3. Do you do strength training now? What and how often?
+3. Do you do strength training now? What, how often, and with what equipment? (If they want a program, `strength-program` builds one after the plan exists.)
 4. Which shoes do you train and race in?
 5. Caffeine and gels: what have you actually used in training or races?
 6. Any injury history or current niggle? (Record it. Do not diagnose. Suggest a clinician for anything that changes how they run.)

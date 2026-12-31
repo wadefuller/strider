@@ -11,4 +11,6 @@ __pycache__/
 /workouts/
 *.fit
 /decisions.md
+/strength-health.json
+strength-health.json
 /evals/results/

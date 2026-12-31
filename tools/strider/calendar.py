@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+from . import strength
 from .plan import RUN_KINDS, all_days, rule
 from .workout import describe_steps
 
@@ -19,6 +20,7 @@ def events(plan):
     by_date = {}
     for item in plan.get("logistics", []):
         by_date.setdefault(item["date"], []).append(item)
+    lifts = dict((s["date"], s) for s in (plan.get("strength") or {}).get("sessions", []))
     out, used = [], set()
     for week, day in all_days(plan):
         if day["kind"] == "rest":
@@ -34,6 +36,8 @@ def events(plan):
             lines.append(day["notes"])
         for item in by_date.get(day["date"], []):
             lines.append("%s: %s" % (item["kind"].capitalize(), item["text"]))
+        if day["date"] in lifts:
+            lines.append(DONE_PREFIX.get(lifts[day["date"]]["status"], "") + strength.describe(lifts[day["date"]]))
         used.add(day["date"])
         ev = {"uid": "strider-%s-%s" % (plan["race"]["date"], day["date"]), "date": day["date"],
               "title": DONE_PREFIX.get(day["status"], "") + "W%d %s" % (week["n"], day["title"]),
@@ -43,6 +47,16 @@ def events(plan):
             ev.update({"all_day": False, "start": plan["race"]["start"], "tz": plan["race"]["tz"],
                        "location": plan["race"].get("location", "")})
         out.append(ev)
+    for date, sess in sorted(lifts.items()):
+        if date in used:
+            continue
+        used.add(date)
+        extra = by_date.pop(date, [])
+        out.append({"uid": "strider-%s-%s-strength" % (plan["race"]["date"], date), "date": date,
+                    "title": DONE_PREFIX.get(sess["status"], "") + sess["title"],
+                    "description": "\n".join([strength.describe(sess)] + (["", sess["notes"]] if sess.get("notes") else [])
+                                             + ["%s: %s" % (i["kind"].capitalize(), i["text"]) for i in extra]),
+                    "all_day": True, "event_id": sess.get("calendar_event_id")})
     for date, items in sorted(by_date.items()):
         if date in used:
             continue

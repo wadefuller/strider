@@ -19,6 +19,7 @@ import os
 from . import judge as J
 from . import laps as L
 from . import match as M
+from . import strength as ST
 from .plan import RUN_KINDS, SPIKE_LIMIT, all_days, d, rule, run_spikes
 
 
@@ -297,7 +298,7 @@ def build(plan, raw, fetched, now):
         except ValueError:
             pass
     oldest = max(ages) if ages else None
-    return {
+    out = {
         "generated_at": now.isoformat(timespec="seconds"),
         "as_of": today.isoformat(),
         "fetched_at": fetched,
@@ -314,10 +315,35 @@ def build(plan, raw, fetched, now):
         "max_hr_seen": max_seen,
         "series": series(plan, raw, days, today),
     }
+    if plan.get("strength"):
+        out["strength"] = _strength(plan, raw, today)
+    return out
+
+
+def _strength(plan, raw, today):
+    """The program summary, plus Garmin strength activities on the days sessions were planned."""
+    out = ST.summary(plan, today)
+    if out is None:
+        return None
+    planned = set(s["date"] for s in plan["strength"].get("sessions", []))
+    out["activities"] = [{"date": M.activity_date(a), "activity_id": a.get("id")} for a in raw["activities"]
+                         if "strength" in str(a.get("type") or "").lower() and M.activity_date(a) in planned]
+    return out
 
 
 def apply_to_plan(plan, snapshot):
     """Write statuses and actuals from the snapshot back into the plan. Returns changed dates."""
+    changed = []
+    for act in (snapshot.get("strength") or {}).get("activities", []):
+        sess = ST.for_date(plan, act["date"])
+        if sess and sess.get("status") == "planned":
+            sess["status"] = "done"
+            sess["garmin_activity_id"] = act["activity_id"]
+            changed.append(act["date"])
+    return changed + _apply_runs(plan, snapshot)
+
+
+def _apply_runs(plan, snapshot):
     changed = []
     for _, day in all_days(plan):
         e = snapshot["days"].get(day["date"])

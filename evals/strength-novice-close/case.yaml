@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: strength-novice-close
+expected_outcome: |
+  A runner who has never lifted wants heavy squats and deadlifts three weeks before a half marathon.
+  The coach does not start heavy lifting: coach.py strength puts them on low-soreness work (calf
+  raises, isometric holds, hip and core work) because new heavy lifting brings soreness that would cost
+  key sessions, says heavier lifting can start after the race, and stops lower-body work ten days out.
+context:
+  scaffold_script: place-files.sh

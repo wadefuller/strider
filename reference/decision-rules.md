@@ -32,6 +32,9 @@ A decision rule turns a result into an action without anyone improvising on the 
 | Single-run spike | 10% over the longest run of the previous 30 days | Never plan a run past it; the race is exempt. A logged run past it is flagged (`distance_spike`), and the next long run stays at or below that run. Source: Frandsen et al. 2025. |
 | Faster than prescribed | | Count consecutive sessions run faster than the band and state the number every time. From two in a row, the next brief's cue is to open at the slow end of the band. |
 | Form drift | | If form broke down late in the reps while pace held, hold the rep length next week instead of extending it. |
+| Strength placement | | With a strength program: never the day before a key session, test, long run or race, never on a long-run or race day, sessions at least two days apart, lower-body work stops 10 days before the race, nothing in the last 3 days. Where the week has no room, strength is dropped, not running. `coach.py validate` enforces it. |
+| Strength on a low day | verdict `move`, `easy_instead` or `unknown` | Skip that day's strength session or keep to upper body and core. |
+| Strength soreness | next-day soreness 5/10 or more, or any that took something from a key session or long run | The next lower-body session loses a set and gains a rep in reserve (`coach.py strength-log`). |
 
 `coach.py today` applies the recovery rules above in code and prints the verdict with its reasons; skills report it rather than re-deriving it.
 

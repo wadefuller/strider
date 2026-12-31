@@ -11,6 +11,7 @@ import datetime as dt
 import math
 
 from . import paces as P
+from . import strength as ST
 from .plan import DEFAULT_RULES, SPIKE_LIMIT, WEEKDAYS
 from .units import DISTANCES, DISTANCE_NAMES, MI, fmt_clock
 
@@ -420,6 +421,12 @@ class Builder:
             notes.append(realism["summary"])
             for opt in realism["options"]:
                 notes.append("option: " + opt["text"])
+        # optional strength program: replaces the one-line strength logistics
+        program = s.get("strength_program")
+        if program:
+            block, st_notes = ST.build(plan, program["profile"], ST.screen(program.get("health")), today=start)
+            ST.apply(plan, block)
+            notes += ["strength: " + x for x in st_notes]
         return plan, notes
 
     @staticmethod

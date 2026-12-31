@@ -54,7 +54,7 @@ Edit `plan.json` directly. Things the generator cannot know:
 - Dated constraints: move sessions around travel and commitments; mark a day `rest` with a note rather than deleting it.
 - A tune-up race, a group session the runner will not give up, a hill they always run.
 - `terrain` on each day run on a track or a flat route, so the altimeter check works.
-- Strength: if the runner lifts, maintenance on hard days and the last lower-body session about 10 days out. If they do not, low-soreness work only. Each session is a dated `logistics` entry.
+- Strength: offer the optional strength program once ("I can add a strength program built around this race: a few questions about equipment, time and health, then dated sessions. Want it?"). If yes, run the `strength-program` skill after the plan validates; its sessions replace the one-line strength logistics. If no, keep the generator's logistics: if the runner lifts, maintenance on hard days and the last lower-body session about 10 days out; if they do not, low-soreness work only. Record the answer with `coach.py decide --kind preference` so it is not asked again.
 - Shoes, caffeine and gels: each rehearsal is a dated `logistics` entry. Nothing is used on race day that has no rehearsal date in the plan.
 
 ## 5. Checks the plan must pass
