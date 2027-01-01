@@ -118,7 +118,9 @@ section{display:flex;flex-direction:column;gap:16px;min-width:0;scroll-margin-to
 .status{display:inline-flex;align-items:center;gap:8px;font-size:26px;font-weight:650;letter-spacing:-.01em;line-height:1.1}
 .status .ico{width:26px;height:26px;flex-shrink:0}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:2px 9px 2px 7px;border-radius:999px;white-space:nowrap;background:var(--grid);color:var(--ink-2)}
-.chip .ico{width:14px;height:14px}
+.chip .ico{width:14px;height:14px;flex:none}
+.dcard .chip{white-space:normal;max-width:100%;align-self:flex-start;align-items:flex-start;line-height:1.25}
+.dcard .chip .ico{margin-top:1px}
 .chip.good{background:var(--good-wash);color:var(--good-text)}
 .chip.warn{background:var(--warn-wash);color:var(--warn-text)}
 .chip.crit{background:var(--crit-wash);color:var(--crit-text)}

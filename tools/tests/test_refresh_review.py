@@ -505,3 +505,14 @@ def test_15_docs_do_not_claim_tokens_are_never_written():
     root = os.path.join(HERE, "..", "..")
     text = open(os.path.join(root, "docs", "auto-refresh.md")).read() + open(os.path.join(root, "README.md")).read()
     assert "never stores" not in text.lower() and "rewrites" in text
+
+
+# -- 16. long verdict chips wrap inside the weekly view's day cards ----------------------------------------------
+
+def test_16_chips_in_day_cards_may_wrap_instead_of_being_clipped():
+    """The day cards hide overflow, and chips are nowrap elsewhere, so a long verdict ("Faster than prescribed")
+    was cut off on wide screens, where seven cards share the row. Checked by eye at 375, 820, 960, 1100 and 1440 px."""
+    html = open(os.path.join(HERE, "..", "..", "dashboard", "index.html")).read()
+    rule = html[html.index(".dcard .chip{"):].split("}", 1)[0]
+    assert "white-space:normal" in rule and "max-width:100%" in rule
+    assert ".dcard{" in html and "overflow:hidden" in html[html.index(".dcard{"):].split("}", 1)[0]
