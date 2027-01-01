@@ -10,9 +10,14 @@ Safety rules:
   someone else added is left alone.
 - Work is kept. Whatever the fetch saved before a 429, a lost connection or a rejected sign-in is kept, so
   the next run carries on instead of starting over.
-- After a 429, no call to Garmin until the back-off has passed. After a rejected sign-in, no call until the
-  saved sign-in changes (the runner signed in again) or the runner says so with --signed-in. No network is
-  not a rejected sign-in: the next run just tries again.
+- After a 429, no call to Garmin until the back-off has passed. No network is not a rejected sign-in: the
+  next run just tries again.
+- A first rejected sign-in is provisional. python-garminconnect 0.3.22 swallows a failed token renewal (a
+  5xx, 429 or network error from the token server) and sends the request with the old token, whose 401
+  then reads as a rejection even though Garmin is reachable; a 403 can also be Garmin blocking the client
+  for a while. So the first rejection stops that run (no retry in it) and the next scheduled run tries once
+  more. Only a rejection in that later run too stops syncing, until the saved sign-in changes (the runner
+  signed in again) or the runner says so with --signed-in.
 - Honest results. Exit 0 only when everything was fetched; 6 when some sources or runs were missing; 1 when
   nothing was, and then last_success does not move.
 - The plan is never written. Matching runs to planned days, judging them and changing the plan stay with
@@ -82,6 +87,11 @@ def save_state(folder, state):
     os.replace(path + TMP, path)
 
 
+PROVISIONAL = ("Garmin rejected the saved sign-in. That can be a passing failure to renew the token, so the "
+               "next scheduled run tries once more; if Garmin rejects it again, syncing stops until you sign in "
+               "again by hand.")
+
+
 def describe_state(folder):
     """One or two lines for `schedule status`: what the last refresh found, and anything the runner must do."""
     s = load_state(folder)
@@ -92,6 +102,8 @@ def describe_state(folder):
         "; last partial fetch %s" % s["last_partial"] if s.get("last_partial", "") > s.get("last_success", "") else "")]
     if s.get("sign_in_expired"):
         lines.append(GF.SIGN_IN_HELP)
+    elif s.get("sign_in_doubt"):
+        lines.append("at %s: %s" % (s["sign_in_doubt"].get("at", "?"), PROVISIONAL))
     if s.get("backoff_until"):
         lines.append("backing off after a 429: no Garmin calls until %s" % s["backoff_until"])
     return "\n".join(lines)
@@ -322,14 +334,20 @@ def _fetch(raw, client_factory, now, stamp, state, pause, sleep, log, tokens, ho
         return EXIT["rate"], "%s; stopped, kept the last good data%s, and will not call Garmin before %s" % (
             stop, kept, state["backoff_until"])
     if isinstance(stop, GF.SignInExpired):
-        state["sign_in_expired"] = {"at": stamp, "tokens": tokens() if tokens else None}
-        return EXIT["sign_in"], GF.SIGN_IN_HELP
+        fp = tokens() if tokens else None
+        if state.get("sign_in_doubt"):          # rejected in an earlier run too: now it's for good
+            state.pop("sign_in_doubt", None)
+            state["sign_in_expired"] = {"at": stamp, "tokens": fp}
+            return EXIT["sign_in"], GF.SIGN_IN_HELP
+        state["sign_in_doubt"] = {"at": stamp, "tokens": fp}
+        return EXIT["failed"], "%s Kept the last good data%s." % (PROVISIONAL, kept)
     if isinstance(stop, GF.Offline):
         return EXIT["failed"], "%s; kept the last good data%s" % (stop, kept)
     if stop is not None:
         return EXIT["failed"], "fetch failed (%s); kept the last good data" % type(stop).__name__
     state.pop("backoff_until", None)
     state.pop("sign_in_expired", None)
+    state.pop("sign_in_doubt", None)        # the sign-in worked: an earlier rejection was a passing one
     if not report["updated"]:
         return EXIT["failed"], "FAILED: every source failed (%s); kept the last good data" % ", ".join(
             "%s: %s" % kv for kv in sorted(report["kept_old"].items()))

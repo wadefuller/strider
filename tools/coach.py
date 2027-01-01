@@ -535,6 +535,7 @@ def cmd_refresh(a):
     if a.signed_in:
         state = R.load_state(folder)
         state.pop("sign_in_expired", None)
+        state.pop("sign_in_doubt", None)
         R.save_state(folder, state)
     stamp = lambda text: print("%s %s" % (dt.datetime.now().isoformat(timespec="seconds"), text))
     code = R.run(folder, lambda: garmin_fetch.connect(a.token_dir), _now(a.now), DASHBOARD, log=stamp,

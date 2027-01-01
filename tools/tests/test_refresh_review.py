@@ -476,7 +476,8 @@ def test_14_a_renewed_sign_in_resumes_by_itself(tmp_path):
     tokens.mkdir()
     (tokens / "garmin_tokens.json").write_text("synthetic-old")
     fp = lambda: GF.token_fingerprint(str(tokens))
-    code, logs = go(f, FakeGarmin(RAW, auth_fails=True), tokens=fp)
+    go(f, FakeGarmin(RAW, auth_fails=True), tokens=fp)
+    code, logs = go(f, FakeGarmin(RAW, auth_fails=True), NOW + dt.timedelta(hours=3), tokens=fp)
     assert code == R.EXIT["sign_in"] and any(x.startswith("ACTION NEEDED") for x in logs)
     still = FakeGarmin(RAW)
     assert go(f, still, LATER, tokens=fp)[0] == R.EXIT["sign_in"] and still.calls == []
@@ -490,6 +491,8 @@ def test_14_a_renewed_sign_in_resumes_by_itself(tmp_path):
 def test_14_the_instruction_is_in_status(tmp_path):
     f = folder(tmp_path, with_raw=True)
     go(f, FakeGarmin(RAW, auth_fails=True))
+    assert "tries once more" in R.describe_state(f) and "ACTION NEEDED" not in R.describe_state(f)
+    go(f, FakeGarmin(RAW, auth_fails=True), LATER)
     assert "ACTION NEEDED" in R.describe_state(f) and "--signed-in" in R.describe_state(f)
 
 
@@ -533,7 +536,9 @@ def test_A_auth_error_mid_fetch_while_unreachable_is_offline(tmp_path, garmin_re
 
 def test_A_auth_error_mid_fetch_while_reachable_is_a_rejection(tmp_path, garmin_reachable):
     f = folder(tmp_path)
-    code, _ = go(f, FakeGarmin(RAW, fail={"get_hrv_data": AuthGone("token rejected (HTTP 401)")}))
+    rejected = lambda: FakeGarmin(RAW, fail={"get_hrv_data": AuthGone("token rejected (HTTP 401)")})
+    assert go(f, rejected())[0] == R.EXIT["failed"] and R.load_state(f).get("sign_in_doubt")   # provisional (A2)
+    code, _ = go(f, rejected(), LATER)
     assert code == R.EXIT["sign_in"] and R.load_state(f).get("sign_in_expired")
 
 
@@ -655,3 +660,39 @@ def test_D_an_unreadable_activities_file_is_left_alone(tmp_path):
     report = GF.fetch(FakeGarmin(RAW), work, LATER.date(), LATER.isoformat(), pause=0, memory={})
     assert os.path.exists(os.path.join(work, "activities-older.json")) and report["removed"] == []
     assert any("left activities-older.json alone" in x for x in report["notes"])
+
+
+# -- A2. one rejection while Garmin is reachable can be a passing token-renewal failure ---------------------------
+# garminconnect 0.3.22 swallows a failed DI token renewal (client/session.py _refresh_session) and retries the
+# request with the old token; its 401 then arrives as an authentication error although Garmin is reachable.
+
+def test_A2_a_single_rejection_is_provisional_and_recovers(tmp_path):
+    f = folder(tmp_path, with_raw=True)
+    first = FakeGarmin(RAW, auth_fails=True)
+    code, logs = go(f, first)
+    state = R.load_state(f)
+    assert code == R.EXIT["failed"] and "sign_in_expired" not in state and state.get("sign_in_doubt")
+    assert any("tries once more" in x for x in logs) and not any(x.startswith("ACTION NEEDED") for x in logs)
+    assert len(first.calls) == 1                                    # no retry within the run
+    ok = FakeGarmin(RAW)
+    assert go(f, ok, LATER)[0] == R.EXIT["ok"] and ok.calls         # the next scheduled run tries again
+    assert "sign_in_doubt" not in R.load_state(f)                    # and success clears the doubt
+
+
+def test_A2_a_rejection_in_a_later_run_too_stops_for_good(tmp_path):
+    f = folder(tmp_path, with_raw=True)
+    go(f, FakeGarmin(RAW, auth_fails=True))
+    code, logs = go(f, FakeGarmin(RAW, auth_fails=True), LATER)
+    assert code == R.EXIT["sign_in"] and any(x.startswith("ACTION NEEDED") for x in logs)
+    quiet = FakeGarmin(RAW)
+    assert go(f, quiet, LATER + dt.timedelta(hours=6))[0] == R.EXIT["sign_in"] and quiet.calls == []
+
+
+def test_A2_a_passing_outage_between_rejections_does_not_clear_the_doubt(tmp_path, garmin_reachable):
+    f = folder(tmp_path, with_raw=True)
+    go(f, FakeGarmin(RAW, auth_fails=True))
+    garmin_reachable["up"] = False
+    assert go(f, FakeGarmin(RAW, auth_fails=True), LATER)[0] == R.EXIT["failed"]     # offline: no verdict
+    assert R.load_state(f).get("sign_in_doubt") and "sign_in_expired" not in R.load_state(f)
+    garmin_reachable["up"] = True
+    assert go(f, FakeGarmin(RAW, auth_fails=True), LATER + dt.timedelta(hours=6))[0] == R.EXIT["sign_in"]

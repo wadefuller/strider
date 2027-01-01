@@ -112,6 +112,8 @@ def test_expired_sign_in_stops_keeps_data_and_waits_for_the_runner(tmp_path):
     f = folder(tmp_path, with_raw=True)
     raw_before = digest(os.path.join(f, "data", "raw", "activities.json"))
     code, logs = refresh(f, FakeGarmin(os.path.join(EX, "raw"), auth_fails=True))
+    assert code == 1 and any("tries once more" in x for x in logs)             # a first rejection is provisional
+    code, logs = refresh(f, FakeGarmin(os.path.join(EX, "raw"), auth_fails=True), NOW + dt.timedelta(hours=5))
     assert code == 2 and any("Sign in again by hand" in x for x in logs)
     assert digest(os.path.join(f, "data", "raw", "activities.json")) == raw_before
     assert not os.path.exists(os.path.join(f, "data", "raw.new"))

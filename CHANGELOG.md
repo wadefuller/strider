@@ -24,6 +24,7 @@ Second review:
 - **A sign-in error during the fetch** follows the same rule as at sign-in: without a connection to Garmin it counts as offline, not as a rejected sign-in.
 - **An edited run always gets its new laps.** It is remembered as owed new splits, saved before any file is replaced, until they are saved. So a failed request, a 429, a lost connection or a crash can't leave the old laps. A failed request for an edited run now makes the refresh partial.
 - **A settled gap doesn't make every refresh partial.** A run given up on after 5 tries, and a readiness with no recovery time yet, are log notes. A refresh with only those counts as a success.
+- **One rejected sign-in is provisional.** garminconnect 0.3.22 swallows a failed token renewal (a 5xx, 429 or network error from the token server) and retries with the old token. The resulting 401 looks like a rejection even though Garmin is reachable. So a first rejection stops only that run, exiting 1, and the next scheduled run tries once more. Syncing stops, with "ACTION NEEDED", only when a later run is rejected too. A successful run clears it, and `schedule status` shows it.
 - **No activities are lost with more than one `activities*.json`.** All of them are merged before any is removed, and a file that can't be read is left alone.
 
 ## 0.5.0
