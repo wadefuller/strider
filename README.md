@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-**An AI running coach for your Garmin.** Strider builds the plan for your race, puts each workout on your watch, and tells you how every run really went. From 5K to marathon, and you just talk to it.
+**An AI running coach that knows your training.** Strider reads your Garmin, tells you what to run today, and gives you an honest take on how it went. Pick a race, from 5K to marathon, and it coaches you all the way to the start line.
 
 [Get started](#get-started) &nbsp;·&nbsp; [How it works](docs/how-it-works.md) &nbsp;·&nbsp; [The research](docs/research.md) &nbsp;·&nbsp; [Limits and privacy](docs/limits-and-privacy.md)
 
@@ -16,29 +16,30 @@
 
 <sub>Your training on one page. The runner and races shown here are invented.</sub>
 
-## Just ask
+## Talk to your coach
 
-| You say | Strider |
+| You say | Your coach |
 |:--|:--|
-| *"Build a plan for my half on April 18."* | Checks that your goal is realistic, then writes the block week by week |
 | *"What's my workout today?"* | Checks your recovery and tells you to go, ease off or move it |
-| *"I ran today."* | Reads your laps, gives a verdict and updates the dashboard |
-| *"Weekly review."* | Compares the week with the plan and adjusts the next one |
-| *"It's race week."* | Gives you a pace plan, the forecast and a race-day timeline |
+| *"I ran today."* | Reads your laps and tells you how it really went |
+| *"My calf keeps getting worse."* | Tells you to back off and see a clinician |
+| *"Remember, no runs on Thursdays."* | Keeps it in mind from then on |
+| *"How was my week?"* | Compares it with the plan and adjusts the next one |
+| *"I want to run a half in April."* | Checks your goal is realistic, then builds your plan |
 | *"Add a strength program."* | Fits lifting around your runs and tracks your weights |
 
-## A straight answer after every hard run
+## Honest feedback on every hard run
 
-Strider looks past your average pace. It checks each rep against the target you were given, and says so when you ran too fast.
+A good coach notices when you went out too fast. Strider checks every rep against your target and your heart rate, then tells you straight.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/session-dark.png">
   <img alt="A threshold session marked Faster than prescribed, with each rep's pace above the target band and heart rate under the cap" src="docs/img/session-light.png" width="100%">
 </picture>
 
-## A race goal you've earned
+## An honest goal for race day
 
-One key session points to your race goal, using a rule written before you run it. You make the final call.
+No wishful thinking. A key workout shows what you're ready for, using a rule set before you run it. You make the final call.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/decision-dark.png">
@@ -69,11 +70,11 @@ claude mcp add --scope user garmin -- uvx --python 3.12 --from git+https://githu
 /plugin install strider@strider
 ```
 
-**3. Meet your coach.** Make a new, private folder for your training, open Claude Code there and say:
+**3. Meet your coach.** Make a new, private folder for your training, open Claude Code there and say hello with:
 
 > Set up my running profile.
 
-**4. Name your race.**
+**4. Tell it what you're training for.**
 
 > Build a plan for the Lakeside Half on April 18. I'd like to break 1:40. I can run Tuesday, Wednesday, Friday and Sunday.
 

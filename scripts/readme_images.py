@@ -26,14 +26,14 @@ BARS = """() => [...document.querySelectorAll('#anat i')].map(i => {
 
 
 def banner(segs, theme):
-    """The wordmark beside the block: one row per week, warm-up to cool-down."""
+    """The wordmark beside the block: one row per key session, warm-up to cool-down."""
     ink, soft = INK[theme]
     left, top, width, step, tall = 590, 20, 612, 25, 15
     scale = width / max(s["x"] + s["w"] for s in segs)
     out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-label="Strider">',
            '<g font-family="system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,sans-serif">',
            '<text x="-6" y="158" font-size="124" font-weight="750" letter-spacing="-5" fill="%s">Strider</text>' % ink,
-           '<text x="2" y="204" font-size="27" fill="%s">Ten weeks to race day, drawn to scale.</text>' % soft,
+           '<text x="2" y="204" font-size="27" fill="%s">A coach for every run.</text>' % soft,
            '</g>']
     for s in segs:
         out.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="3" fill="%s"/>' % (

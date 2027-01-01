@@ -2,6 +2,6 @@
   "name": "strider",
   "owner": {"name": "strider contributors"},
   "plugins": [
-    {"name": "strider", "source": "./", "description": "AI running coach for Garmin runners: plan, log, review, race."}
+    {"name": "strider", "source": "./", "description": "An AI running coach that knows your training, for runners with a Garmin."}
   ]
 }

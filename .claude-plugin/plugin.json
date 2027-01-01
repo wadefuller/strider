@@ -1,7 +1,7 @@
 {
   "name": "strider",
   "version": "0.6.0",
-  "description": "An AI running coach for Garmin runners: builds a training block for a 5K to marathon as one plan file, puts the workouts on your watch, judges every run from its laps, and keeps a static dashboard current.",
+  "description": "An AI running coach that knows your training: reads your Garmin, tells you what to run today, gives honest feedback on every run, and coaches you to race day, from 5K to marathon.",
   "license": "MIT",
   "keywords": [
     "running",
