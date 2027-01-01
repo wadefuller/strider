@@ -12,6 +12,7 @@ This route has been tested only against a fake Garmin client serving synthetic r
 4. Puts back only the files this refresh wrote, one at a time, each with an atomic rename, so an interruption at any point leaves every file whole. If Claude changed one of those files while the refresh ran, the two are merged (activities by id, daily rows by date, the newer fetch winning). A file Claude added is left alone.
 5. Keeps whatever was fetched before a stop. A 429, a lost connection or a rejected sign-in part way through doesn't throw away the finished files, so the next run carries on where this one stopped.
 6. If one source fails (sleep, say), that source keeps its previous file and older date. If one run's splits fail, the others are still saved, and the missing ones are asked again on later runs.
+   - If activities were saved in more than one file (`activities*.json`), all of them are merged into `activities.json` before the others are removed. A file that can't be read is left where it is.
 7. Rebuilds `dashboard/` into a temporary folder and swaps it in. A failed fetch still rebuilds it, so the dashboard shows its data as stale rather than looking current.
 8. Never writes `plan.json`. The dashboard still shows which runs match which planned days, because the snapshot works that out each time. Marking a day done in the plan unattended could record a wrong match that nobody looked at, so that stays with Claude (`log-run`).
 9. Optionally publishes (off by default, see below).
@@ -20,7 +21,7 @@ This route has been tested only against a fake Garmin client serving synthetic r
 
 - **Incremental fetching:** activities from the newest one already saved, less a two-day overlap for late edits and late syncs. Daily HRV and sleep re-read only the last two days once the history is there. Resting heart rate comes as one request for the whole week (`get_rhr_daily`).
 - **Nights with no data:** a past night Garmin answered with no HRV or sleep score is remembered and not asked again. The last two nights are always asked again, because watches sync late. A request that failed is never remembered as an empty night.
-- **Splits only when needed:** splits and typed splits are fetched for runs that are new, or whose distance or duration changed. A run of any age whose splits are missing is asked again, at most 8 runs per refresh and 5 tries per run.
+- **Splits only when needed:** splits and typed splits are fetched for runs that are new, or whose distance or duration changed. Such a run is remembered as owed new splits until they are saved, so a failed request, a 429, a lost connection or a crash can't leave an edited run with its old laps. A run of any age whose splits are missing or owed is asked again, at most 8 runs per refresh and 5 tries per run. After 5 tries the log mentions it, and it no longer makes the refresh partial; it is asked again only if the run changes.
 - **Spaced calls:** two seconds between calls. That is a heuristic, not a documented limit.
 - **No retrying on 429:** if Garmin answers 429 (too many requests), the run stops at once. It makes no Garmin calls for 12 hours. Repeated sign-ins have been reported to block accounts for more than two days, so it never retries in a loop.
 - **First run:** 77 calls for six weeks with 19 runs (measured on the synthetic 10K example): 1 for activities, 38 for splits and typed splits, 28 for HRV, 7 for sleep, 1 each for resting heart rate, readiness and VO2max. At two seconds apart that takes about two and a half minutes. If it is cut short by a 429, the next run after the back-off carries on from what was saved.
@@ -33,7 +34,7 @@ The job reuses the sign-in garmin_mcp saved (`~/.garminconnect`, or wherever `$G
 The token file is still written: python-garminconnect loads it, and when it renews an expired access token it rewrites the same file with the renewed token. That is the library keeping your saved sign-in current, in the place garmin_mcp keeps it; Strider itself doesn't write or copy token files.
 
 - **Sign-in rejected:** the run stops, keeps your data, and the log starts with "ACTION NEEDED". It then makes no Garmin calls until you sign in again by hand with garmin_mcp's sign-in command (see its README). The next scheduled run notices the renewed sign-in by itself: it compares the token files' names, sizes and times, never their contents. To refresh at once, run `coach.py refresh FOLDER --signed-in`. `schedule status` shows the same instruction while it applies.
-- **No network:** when the Mac wakes offline, or Garmin is down or times out, that is not a rejected sign-in. The run stops, keeps everything, and the next scheduled run simply tries again. The library reports a failed token renewal as a sign-in error even when it failed for lack of a network, so the job only believes a rejection when it can reach Garmin's server.
+- **No network:** when the Mac wakes offline, or Garmin is down or times out, that is not a rejected sign-in. The run stops, keeps everything, and the next scheduled run simply tries again. The library reports a failed token renewal as a sign-in error even when it failed for lack of a network, so the job only believes a rejection when it can reach Garmin's server. That rule applies at sign-in and to every request during the fetch.
 
 ## Run it by hand first
 
@@ -43,7 +44,7 @@ You need [uv](https://docs.astral.sh/uv/), which you already have if garmin_mcp 
 uv run --no-project --with garminconnect==0.3.22 python3 tools/coach.py refresh ~/training
 ```
 
-The log lines say how many calls were made, what was updated, how many runs were new, and whether anything kept its old data. A line starting with PARTIAL or FAILED says what was missed. Exit codes: 0 everything fetched, 6 partly fetched (some sources or runs kept old data), 1 nothing fetched (old data kept, or no network; the last-success time doesn't move), 2 sign-in rejected, 3 rate limited (backing off), 4 another run in progress, 5 not published.
+The log lines say how many calls were made, what was updated, how many runs were new, and whether anything kept its old data. A line starting with PARTIAL or FAILED says what was missed. Exit codes: 0 everything fetched, 6 partly fetched (some sources or runs kept old data; a run given up on after 5 tries, or no recovery time yet before the watch syncs, is only a log note), 1 nothing fetched (old data kept, or no network; the last-success time doesn't move), 2 sign-in rejected, 3 rate limited (backing off), 4 another run in progress, 5 not published.
 
 ## Schedule it (macOS)
 

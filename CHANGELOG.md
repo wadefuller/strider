@@ -19,6 +19,13 @@ Fixes from review, before release:
 - **The launchd job finds `uv`, `git` and `gh`**, whose folders are written into its `PATH` at install. It passes a custom `GARMINTOKENS` as a path only. `status` reports a missing tool.
 - **Docs** now say that the garminconnect library rewrites the saved token file when it renews a token.
 
+Second review:
+
+- **A sign-in error during the fetch** follows the same rule as at sign-in: without a connection to Garmin it counts as offline, not as a rejected sign-in.
+- **An edited run always gets its new laps.** It is remembered as owed new splits, saved before any file is replaced, until they are saved. So a failed request, a 429, a lost connection or a crash can't leave the old laps. A failed request for an edited run now makes the refresh partial.
+- **A settled gap doesn't make every refresh partial.** A run given up on after 5 tries, and a readiness with no recovery time yet, are log notes. A refresh with only those counts as a success.
+- **No activities are lost with more than one `activities*.json`.** All of them are merged before any is removed, and a file that can't be read is left alone.
+
 ## 0.5.0
 
 US customary units by default (miles, minutes per mile, pounds, feet); metric is an explicit choice.

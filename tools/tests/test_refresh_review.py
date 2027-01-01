@@ -147,7 +147,7 @@ def test_2_a_run_that_always_fails_is_given_up_after_a_few_tries(tmp_path):
         c = failing_splits(FakeGarmin(RAW), bad)
         go(f, c, NOW + dt.timedelta(hours=6 * k))
         counts.append(c.calls.count("get_activity_splits"))
-    assert counts[-1] == 0 and any("gave up on splits for 1 run" in x for x in go(f, FakeGarmin(RAW), NOW + dt.timedelta(days=3))[1])
+    assert counts[-1] == 0 and any("no splits for 1 run(s) after" in x for x in go(f, FakeGarmin(RAW), NOW + dt.timedelta(days=3))[1])
 
 
 # -- 3. total failure is a failure; partial is partial ------------------------------------------------
@@ -516,3 +516,142 @@ def test_16_chips_in_day_cards_may_wrap_instead_of_being_clipped():
     rule = html[html.index(".dcard .chip{"):].split("}", 1)[0]
     assert "white-space:normal" in rule and "max-width:100%" in rule
     assert ".dcard{" in html and "overflow:hidden" in html[html.index(".dcard{"):].split("}", 1)[0]
+
+
+# == Second review (A-D) ==========================================================================================
+
+# -- A. a rejection mid-fetch follows the same rule as at sign-in --------------------------------------------------
+
+def test_A_auth_error_mid_fetch_while_unreachable_is_offline(tmp_path, garmin_reachable):
+    f = folder(tmp_path)
+    garmin_reachable["up"] = False
+    code, logs = go(f, FakeGarmin(RAW, fail={"get_hrv_data": AuthGone("Username and password are required")}))
+    assert code == R.EXIT["failed"] and "sign_in_expired" not in R.load_state(f)
+    assert garmin_reachable["asked"] == 1 and len(activities(f)) == 19        # what came before is kept
+    assert go(f, FakeGarmin(RAW), LATER)[0] == R.EXIT["ok"]                    # and the next run just carries on
+
+
+def test_A_auth_error_mid_fetch_while_reachable_is_a_rejection(tmp_path, garmin_reachable):
+    f = folder(tmp_path)
+    code, _ = go(f, FakeGarmin(RAW, fail={"get_hrv_data": AuthGone("token rejected (HTTP 401)")}))
+    assert code == R.EXIT["sign_in"] and R.load_state(f).get("sign_in_expired")
+
+
+# -- B. an edited run gets its new laps, whatever stops the refresh in between -------------------------------------
+
+def edited_run(f):
+    """Make the saved copy of the newest run look like it was edited in Garmin since: its saved distance
+    differs from what the fake answers, and its saved splits have no laps (so stale laps are easy to see)."""
+    acts = json.load(open(raw(f, "activities.json")))
+    run = [a for a in acts["result"]["activities"] if "run" in a["type"]][-1]
+    run["distance_meters"] -= 500
+    json.dump(acts, open(raw(f, "activities.json"), "w"))
+    path = raw(f, "splits", "%s.json" % run["id"])
+    body = json.load(open(path))
+    body["result"]["laps"] = []
+    json.dump(body, open(path, "w"))
+    return run["id"], lambda: len(json.load(open(path))["result"]["laps"])
+
+
+def test_B_edited_run_whose_splits_fail_is_partial_and_fixed_next_time(tmp_path):
+    f = folder(tmp_path, with_raw=True)
+    aid, laps = edited_run(f)
+    code, logs = go(f, failing_splits(FakeGarmin(RAW), aid), LATER)
+    assert code == R.EXIT["partial"] and any(x.startswith("PARTIAL") and "splits" in x for x in logs)
+    assert laps() == 0
+    assert go(f, FakeGarmin(RAW), LATER + dt.timedelta(hours=6))[0] == R.EXIT["ok"] and laps() > 0
+    assert R.load_state(f)["memory"]["needs_splits"] == []
+
+
+@pytest.mark.parametrize("stop", [TooMany("429"), ConnectionError("reset by peer")])
+def test_B_a_stop_between_activities_and_splits_keeps_the_run_owed(tmp_path, stop):
+    f = folder(tmp_path, with_raw=True)
+    aid, laps = edited_run(f)
+    code, _ = go(f, FakeGarmin(RAW, fail={"get_activity_splits": stop}), LATER)
+    assert code in (R.EXIT["rate"], R.EXIT["failed"])
+    assert str(aid) in R.load_state(f)["memory"]["needs_splits"]
+    assert go(f, FakeGarmin(RAW), LATER + dt.timedelta(hours=13))[0] == R.EXIT["ok"] and laps() > 0
+
+
+def test_B_a_crash_at_any_commit_step_keeps_the_run_owed(tmp_path):
+    steps = []
+    probe = sub(tmp_path, "probe", True)
+    edited_run(probe)
+    go(probe, FakeGarmin(RAW), LATER, hook=steps.append)
+    raw_steps = [s for s in steps if s.startswith("raw:")]
+    assert any("activities.json" in s for s in raw_steps) and any("splits/" in s for s in raw_steps)
+    for k, step in enumerate(raw_steps):
+        f = sub(tmp_path, "k%d" % k, True)
+        aid, laps = edited_run(f)
+
+        def hook(what, step=step):
+            if what == step:
+                raise Crash(what)
+        with pytest.raises(Crash):
+            go(f, FakeGarmin(RAW), LATER, hook=hook)
+        go(f, FakeGarmin(RAW), LATER + dt.timedelta(hours=1))
+        assert laps() > 0, step
+
+
+# -- C. a settled gap is a note, not a failure --------------------------------------------------------------------
+
+def test_C_a_run_that_never_has_splits_stops_making_refreshes_partial(tmp_path):
+    f = folder(tmp_path)
+    bad = FakeGarmin(RAW).acts[0]["id"]
+    for k in range(GF.SPLIT_ATTEMPTS + 3):
+        code, logs = go(f, failing_splits(FakeGarmin(RAW), bad), NOW + dt.timedelta(hours=6 * k))
+    assert code == R.EXIT["ok"] and R.load_state(f).get("last_success")
+    assert any("no splits for 1 run(s)" in x for x in logs) and not any(x.startswith("PARTIAL") for x in logs)
+
+
+class NotSyncedYet(FakeGarmin):
+    """This morning's readiness has no recovery time yet, as before the watch syncs."""
+    def get_training_readiness(self, d):
+        rows = FakeGarmin.get_training_readiness(self, d)
+        for r in rows:
+            r.pop("recoveryTime", None)
+        return rows
+
+
+def test_C_no_recovery_time_yet_is_not_a_partial_refresh(tmp_path):
+    f = folder(tmp_path)
+    code, logs = go(f, NotSyncedYet(RAW))
+    assert code == R.EXIT["ok"] and R.load_state(f).get("last_success")
+    assert any("no recovery time" in x for x in logs)
+
+
+# -- D. every activities*.json is merged before any is removed -----------------------------------------------------
+
+def split_activities(f, first, keep_main=True):
+    body = json.load(open(raw(f, "activities.json")))
+    rows = body["result"]["activities"]
+    gone = dict(rows[0], id=999000001, type="strength_training", start_time="2020-01-05 08:00:00")    # synthetic; Garmin won't send it again
+    rows = [gone] + rows
+    json.dump({"fetched_at": body["fetched_at"], "result": {"count": first, "activities": rows[:first]}},
+              open(raw(f, "activities-older.json"), "w"))
+    if keep_main:
+        body["result"]["activities"] = rows[first:]
+        json.dump(body, open(raw(f, "activities.json"), "w"))
+    else:
+        os.remove(raw(f, "activities.json"))
+    return set(a["id"] for a in rows)
+
+
+@pytest.mark.parametrize("keep_main", [True, False])
+def test_D_runs_in_every_activities_file_are_kept(tmp_path, keep_main):
+    f = folder(tmp_path, with_raw=True)
+    ids = split_activities(f, 6, keep_main)
+    assert go(f, FakeGarmin(RAW), LATER)[0] == R.EXIT["ok"]
+    assert ids <= set(a["id"] for a in activities(f))
+    assert not os.path.exists(raw(f, "activities-older.json"))
+
+
+def test_D_an_unreadable_activities_file_is_left_alone(tmp_path):
+    # At the fetch level: the dashboard rebuild (snapshot.load_raw) still stops on a file that isn't JSON.
+    work = str(tmp_path / "raw")
+    shutil.copytree(RAW, work)
+    with open(os.path.join(work, "activities-older.json"), "w") as fh:
+        fh.write("{not json")
+    report = GF.fetch(FakeGarmin(RAW), work, LATER.date(), LATER.isoformat(), pause=0, memory={})
+    assert os.path.exists(os.path.join(work, "activities-older.json")) and report["removed"] == []
+    assert any("left activities-older.json alone" in x for x in report["notes"])

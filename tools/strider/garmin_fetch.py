@@ -137,7 +137,7 @@ def token_path(token_dir=None):
     return os.path.expanduser(token_dir or os.environ.get("GARMINTOKENS") or "~/.garminconnect")
 
 
-def connect(token_dir=None, library=None, is_reachable=reachable):
+def connect(token_dir=None, library=None, is_reachable=None):
     """A signed-in garminconnect client from the saved tokens only. Import here so the rest stays stdlib.
 
     SignInExpired only when the sign-in is missing or Garmin rejected it while reachable. The library reports
@@ -159,7 +159,7 @@ def connect(token_dir=None, library=None, is_reachable=reachable):
         kind = classify(e)
         if kind == "rate":
             raise RateLimited("Garmin answered 429 (too many requests) at sign-in")
-        if kind == "auth" and is_reachable():
+        if kind == "auth" and (is_reachable or reachable)():
             raise SignInExpired(SIGN_IN_HELP)
         raise Offline("could not sign in to Garmin (%s); will try again on the next run" % type(e).__name__)
     return client
@@ -277,7 +277,8 @@ def _days(end, n):
     return [(end - dt.timedelta(days=k)).isoformat() for k in range(n - 1, -1, -1)]
 
 
-def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_DAYS, sleep=time.sleep, memory=None):
+def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_DAYS, sleep=time.sleep, memory=None,
+          is_reachable=None):
     """Update raw_dir in place (call it on a copy). Returns a report dict.
 
     Every file is written whole and at once, so whatever was written before a stop is usable: the caller
@@ -286,12 +287,15 @@ def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_D
     report and that source's previous file is kept, with its older fetched_at, so the dashboard shows it as
     stale rather than wrong.
 
-    memory (kept by the caller between refreshes): {"empty": {source: [dates]}, "split_failures": {id: n}}. A date is remembered as empty only when Garmin answered with no data for it, never
+    memory (kept by the caller between refreshes): {"empty": {source: [dates]}, "split_failures": {id: n},
+    "needs_splits": [ids]}. A run goes into needs_splits as soon as it is seen new or changed, before its
+    splits are asked for, and leaves only after the caller has saved them (report["splits_fetched"]): so a
+    429, a lost connection or a crash in between can't leave an edited run with its old laps. A date is remembered as empty only when Garmin answered with no data for it, never
     after an error, and the most recent OVERLAP_DAYS are always asked again because watches sync late.
     """
     memory = memory if memory is not None else {}
     report = {"calls": 0, "new_runs": [], "updated": [], "partial": {}, "kept_old": {}, "written": [],
-              "removed": [], "splits_missing": []}
+              "removed": [], "splits_missing": [], "splits_fetched": [], "notes": []}
     written = report["written"]
 
     def call(name, fn, *args):
@@ -305,7 +309,13 @@ def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_D
             if kind == "rate":
                 raise RateLimited("Garmin answered 429 (too many requests) on %s" % name)
             if kind == "auth":
-                raise SignInExpired(SIGN_IN_HELP)
+                # The same rule as connect(): the library turns a 401/403 into an authentication error, but also
+                # "Not authenticated" and a failed DI token renewal, and a renewal that failed for lack of network
+                # is swallowed and surfaces as the next request's error. Believe a rejection only when Garmin
+                # can be reached.
+                if (is_reachable or reachable)():
+                    raise SignInExpired(SIGN_IN_HELP)
+                raise Offline("could not reach Garmin on %s (%s); will try again on the next run" % (name, type(e).__name__))
             if kind == "offline":
                 raise Offline("lost the connection to Garmin on %s (%s)" % (name, type(e).__name__))
             raise
@@ -324,7 +334,29 @@ def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_D
     # activities: from the newest one already saved, less the overlap, or first_days back
     def activities():
         path = os.path.join(raw_dir, "activities.json")
-        old = (_read(path) or {}).get("activities") or []
+        # snapshot.load_raw reads every activities*.json, so read them all, and remove an extra file only once
+        # its runs are in activities.json; a file that can't be read is left where it is.
+        old, extras = [], []
+        for name in sorted(os.listdir(raw_dir)):
+            if not (name.startswith("activities") and name.endswith(".json")):
+                continue
+            try:
+                body = _read(os.path.join(raw_dir, name))
+                rows = body.get("activities") if isinstance(body, dict) else body
+                if rows is not None and not isinstance(rows, list):
+                    raise ValueError("no activity list")
+            except Exception:
+                if name != "activities.json":
+                    report["notes"].append("left %s alone: it could not be read" % name)
+                    continue
+                raise
+            if name == "activities.json":
+                old = list(rows or []) + old       # activities.json wins over an older extra file
+            else:
+                old = old + list(rows or [])
+                extras.append(name)
+        seen = set()
+        old = [a for a in old if not (a.get("id") in seen or seen.add(a.get("id")))]
         newest = max([a.get("start_time", "")[:10] for a in old] or [""])
         start = (dt.date.fromisoformat(newest) - dt.timedelta(days=OVERLAP_DAYS)) if newest else today - dt.timedelta(days=first_days)
         got = [map_activity(a) for a in call("activities", client.get_activities_by_date, start.isoformat(), today.isoformat()) or []]
@@ -340,19 +372,23 @@ def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_D
             by_id[a["id"]] = a
         merged = sorted(by_id.values(), key=lambda a: a.get("start_time", ""))
         _write(path, {"count": len(merged), "activities": merged}, now_iso, written, raw_dir)
-        for name in os.listdir(raw_dir):
-            if name.startswith("activities") and name != "activities.json" and name.endswith(".json"):
-                os.remove(os.path.join(raw_dir, name))      # merged into activities.json
-                report["removed"].append(name)
+        for name in extras:
+            os.remove(os.path.join(raw_dir, name))      # its runs are in activities.json now
+            report["removed"].append(name)
         report["new_runs"] = changed
 
         # splits: new or changed runs, then any run of any age still missing them (newest first, a few per
         # refresh, at most SPLIT_ATTEMPTS tries each), each run on its own so one failure never costs the others.
         # Typed splits are optional (not every run has them) and come with the splits, never retried alone.
         fails = memory.setdefault("split_failures", {})
+        needs = memory.setdefault("needs_splits", [])
+        for aid in changed:
+            fails.pop(str(aid), None)                   # a new or edited run starts with a clean count
+            if str(aid) not in needs:
+                needs.append(str(aid))
 
         def missing(a):
-            return not os.path.exists(os.path.join(raw_dir, "splits", "%s.json" % a["id"]))
+            return str(a["id"]) in needs or not os.path.exists(os.path.join(raw_dir, "splits", "%s.json" % a["id"]))
         runs = sorted((a for a in merged if is_run(a)), key=lambda a: a.get("start_time", ""), reverse=True)
         retry = [a["id"] for a in runs if a["id"] not in changed and missing(a) and fails.get(str(a["id"]), 0) < SPLIT_ATTEMPTS]
         for aid in [a["id"] for a in runs if a["id"] in changed] + retry[:SPLIT_RUNS_PER_REFRESH]:
@@ -363,6 +399,7 @@ def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_D
                     raise ValueError("no splits in the answer")
                 _write(os.path.join(raw_dir, "splits", key + ".json"), map_splits(splits), now_iso, written, raw_dir)
                 fails.pop(key, None)
+                report["splits_fetched"].append(key)    # the caller drops it from needs_splits once saved
             except (SignInExpired, RateLimited, Offline):
                 raise
             except Exception:
@@ -376,15 +413,16 @@ def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_D
                 raise
             except Exception:
                 pass                                      # optional: the splits are what judging needs
-        left = [a["id"] for a in runs if missing(a) and fails.get(str(a["id"]), 0) < SPLIT_ATTEMPTS]
-        gave_up = [a["id"] for a in runs if missing(a) and fails.get(str(a["id"]), 0) >= SPLIT_ATTEMPTS]
+        done = set(report["splits_fetched"])
+        still = [a for a in runs if str(a["id"]) not in done and missing(a)]
+        left = [a["id"] for a in still if fails.get(str(a["id"]), 0) < SPLIT_ATTEMPTS]
+        gave_up = [a["id"] for a in still if fails.get(str(a["id"]), 0) >= SPLIT_ATTEMPTS]
         report["splits_missing"] = left + gave_up
-        notes = []
+        if gave_up:     # settled: mentioned in the log, not a failure of this refresh
+            report["notes"].append("no splits for %d run(s) after %d tries; not asked again unless the run changes"
+                                   % (len(gave_up), SPLIT_ATTEMPTS))
         if left:
-            notes.append("splits still missing for %d run(s), asked again on later refreshes" % len(left))
-        if gave_up:
-            notes.append("gave up on splits for %d run(s) after %d failed tries" % (len(gave_up), SPLIT_ATTEMPTS))
-        return "; ".join(notes) or None
+            return "splits still missing for %d run(s), asked again on later refreshes" % len(left)
 
     def daily(name, key, n, method, mapper, wrap):
         path = os.path.join(raw_dir, name + ".json")
@@ -431,8 +469,8 @@ def fetch(client, raw_dir, today, now_iso, pause=PAUSE_S, first_days=FIRST_RUN_D
         rec = recovery_from(rows, today.isoformat())
         if rec:
             _write(os.path.join(raw_dir, "recovery_time.json"), rec, now_iso, written, raw_dir)
-        else:
-            return "no recovery time in today's readiness; the previous one is kept"
+        else:       # normal before the watch syncs in the morning: a note, not a partial refresh
+            report["notes"].append("no recovery time in today's readiness yet; the previous one is kept")
 
     def vo2():
         start = (today - dt.timedelta(days=VO2_DAYS - 1)).isoformat()

@@ -268,7 +268,8 @@ def _run(folder, client_factory, now, dashboard_src, pause, sleep, log, tokens, 
     elif state.get("sign_in_expired"):
         code, note = EXIT["sign_in"], GF.SIGN_IN_HELP
     else:
-        code, note = _fetch(raw, client_factory, now, stamp, state, pause, sleep, log, tokens, hook)
+        code, note = _fetch(raw, client_factory, now, stamp, state, pause, sleep, log, tokens, hook,
+                            persist=lambda: save_state(folder, state))
         state["last_attempt"] = stamp
         save_state(folder, state)
     if note:
@@ -278,7 +279,7 @@ def _run(folder, client_factory, now, dashboard_src, pause, sleep, log, tokens, 
     return code
 
 
-def _fetch(raw, client_factory, now, stamp, state, pause, sleep, log, tokens, hook):
+def _fetch(raw, client_factory, now, stamp, state, pause, sleep, log, tokens, hook, persist=None):
     work = raw + ".new"
     if os.path.exists(work):
         shutil.rmtree(work)
@@ -301,10 +302,16 @@ def _fetch(raw, client_factory, now, stamp, state, pause, sleep, log, tokens, ho
         stop = e
     saved = []
     if report and (report["written"] or report["removed"]):
+        if persist:
+            persist()       # needs_splits first, so a crash while committing can't lose an edited run's laps
         os.makedirs(raw, exist_ok=True)
         for rel in commit(work, raw, report["written"], report["removed"], base, hook):
             log("merged %s with changes saved while the refresh ran" % rel)
         saved = report["written"]
+        done = set(report.get("splits_fetched") or [])
+        memory["needs_splits"] = [i for i in memory.get("needs_splits", []) if i not in done]
+    for line in (report or {}).get("notes") or []:
+        log(line)
     shutil.rmtree(work, ignore_errors=True)
     calls = report["calls"] if report else 0
     state["last_calls"] = calls
