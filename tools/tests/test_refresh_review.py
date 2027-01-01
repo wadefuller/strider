@@ -354,7 +354,9 @@ def test_8_status_and_install_report_a_missing_tool(tmp_path):
     agents = tmp_path / "agents"
     fake = lambda args, **kw: subprocess.CompletedProcess(args, 0, "state = waiting\n", "")
     SCH.install(f, "/x/coach.py", ["06:30"], agents=str(agents), runner=fake, which=which)
-    assert "MISSING on the job's PATH: gh" in SCH.status(agents=str(agents), runner=fake)
+    # Look only in the made-up tool folder: some machines (GitHub's runners) have a real gh in /usr/bin.
+    only_ours = lambda path, mode: path.startswith(bindir + os.sep) and os.access(path, mode)
+    assert "MISSING on the job's PATH: gh" in SCH.status(agents=str(agents), runner=fake, exists=only_ours)
 
 
 def test_13_a_custom_token_folder_is_passed_as_a_path_only(tmp_path):
