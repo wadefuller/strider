@@ -6,26 +6,34 @@ This route has been tested only against a fake Garmin client serving synthetic r
 
 ## What it does
 
-1. Takes a lock, so two runs never overlap.
-2. Copies `data/raw/` and fetches into the copy through [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) (MIT license), the library garmin_mcp is built on, pinned to the same version (0.3.22). It writes the same files and field names the MCP route writes, and a test checks that both routes give the same snapshot.
-3. Swaps the copy in only if the fetch finished. If one source fails (sleep, say), that source keeps its previous file and older date. If the whole fetch fails, all the old data stays.
-4. Rebuilds `dashboard/` into a temporary folder and swaps it in. A failed fetch still rebuilds it, so the dashboard shows its data as stale rather than looking current.
-5. Never writes `plan.json`. The dashboard still shows which runs match which planned days, because the snapshot works that out each time. Marking a day done in the plan unattended could record a wrong match that nobody looked at, so that stays with Claude (`log-run`).
-6. Optionally publishes (off by default, see below).
+1. Takes a lock, so two refreshes never overlap. Claude doesn't take this lock when it saves files, so nothing depends on it.
+2. Repairs anything an interrupted run left behind, before doing anything else.
+3. Copies `data/raw/` and fetches into the copy through [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) (MIT license), the library garmin_mcp is built on, pinned to the same version (0.3.22). It writes the same files and field names the MCP route writes, and a test checks that both routes give the same snapshot.
+4. Puts back only the files this refresh wrote, one at a time, each with an atomic rename, so an interruption at any point leaves every file whole. If Claude changed one of those files while the refresh ran, the two are merged (activities by id, daily rows by date, the newer fetch winning). A file Claude added is left alone.
+5. Keeps whatever was fetched before a stop. A 429, a lost connection or a rejected sign-in part way through doesn't throw away the finished files, so the next run carries on where this one stopped.
+6. If one source fails (sleep, say), that source keeps its previous file and older date. If one run's splits fail, the others are still saved, and the missing ones are asked again on later runs.
+7. Rebuilds `dashboard/` into a temporary folder and swaps it in. A failed fetch still rebuilds it, so the dashboard shows its data as stale rather than looking current.
+8. Never writes `plan.json`. The dashboard still shows which runs match which planned days, because the snapshot works that out each time. Marking a day done in the plan unattended could record a wrong match that nobody looked at, so that stays with Claude (`log-run`).
+9. Optionally publishes (off by default, see below).
 
 ### Gentle on Garmin
 
-- **Incremental fetching:** activities from the newest one already saved, less a two-day overlap for late edits and late syncs. Daily HRV, sleep and resting heart rate re-read only the last two days once the history is there.
-- **Splits only when needed:** splits and typed splits are fetched only for runs that are new, or whose distance or duration changed.
+- **Incremental fetching:** activities from the newest one already saved, less a two-day overlap for late edits and late syncs. Daily HRV and sleep re-read only the last two days once the history is there. Resting heart rate comes as one request for the whole week (`get_rhr_daily`).
+- **Nights with no data:** a past night Garmin answered with no HRV or sleep score is remembered and not asked again. The last two nights are always asked again, because watches sync late. A request that failed is never remembered as an empty night.
+- **Splits only when needed:** splits and typed splits are fetched for runs that are new, or whose distance or duration changed. A run of any age whose splits are missing is asked again, at most 8 runs per refresh and 5 tries per run.
 - **Spaced calls:** two seconds between calls. That is a heuristic, not a documented limit.
 - **No retrying on 429:** if Garmin answers 429 (too many requests), the run stops at once. It makes no Garmin calls for 12 hours. Repeated sign-ins have been reported to block accounts for more than two days, so it never retries in a loop.
-- **First run:** for six weeks with 19 runs, 83 calls: activities, splits and typed splits for each run, 28 days of HRV, and 7 each of sleep and resting heart rate. At two seconds apart that takes about three minutes. A later run with no new activity makes 9 calls, plus two for each new run.
+- **First run:** 77 calls for six weeks with 19 runs (measured on the synthetic 10K example): 1 for activities, 38 for splits and typed splits, 28 for HRV, 7 for sleep, 1 each for resting heart rate, readiness and VO2max. At two seconds apart that takes about two and a half minutes. If it is cut short by a 429, the next run after the back-off carries on from what was saved.
+- **Later runs:** a run with no new activity makes 8 calls (activities 1, HRV 2, sleep 2, resting heart rate 1, readiness 1, VO2max 1), plus two for each new run.
 
 ### Signing in
 
-The job reuses the sign-in garmin_mcp saved (`~/.garminconnect`, or wherever `$GARMINTOKENS` points). It never asks for, reads, prints or stores your password or tokens. It creates the library client with no credentials at all, so a password sign-in cannot happen.
+The job reuses the sign-in garmin_mcp saved (`~/.garminconnect`, or wherever `$GARMINTOKENS` points). It never asks for or uses your password, and it never prints, logs or copies your tokens. It creates the library client with no credentials at all, so a password sign-in cannot happen.
 
-If the saved sign-in has expired, the run stops, keeps your data, and says so in the log. It then makes no Garmin calls until you sign in again by hand with garmin_mcp's sign-in command (see its README). After that, run `coach.py refresh FOLDER --signed-in` once.
+The token file is still written: python-garminconnect loads it, and when it renews an expired access token it rewrites the same file with the renewed token. That is the library keeping your saved sign-in current, in the place garmin_mcp keeps it; Strider itself doesn't write or copy token files.
+
+- **Sign-in rejected:** the run stops, keeps your data, and the log starts with "ACTION NEEDED". It then makes no Garmin calls until you sign in again by hand with garmin_mcp's sign-in command (see its README). The next scheduled run notices the renewed sign-in by itself: it compares the token files' names, sizes and times, never their contents. To refresh at once, run `coach.py refresh FOLDER --signed-in`. `schedule status` shows the same instruction while it applies.
+- **No network:** when the Mac wakes offline, or Garmin is down or times out, that is not a rejected sign-in. The run stops, keeps everything, and the next scheduled run simply tries again. The library reports a failed token renewal as a sign-in error even when it failed for lack of a network, so the job only believes a rejection when it can reach Garmin's server.
 
 ## Run it by hand first
 
@@ -35,7 +43,7 @@ You need [uv](https://docs.astral.sh/uv/), which you already have if garmin_mcp 
 uv run --no-project --with garminconnect==0.3.22 python3 tools/coach.py refresh ~/training
 ```
 
-The log lines say how many calls were made, what was updated, how many runs were new, and whether anything kept its old data. Exit codes: 0 fetched, 1 fetch failed (old data kept), 2 sign-in expired, 3 rate limited (backing off), 4 another run in progress, 5 not published.
+The log lines say how many calls were made, what was updated, how many runs were new, and whether anything kept its old data. A line starting with PARTIAL or FAILED says what was missed. Exit codes: 0 everything fetched, 6 partly fetched (some sources or runs kept old data), 1 nothing fetched (old data kept, or no network; the last-success time doesn't move), 2 sign-in rejected, 3 rate limited (backing off), 4 another run in progress, 5 not published.
 
 ## Schedule it (macOS)
 
@@ -51,6 +59,8 @@ Add `--dry-run` to `install` to print the job file without installing it.
 - **Catching up after sleep:** the job uses `StartCalendarInterval`. Apple's `launchd.plist(5)` manual (run `man launchd.plist`) says that, unlike cron, launchd starts such a job the next time the computer wakes. If several times pass while the Mac is asleep, they become one run on wake. `StartInterval` is avoided because the same manual says a firing during sleep is simply missed.
 - **At log-in:** the job also runs once when it is loaded.
 - **Logs:** output goes to `data/refresh.log` in the training folder.
+- **Tools the job needs:** launchd starts jobs with a bare `PATH` that doesn't include Homebrew's `/opt/homebrew/bin`, where `uv` and `gh` usually are. `install` looks up `uv`, `git` and `gh` and writes their folders into the job's `PATH`, and says if one is missing. `status` checks them again, and shows the last refresh's result and anything you need to do.
+- **A custom token folder:** if `$GARMINTOKENS` is set when you install (or you pass `--token-dir`), the job gets the same folder path. Only the path is written into the job file; a `GARMINTOKENS` that holds the tokens themselves is refused.
 
 ## See it from anywhere: a private repo and a site with a sign-in
 
@@ -76,7 +86,9 @@ or have every refresh publish, with `strider-refresh.json` in the training folde
 
 Before pushing, it checks several things:
 
-- **Private repository:** it confirms with GitHub, through the `gh` command, that the repository is private. If it is public, internal, not on GitHub, or its visibility can't be confirmed, it refuses.
+- **Every place git would push to:** it asks git for the URLs `git push` would actually use, after `pushurl`, `pushInsteadOf` and any extra push URLs. Each must be a GitHub repository that GitHub, through the `gh` command, confirms is private. If any is public, internal, not on GitHub, or can't be confirmed, it refuses. It checks the URLs again just before pushing and refuses if they changed.
+- **The history it would send:** a push sends commits, not only today's files. If any commit that would be sent ever added, changed or removed a forbidden file (say a `strength-health.json` committed by mistake and deleted later), it refuses and names the commit. It never rewrites your history; removing the file from history is up to you (for example with `git filter-repo`), or publish from a new repository.
+- **Pushes that failed are retried:** it remembers, inside `.git`, the last commit pushed to each URL. If a push failed, the next run pushes the waiting commit, with the same checks, instead of saying nothing changed.
 - **Allowlisted files only:**
   - `"what": "dashboard"` (the default) publishes `dashboard/index.html`, `data.js` and `snapshot.json`. Note that `data.js` contains the plan.
   - `"what": "folder"` adds `plan.json`, `decisions.md`, `lifts.json` and `athlete.md`.

@@ -25,9 +25,10 @@
   coach.py strength-workouts PLAN -o DIR [--from DATE] [--to DATE] [--lifts FILE] [--choose ID=OPTION ...] [--unit kg|lb]
                     [--simple]   upload_workout bodies (exercise keys, timed holds, next target weights); --simple: create_strength_workout arguments
   coach.py refresh FOLDER [--now ISO] [--signed-in] [--publish] [--token-dir DIR]   fetch from Garmin without Claude, rebuild the dashboard
+                    exit 0 all fetched, 6 partly, 1 nothing (or offline), 2 sign-in rejected, 3 rate limited, 4 busy, 5 not published
                     (needs python-garminconnect: uv run --no-project --with garminconnect==0.3.22 python3 tools/coach.py refresh ...)
   coach.py publish FOLDER [--remote NAME] [--what dashboard|folder]   commit allowlisted files and push to a private GitHub repo
-  coach.py schedule install|status|uninstall [--folder FOLDER] [--times 06:30,12:30,19:30] [--dry-run]   macOS launchd job for refresh
+  coach.py schedule install|status|uninstall [--folder FOLDER] [--times 06:30,12:30,19:30] [--token-dir DIR] [--dry-run]   macOS launchd job for refresh
 """
 from __future__ import annotations
 
@@ -536,7 +537,8 @@ def cmd_refresh(a):
         state.pop("sign_in_expired", None)
         R.save_state(folder, state)
     stamp = lambda text: print("%s %s" % (dt.datetime.now().isoformat(timespec="seconds"), text))
-    code = R.run(folder, lambda: garmin_fetch.connect(a.token_dir), _now(a.now), DASHBOARD, log=stamp)
+    code = R.run(folder, lambda: garmin_fetch.connect(a.token_dir), _now(a.now), DASHBOARD, log=stamp,
+                 tokens=lambda: garmin_fetch.token_fingerprint(a.token_dir))
     pub = _refresh_config(folder).get("publish") or {}
     if code != 4 and (a.publish or pub.get("enabled")):
         try:
@@ -568,7 +570,10 @@ def cmd_schedule(a):
     if not a.folder or not os.path.exists(os.path.join(a.folder, "plan.json")):
         print("--folder must be the training folder (the one with plan.json)")
         return 1
-    target, text = SCH.install(a.folder, os.path.abspath(__file__), a.times.split(","), dry_run=a.dry_run)
+    target, text, notes = SCH.install(a.folder, os.path.abspath(__file__), a.times.split(","), dry_run=a.dry_run,
+                                      tokens=a.token_dir or os.environ.get("GARMINTOKENS"))
+    for note in notes:
+        print("note: " + note)
     if text:
         print("would write %s:\n%s" % (target, text))
     else:
@@ -638,6 +643,7 @@ def main(argv=None):
     p.add_argument("--what", choices=["dashboard", "folder"], default="dashboard")
     p = add("schedule", cmd_schedule, plan=False); p.add_argument("action", choices=["install", "status", "uninstall"])
     p.add_argument("--folder"); p.add_argument("--times", default="06:30,12:30,19:30"); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--token-dir", help="the Garmin token folder, if not ~/.garminconnect (default: $GARMINTOKENS)")
     a = ap.parse_args(argv)
     return a.fn(a)
 

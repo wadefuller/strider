@@ -95,6 +95,11 @@ class FakeGarmin:
         rows = [{"value": float(r["resting_hr_bpm"]), "calendarDate": d}] if r else []
         return {"allMetrics": {"metricsMap": {"WELLNESS_RESTING_HEART_RATE": rows}}}
 
+    def get_rhr_daily(self, start, end):
+        self._hit("get_rhr_daily")
+        return [{"calendarDate": d, "value": float(r["resting_hr_bpm"])}
+                for d, r in sorted(self._rows("rhr", "days").items()) if start <= d <= end]
+
     def get_training_readiness(self, d):
         self._hit("get_training_readiness")
         out = []

@@ -103,7 +103,7 @@ def test_partial_failure_keeps_the_old_file_for_that_source(tmp_path):
     f = folder(tmp_path, with_raw=True)
     before = json.load(open(os.path.join(f, "data", "raw", "sleep.json")))
     code, logs = refresh(f, FakeGarmin(os.path.join(EX, "raw"), fail={"get_sleep_data": ValueError("boom")}))
-    assert code == 0 and any("kept the previous sleep" in x for x in logs)
+    assert code == R.EXIT["partial"] and any("sleep: kept the previous file" in x for x in logs)
     assert json.load(open(os.path.join(f, "data", "raw", "sleep.json"))) == before      # old fetched_at kept: shows stale
     assert json.load(open(os.path.join(f, "data", "raw", "hrv_trend.json")))["fetched_at"] == STAMP
 
@@ -189,37 +189,42 @@ def repo(tmp_path):
     return f, bare
 
 
+def local_as(bare, repo="example/training"):
+    """Stand-in for github_repo in tests: the local bare remote plays a GitHub repository."""
+    return lambda url: repo if url == str(bare) else PUB.github_repo(url)
+
+
 def test_publish_refuses_public_or_unknown_visibility(repo):
-    f, _ = repo
+    f, bare = repo
     for seen in ("PUBLIC", None, "INTERNAL"):
         with pytest.raises(PUB.Refused):
-            PUB.publish(f, visibility=lambda r, s=seen: s)
+            PUB.publish(f, visibility=lambda r, s=seen: s, repo_of=local_as(bare))
 
 
 def test_publish_refuses_non_github_remotes(repo):
     f, _ = repo
-    git(f, "remote", "set-url", "origin", "https://gitlab.example/me/training.git")
+    git(f, "remote", "set-url", "--push", "origin", "https://gitlab.example/me/training.git")
     with pytest.raises(PUB.Refused, match="only GitHub"):
         PUB.publish(f, visibility=lambda r: "PRIVATE")
 
 
 def test_publish_pushes_only_the_allowlist(repo):
     f, bare = repo
-    out = PUB.publish(f, visibility=lambda r: "PRIVATE")
+    out = PUB.publish(f, visibility=lambda r: "PRIVATE", repo_of=local_as(bare))
     assert "pushed 3 file(s) to example/training (private)" == out
     pushed = git(bare, "ls-tree", "-r", "--name-only", "HEAD").split()
     assert pushed == sorted(PUB.DASHBOARD)
-    assert PUB.publish(f, visibility=lambda r: "PRIVATE") == "nothing changed since the last publish"
-    PUB.publish(f, what="folder", visibility=lambda r: "PRIVATE")
+    assert PUB.publish(f, visibility=lambda r: "PRIVATE", repo_of=local_as(bare)) == "nothing changed since the last publish"
+    PUB.publish(f, what="folder", visibility=lambda r: "PRIVATE", repo_of=local_as(bare))
     pushed = set(git(bare, "ls-tree", "-r", "--name-only", "HEAD").split())
     assert pushed <= set(PUB.FOLDER) and "strength-health.json" not in pushed and not any(p.startswith("data/") for p in pushed)
 
 
 def test_publish_refuses_when_a_forbidden_file_is_tracked(repo):
-    f, _ = repo
+    f, bare = repo
     git(f, "add", "strength-health.json")
     with pytest.raises(PUB.Refused, match="strength-health.json"):
-        PUB.publish(f, visibility=lambda r: "PRIVATE")
+        PUB.publish(f, visibility=lambda r: "PRIVATE", repo_of=local_as(bare))
 
 
 # -- schedule ----------------------------------------------------------------------------------
@@ -233,7 +238,7 @@ def test_launchd_job_uses_calendar_intervals_and_installs_only_where_told(tmp_pa
     calls = []
     fake = lambda args, **kw: calls.append(args) or subprocess.CompletedProcess(args, 0, "state = waiting\n", "")
     agents = str(tmp_path / "agents")
-    target, _ = SCH.install(f, "/x/coach.py", ["06:30"], agents=agents, runner=fake, uv="/opt/uv")
+    target, _, _ = SCH.install(f, "/x/coach.py", ["06:30"], agents=agents, runner=fake, uv="/opt/uv")
     assert target.startswith(agents) and os.path.exists(target)
     assert [c[1] for c in calls] == ["bootout", "bootstrap"]
     assert SCH.status(agents=agents, runner=fake).startswith("loaded")
