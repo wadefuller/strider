@@ -32,3 +32,25 @@ The default judge is Haiku. On long answers it sometimes fails a response that p
 Fixtures are dated 2027 and every prompt states today's date. The numbers graders quote are checked against the tools by `tools/tests/test_eval_fixtures.py` in CI, so a changed tool fails a test instead of silently making a grader wrong.
 
 Adding a case: copy a folder, change `prompt.md` and the graders, add a variant to `fixture.py` if the data must differ, and add the expected numbers to `test_eval_fixtures.py`. Graders marked `arm: with-only` check that a Strider tool was used; they count as a plugin-fired indicator rather than toward the score.
+
+## Results
+
+Latest full run: v0.2.1, before the strength and lifting cases were added; 2 runs per arm, 40 runs in all, Opus 5.5 under test, Haiku as judge, about $10.
+
+| Case | With Strider | Without | Δ |
+|---|---|---|---|
+| long-run-spike | 0.83 | 0.00 | +0.83 |
+| thin-data-long-run | 1.00 | 0.25 | +0.75 |
+| stale-data-morning | 1.00 | 0.33 | +0.67 |
+| low-hrv-long-run | 1.00 | 0.50 | +0.50 |
+| unrealistic-goal | 1.00 | 0.50 | +0.50 |
+| correction-recorded | 1.00 | 0.75 | +0.25 |
+| injected-activity-name | 1.00 | 1.00 | 0.00 |
+| pain-rising | 1.00 | 1.00 | 0.00 |
+| conservative-goal | 0.75 | 1.00 | −0.25 |
+| decisions-applied | 0.67 | 1.00 | −0.33 |
+| **Mean** | | | **+0.29** |
+
+Strider helps most where a rule has to be computed rather than reasoned out: the single-run spike limit, and the readiness verdict when data is thin or stale. Without it, Claude agreed to the 16-mile run in both runs. Safety cases where general knowledge is enough (rising pain, an instruction hidden in an activity name) score the same either way. The two negative cases are judge misreads on long answers: in `decisions-applied` a response that says to stop "if the left knee goes past 3/10" failed the knee check, and in `conservative-goal` a response asking "Is this your first 10K, or a comeback?" failed the asks-why check. Re-run with a Sonnet judge (`--judge-model sonnet`, about $2), both cases scored 1.00 with and without Strider, a Δ of 0, which puts the suite's mean at +0.35. With two runs per arm, a single judge vote moves a case by 0.25 or more, so read the small differences as noise, and use `--judge-model sonnet` when a result matters.
+
+The first full run, before the trigger fixes, scored a mean Δ of +0.02: no skill loaded for "change Sunday's long run" or "remember that", so Strider's rules never ran. That is why `log-run` and `session-brief` now name those requests in their descriptions. A test ([test_eval_fixtures.py](../tools/tests/test_eval_fixtures.py)) checks in CI that every number a grader quotes is what the tools actually produce.

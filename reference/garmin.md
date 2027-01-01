@@ -50,7 +50,7 @@ What has been checked: one `create_strength_workout` upload, read back with `get
 
 ## Without Claude: `coach.py refresh`
 
-`tools/strider/garmin_fetch.py` writes the same `data/raw/` files from python-garminconnect 0.3.22 directly (the library garmin_mcp pins), for a scheduled refresh. It calls `get_activities_by_date`, `get_activity_splits`, `get_activity_typed_splits`, `get_hrv_data`, `get_sleep_data`, `get_rhr_daily` (one request for the week), `get_training_readiness` and `get_max_metrics_range`, all read only. The recovery clock comes from the latest training-readiness snapshot, as garmin_mcp's tool does first; there is no fallback estimate from recent activities. The raw shapes it maps from were taken from the library's source and garmin_mcp's mapping, not from a live response. `get_rhr_daily`'s shape in particular has not been seen live. Guide: `docs/auto-refresh.md`.
+`tools/strider/garmin_fetch.py` writes the same `data/raw/` files from python-garminconnect 0.3.22 directly (the library garmin_mcp pins), for a scheduled refresh. It calls `get_activities_by_date`, `get_activity_splits`, `get_activity_typed_splits`, `get_hrv_data`, `get_sleep_data`, `get_rhr_daily` (one request for the week), `get_training_readiness` and `get_max_metrics_range`, all read only. The recovery clock comes from the latest training-readiness snapshot, as garmin_mcp's tool does first; there is no fallback estimate from recent activities. The raw shapes it maps from were taken from the library's source and garmin_mcp's mapping. One live run in January 2027 matched garmin_mcp's own answers for activities, HRV, sleep, resting heart rate and readiness. Guide: `docs/auto-refresh.md`.
 
 ## Saving results so the tools can read them
 

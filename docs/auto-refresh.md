@@ -2,7 +2,7 @@
 
 Normally Claude fetches your Garmin data (through garmin_mcp) and rebuilds the dashboard when you talk to it. `coach.py refresh` does the fetch and rebuild on its own, so a scheduled job on your Mac can keep the dashboard current. It only reads from Garmin. Judging sessions and changing the plan stay with Claude.
 
-This route has been tested only against a fake Garmin client serving synthetic responses. Try one run by hand before you schedule it.
+This route is tested against a fake Garmin client, and has completed one first run against a real account. Try one run by hand before you schedule it.
 
 ## What it does
 

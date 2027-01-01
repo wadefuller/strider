@@ -2,7 +2,9 @@
 
 ## 0.6.0 (unreleased)
 
-Scheduled refresh without Claude: `coach.py refresh`, `publish` and `schedule`. Guide: [docs/auto-refresh.md](docs/auto-refresh.md). Tested only against a fake Garmin client.
+A much shorter README. Its detail now lives in `docs/`: how it works, connecting Garmin, the research, and limits and privacy. `scripts/readme_images.py` redraws its images from the synthetic example.
+
+Scheduled refresh without Claude: `coach.py refresh`, `publish` and `schedule`. Guide: [docs/auto-refresh.md](docs/auto-refresh.md). Tested against a fake Garmin client, plus one live run.
 
 Fixes from review, before release:
 
